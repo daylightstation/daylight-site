@@ -28,7 +28,7 @@ a { color: inherit; }
 
 .hero { max-width: 1200px; margin: 0 auto; padding: 32px 24px 0; text-align: center; }
 .hero h1 {
-  font: 400 clamp(28px, 8vw, 96px)/1.05 var(--serif);
+  font: 400 clamp(40px, 12.5vw, 120px)/1 var(--serif);
   letter-spacing: -0.02em; margin: 0 0 24px;
 }
 .lede { max-width: 40rem; margin: 0 auto 32px; color: var(--muted); font-size: 19px; }
@@ -114,3 +114,5 @@ section h2 { font: 400 clamp(32px, 5vw, 52px)/1.1 var(--serif); margin: 0 0 32px
 }
 
 .nowrap { white-space: nowrap; }
+.hero h1 .l1, .hero h1 .l2 { display: block; white-space: nowrap; }
+.hero h1 .l2 { font-size: 0.608em; margin-top: 0.08em; }
