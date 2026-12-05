@@ -68,7 +68,7 @@ section h2 { font: 400 clamp(32px, 5vw, 52px)/1.1 var(--serif); margin: 0 0 32px
 .tile.wide { grid-column: span 2; }
 .tile.tall { grid-column: span 2; }
 
-.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
 .num { display: block; font: 400 56px/1 var(--serif); color: #c9c4b6; margin-bottom: 8px; }
 .steps h3 { font: 600 21px var(--serif); margin: 0 0 8px; }
 .steps p { margin: 0; color: var(--muted); }
@@ -84,9 +84,10 @@ section h2 { font: 400 clamp(32px, 5vw, 52px)/1.1 var(--serif); margin: 0 0 32px
 
 @media (max-width: 900px) {
   .bento { grid-template-columns: repeat(2, 1fr); }
-  .steps { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 560px) {
+  .steps { grid-template-columns: 1fr; }
   .bento { grid-template-columns: 1fr; }
   .tile.wide, .tile.tall { grid-column: auto; }
   .nav nav a:not(:last-child) { display: none; }
