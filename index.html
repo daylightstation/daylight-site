@@ -1,9 +1,118 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Daylight Station</title></head>
-<body style="font-family:system-ui;max-width:40rem;margin:4rem auto;padding:0 1rem">
-<h1>Daylight Station</h1>
-<p>In development. First release planned for 2027.</p>
-<p><a href="https://github.com/daylightstation/daylight-station">GitHub</a></p>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daylight Station: a household operating system</title>
+  <meta name="description" content="Daylight Station is a self-hosted operating system for your household. It connects the devices and services you already use and lets you set the rules for how they work together.">
+  <meta property="og:title" content="Daylight Station">
+  <meta property="og:description" content="A self-hosted operating system for your household and lifestyle.">
+  <meta property="og:image" content="https://daylightstation.dev/assets/household-os.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="/">Daylight Station</a>
+    <nav>
+      <a href="#areas">What it does</a>
+      <a href="#how">How it works</a>
+      <a href="https://github.com/daylightstation/daylight-station">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Your home, working together.</h1>
+      <p class="lede">A self-hosted operating system for your household. It connects the screens, speakers, sensors and services you already use, and you set the rules for how they work together.</p>
+      <div class="actions">
+        <a class="button primary" href="https://demo.daylightstation.dev">View the demo</a>
+        <a class="button" href="https://github.com/daylightstation/daylight-station">Source on GitHub</a>
+      </div>
+      <figure class="stage">
+        <div class="sky" aria-hidden="true"></div>
+        <div class="screen">
+          <img src="assets/household-os.svg" width="800" height="348"
+               alt="On the living-room TV, framed art bookends two episodes. In the break, a family photo appears, then a library-book reminder and a note celebrating a recital.">
+        </div>
+      </figure>
+    </section>
+
+    <section id="areas" class="areas">
+      <h2>One system for the whole house</h2>
+      <div class="bento">
+        <article class="tile wide">
+          <img src="assets/areas/media.svg" alt="Family photos advance while the same song keeps playing." loading="lazy">
+          <h3>Media</h3>
+          <p>Keep a favorite record playing as you flip through a photo album. Dial a code on an old phone to start a story on the bedroom speaker.</p>
+        </article>
+        <article class="tile tall">
+          <img src="assets/areas/wellness.svg" alt="A rider watches a TV from an exercise bike. Playback pauses below the heart-rate target." loading="lazy">
+          <h3>Wellness</h3>
+          <p>Watch your show while you ride. If your heart rate drops below the target, playback pauses until you're back in zone.</p>
+        </article>
+        <article class="tile">
+          <img src="assets/areas/learning.svg" alt="A paper answer card is read, graded, and a receipt is printed." loading="lazy">
+          <h3>Learning</h3>
+          <p>Feed a marked answer sheet into a reader and get a graded receipt. Practice piano over MIDI.</p>
+        </article>
+        <article class="tile">
+          <img src="assets/areas/personal.svg" alt="A daily map with a library stop, a calendar entry and a journal voice memo." loading="lazy">
+          <h3>Personal</h3>
+          <p>See where you went, what was on your calendar, and what you said in a voice memo.</p>
+        </article>
+        <article class="tile">
+          <img src="assets/areas/household.svg" alt="A phone rings the living-room TV." loading="lazy">
+          <h3>Household</h3>
+          <p>Call the living room from your phone. Someone can answer on the TV.</p>
+        </article>
+        <article class="tile">
+          <img src="assets/areas/money.svg" alt="A kiosk budget chart shows what is left this month." loading="lazy">
+          <h3>Finance</h3>
+          <p>Put the monthly budget on a kiosk: what's left, and how many days it has to last.</p>
+        </article>
+        <article class="tile wide">
+          <img src="assets/areas/games.svg" alt="A host picks a clue on a phone while the board shows on the TV." loading="lazy">
+          <h3>Play</h3>
+          <p>Pick the next clue on your phone while everyone sees the board on TV.</p>
+        </article>
+        <article class="tile wide">
+          <img src="assets/areas/morning-paper.svg" alt="A thermal printer prints a morning edition." loading="lazy">
+          <h3>Morning paper</h3>
+          <p>Print a morning edition from the news you follow and the shape of your day.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="how" class="how">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li>
+          <span class="num">01</span>
+          <h3>Run it on your own server</h3>
+          <p>Daylight Station runs in Docker on a mini PC or home server. Your records stay in your house.</p>
+        </li>
+        <li>
+          <span class="num">02</span>
+          <h3>Connect what you already have</h3>
+          <p>Media servers, photo libraries, calendars, fitness sensors, printers, a MIDI piano. Start in a browser and add screens and devices as you go.</p>
+        </li>
+        <li>
+          <span class="num">03</span>
+          <h3>Set the household rules</h3>
+          <p>Decide what's available, when, and for whom. Game time can open once the worksheet and the piano practice are done.</p>
+        </li>
+      </ol>
+      <figure class="plan">
+        <img src="assets/household-floorplan.svg" loading="lazy"
+             alt="An example home network: a mini PC running Daylight Station, with TVs, kiosks, a MIDI relay, a kitchen scale and printer, a garage gym, a bedroom speaker bulb and outdoor cameras.">
+        <figcaption>An example installation, room by room.</figcaption>
+      </figure>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p><strong>In development.</strong> The first release is planned for 2027.</p>
+    <p><a href="https://github.com/daylightstation/daylight-station">github.com/daylightstation/daylight-station</a></p>
+  </footer>
 </body>
 </html>
