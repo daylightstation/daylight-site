@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "Roboto Condensed";
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url("assets/fonts/roboto-condensed-600.woff2") format("woff2");
+}
+
 :root {
   --ink: #1d1f1c;
   --muted: #5d625a;
@@ -8,6 +16,7 @@
   --sky-top: #8fb6dd;
   --sky-low: #f4dcb8;
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --brand: "Roboto Condensed", "Arial Narrow", "Helvetica Neue", sans-serif;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
@@ -21,7 +30,7 @@ a { color: inherit; }
   display: flex; justify-content: space-between; align-items: center;
   max-width: 1200px; margin: 0 auto; padding: 20px 24px;
 }
-.brand { font: 600 20px var(--serif); text-decoration: none; display: flex; align-items: center; gap: 10px; }
+.brand { font: 600 26px/1 var(--brand); letter-spacing: 0.01em; text-decoration: none; display: flex; align-items: center; gap: 10px; }
 .nav nav { display: flex; gap: 24px; font-size: 15px; }
 .nav nav a { text-decoration: none; color: var(--muted); }
 .nav nav a:hover { color: var(--ink); }
