@@ -107,7 +107,7 @@ parts:
   touch-frame:
     role: Touch frame
     examples:
-      - { name: "CVTE 65-inch 10-point infrared touch frame (FC65WH00DL)", search: "65 inch infrared touch frame overlay 10 point USB" }
+      - { name: "CVTE 65-inch 10-point infrared touch frame (FC65WH00DL)", search: "65 inch infrared touch frame overlay 10 point USB", image: assets/hardware/touch-frame-65.webp, image_source: "https://m.media-amazon.com/images/I/512cEfYpOVL._AC_UF894,1000_QL80_.jpg" }
   mouse:
     role: Wireless mouse
     examples:
