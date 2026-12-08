@@ -324,31 +324,15 @@ areas:
           - { part: ups, optional: true, note: "Rides out short power cuts." }
   - name: Media and games
     kits:
-      - id: screen
-        name: A screen
-        get: Any browser works. To make Daylight Station part of the living room, give it a TV.
+      - id: living-room
+        name: Living room TV
+        get: Shows, music, family video calls and retro games on the TV everyone already sits in front of.
         parts:
-          - tv
-      - id: driver
-        name: Something to drive the screen
-        get: A TV or bare display needs a box that keeps Daylight Station on it full screen. A screen next to the server can plug straight into it, as the office screen in the test setup does.
-        pick: one
-        parts:
-          - { part: streamer, note: "Living room." }
-          - { part: kiosk-pc }
-          - { part: macropad, optional: true, note: "Buttons you map to whatever you like. The test setup has one by the office screen and one by the garage screen." }
+          - { part: tv, note: "Any TV with a spare HDMI port." }
+          - { part: streamer, note: "Keeps Daylight Station on the TV full screen." }
+          - { part: webcam, note: "For video calls from the couch." }
+          - { part: gamepad, note: "For retro games; one per player." }
           - { part: mouse, optional: true, note: "Handy for setting up the streamer." }
-      - id: video-calls
-        name: Video calls on the TV
-        get: Family calls from the couch.
-        needs: [screen, driver]
-        parts: [webcam]
-      - id: retro-games
-        name: Retro games
-        get: Emulators on the TV, the gym screen or a tablet.
-        needs: [screen, driver]
-        parts:
-          - { part: gamepad, note: "One per player." }
       - id: tap-to-listen
         name: Tap a book to listen
         get: Stick a tag on a book, and a child can tap it on the reader to hear it read aloud.
@@ -371,12 +355,13 @@ areas:
       - id: gym-screen
         name: Gym screen
         get: A workout display you can run with wet hands.
-        needs: [driver]
         parts:
           - { part: touchscreen, note: "The screen itself, with a touch frame over it." }
           - { part: touch-frame, note: "Fits over the display and reports touches over USB." }
           - { part: corner-mount, note: "Hangs the display across a corner of the room." }
+          - { part: kiosk-pc, note: "Drives the display in full-screen kiosk mode." }
           - { part: serial-adapter, note: "RS-232 to the display, to switch it on and off." }
+          - { part: macropad, optional: true, note: "Buttons you map to whatever you like." }
           - { part: webcam, optional: true, note: "Pose tracking and workout time-lapses." }
           - { part: usb-mic, optional: true, note: "Voice memos after a workout." }
           - { part: speaker, optional: true, note: "Garage sound; anything with a line input works." }
