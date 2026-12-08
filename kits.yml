@@ -170,6 +170,10 @@ parts:
     role: Zigbee vibration sensor
     examples:
       - { name: "THIRDREALITY vibration sensor", asin: B0C9DP249C, image: assets/hardware/thirdreality-vibration-sensor.webp, image_source: "https://www.thirdreality.com/products/vibration-sensor" }
+  reflex-ball:
+    role: Boxing reflex ball
+    examples:
+      - { name: "Headband reflex ball", search: "boxing reflex ball headband", image: assets/hardware/boxing-reflex-ball.webp, image_source: "https://i.ebayimg.com/images/g/WgMAAOSwwfFoS4Mj/s-l1600.webp" }
   jump-rope:
     role: Smart jump rope
     adapter: true
@@ -394,6 +398,7 @@ areas:
           - pressure-mat
           - { part: vibration, note: "On the punching bag or pull-up bar." }
           - jump-rope
+          - reflex-ball
       - id: food-logging
         name: Food logging
         get: Weigh and scan food straight into the log.
