@@ -31,7 +31,7 @@ parts:
   router:
     role: Router
     examples:
-      - { name: "Whatever your internet provider gave you; ours is an Xfinity gateway", nolink: true }
+      - { name: "NETGEAR Nighthawk router", search: "NETGEAR Nighthawk router", note: "Any router works, including the one from your internet provider.", image: assets/hardware/netgear-nighthawk.webp, image_source: "https://i.ebayimg.com/images/g/WnAAAeSw4HVrDWRL/s-l1600.webp" }
   nas:
     role: NAS
     examples:
