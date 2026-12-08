@@ -227,6 +227,14 @@ parts:
     role: Corded phone
     examples:
       - { name: "Big-button corded phone", search: "big button corded phone", image: assets/hardware/big-button-phone.webp, image_source: "https://i.imgur.com/L5yMJa2.png" }
+  ir-blaster:
+    role: IR blaster
+    examples:
+      - { name: "M5Stack ATOM Lite (built-in IR LED)", search: "M5Stack ATOM Lite ESP32", image: assets/hardware/m5stack-atom-lite.webp, image_source: "https://shop.m5stack.com/products/atom-lite-esp32-development-kit" }
+  ti-link-cable:
+    role: Calculator link cable
+    examples:
+      - { name: "TI unit-to-unit link cable", search: "TI graphing calculator unit to unit link cable 2.5mm", image: assets/hardware/ti-link-cable.webp, image_source: "https://underwooddistributing.com/products/unit-to-unit-transfer-cable" }
   laptop:
     role: Laptop computer
     examples:
@@ -360,6 +368,7 @@ spaces:
         parts:
           - { part: tv, note: "Any TV with a spare HDMI port." }
           - { part: streamer, note: "Keeps Daylight Station on the TV full screen." }
+          - { part: ir-blaster, optional: true, note: "Turns the TV on and picks its input." }
           - { part: mouse, optional: true, note: "Handy for setting up the streamer." }
       - id: video-calls
         name: Video calls
@@ -470,6 +479,7 @@ spaces:
         get: A graphing calculator that talks to the study app.
         parts:
           - { part: calculator, note: "Linked through its data port." }
+          - { part: ti-link-cable, note: "2.5 mm stereo plug, smaller than headphones." }
           - { part: level-shifter, note: "Matches the calculator's 5 V signals." }
           - { part: relay-board, note: "Connects the calculator to the network." }
 
@@ -540,7 +550,7 @@ spaces:
           - { part: speaker-bulb, note: "A speaker in a lamp socket." }
 
   - name: Around the house
-    get: Things with no screen and no single room.
+    get: Whole-house systems and devices that go from room to room.
     kits:
       - id: zigbee
         base: true
