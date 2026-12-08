@@ -48,7 +48,7 @@ parts:
   zwave-stick:
     role: Z-Wave stick
     examples:
-      - { name: "Zooz 800 Series Z-Wave stick (ZST39 LR)", search: "Zooz ZST39 LR 800 series Z-Wave stick" }
+      - { name: "Zooz 800 Series Z-Wave stick (ZST39 LR)", search: "Zooz ZST39 LR 800 series Z-Wave stick", image: assets/hardware/zooz-zst39.webp, image_source: "https://cloudfree.shop/cdn/shop/files/USB-stick-fixed.png" }
   lutron-bridge:
     role: Lutron bridge
     examples:
