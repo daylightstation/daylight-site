@@ -346,6 +346,10 @@ parts:
     role: Bluetooth gamepad
     examples:
       - { name: "8BitDo SN30 Pro", asin: B0CSP6TTJJ, image: assets/hardware/8bitdo-sn30-pro.webp, image_source: "https://8bitdo.com/sn30-pro-g-classic-or-sn30-pro-sn" }
+  decoder-glass:
+    role: Red decoder lens
+    examples:
+      - { name: "Rainbow Symphony Spy Glass Decoder", asin: B00KVVGZ0W, image: assets/hardware/rainbow-symphony-spy-glass-decoder.webp, image_source: "https://i.imgur.com/bhEnvUJ.jpeg" }
 
 spaces:
   - name: Server
@@ -399,6 +403,12 @@ spaces:
         get: Console classics, on any screen.
         parts:
           - { part: gamepad, note: "One per player." }
+      - id: party-games
+        name: Party games
+        icon: confetti
+        get: Hidden clues only a decoder can read.
+        parts:
+          - { part: decoder-glass, note: "Reveals the clue on the TV." }
       - id: tap-to-listen
         name: Tap a book to listen
         icon: book
