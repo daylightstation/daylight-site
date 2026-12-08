@@ -18,7 +18,8 @@
 #   screen or hub everything else there builds on; the other kits are add-ons,
 #   each listing only the extra parts it needs. Kits take `name`, optional
 #   `get` (one short line) and `also` ("Also works on ..."), `planned: true`
-#   (not built or tested yet; shows a Planned badge), and `parts`:
+#   (not built or tested yet; shows a Planned badge), `break: true` (start a
+#   new line of kits), and `parts`:
 #   {part: id, note: "...", optional: true}. A part may repeat across kits.
 #   `needs: <kit id>` turns the note into a link to the kit that part depends on.
 #   Length bands keep the cards even (the build checks them), in characters:
@@ -349,7 +350,7 @@ spaces:
   - name: Server
     get: Everything runs on one always-on computer. Every other room is optional.
     kits:
-      - id: server
+      - id: server-pc
         base: true
         name: The server
         parts:
@@ -369,7 +370,7 @@ spaces:
   - name: Living room
     get: Shows, music, video calls and games on the TV.
     kits:
-      - id: living-room
+      - id: tv-setup
         base: true
         name: TV setup
         parts:
@@ -382,6 +383,7 @@ spaces:
         parts:
           - { part: webcam, note: "Sits on top of the TV." }
       - id: retro-games
+        break: true
         name: Retro games
         also: Also works on the gym screen or a tablet.
         parts:
@@ -493,7 +495,7 @@ spaces:
   - name: Piano
     get: A kiosk above the keys that listens as you play.
     kits:
-      - id: piano
+      - id: piano-kiosk
         base: true
         name: Piano kiosk
         parts:

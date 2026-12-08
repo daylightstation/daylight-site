@@ -158,6 +158,7 @@ section h2 { font: 400 clamp(32px, 5vw, 52px)/1.1 var(--serif); margin: 0 0 32px
 .hw-groups { display: flex; flex-wrap: wrap; align-items: stretch; gap: var(--between); }
 .hw-kit { flex: var(--cols, 1) 1 0; min-width: min(100%, calc(var(--cols, 1) * var(--card-min) + (var(--cols, 1) - 1) * var(--gap) + 2 * var(--pad) + 2px)); display: flex; flex-direction: column; max-width: 100%; padding: 12px var(--pad) var(--pad); background: #efebe1; border: 1px solid #e2dccd; border-radius: 18px; }
 .hw-kit.base { background: #e7eedf; border-color: #cfdcc3; }
+.hw-break { flex-basis: 100%; height: 0; margin-top: calc(-1 * var(--between)); }
 .hw-kit-head { display: flex; flex-direction: column; justify-content: flex-start; min-height: 40px; margin-bottom: 10px; }
 .hw-kit-head h3 { display: flex; align-items: center; gap: 8px; margin: 0; font: 600 13px/1.3 var(--sans); letter-spacing: .07em; text-transform: uppercase; color: var(--ink); }
 .hw-base { font-size: 10px; letter-spacing: .06em; padding: 3px 7px; border-radius: 999px; background: var(--accent); color: #fff; }

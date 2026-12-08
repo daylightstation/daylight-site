@@ -89,6 +89,7 @@ function renderHardware(data) {
     if (kitNames.has(k.id)) fail(`duplicate kit id ${k.id}`);
     kitNames.set(k.id, k.name);
   }
+  for (const a of areas) if (kitNames.has(slug(a.name))) fail(`kit id "${slug(a.name)}" is also a room's id; rename the kit`);
   for (const a of areas) {
     if (!a.name || !a.get) fail(`space ${a.name || '?'} needs name and get`);
     if (a.kits.filter(k => k.base).length > 1) fail(`space ${a.name}: only one base kit`);
@@ -132,7 +133,7 @@ function renderHardware(data) {
     const aid = slug(a.name);
     const groups = a.kits.map(k => {
       total++;
-      return `<section id="${esc(k.id)}" class="hw-kit${k.base ? ' base' : ''}" data-n="${k.parts.length}">
+      return `${k.break ? '<div class="hw-break" aria-hidden="true"></div>' : ''}<section id="${esc(k.id)}" class="hw-kit${k.base ? ' base' : ''}" data-n="${k.parts.length}">
           <header class="hw-kit-head"><h3>${k.base ? '<span class="hw-base">Base<span class="visually-hidden">: </span></span>' : ''}${k.planned ? '<span class="hw-base planned" title="Not built or tested yet; the software is on the roadmap.">Planned<span class="visually-hidden">: </span></span>' : ''}${esc(k.name)}</h3>${k.get || k.also ? `<p class="hw-get">${esc([k.get, k.also].filter(Boolean).join(' '))}</p>` : ''}</header>
           <ul class="hw-list">
             ${k.parts.map(ref => partRow(ref, k)).join('\n            ')}
@@ -231,6 +232,7 @@ function renderHardware(data) {
         for (const k of sp.querySelectorAll('.hw-kit')) {
           const n = k.querySelectorAll('.hw-row:not([hidden])').length;
           if (!n) continue;
+          if (k.previousElementSibling?.classList.contains('hw-break')) flush();
           const cols = Math.ceil(n / Math.ceil(n / max));
           const need = cols * min + (cols - 1) * gap + frame;
           if (line.length && used + between + need > w) flush();
