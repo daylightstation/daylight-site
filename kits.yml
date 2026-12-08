@@ -207,7 +207,7 @@ parts:
   phone:
     role: Android phone
     examples:
-      - { name: "Any recent Android phone; ours is a Samsung Galaxy", search: "Samsung Galaxy unlocked Android phone" }
+      - { name: "Any recent Android phone; ours is a Samsung Galaxy", search: "Samsung Galaxy unlocked Android phone", image: assets/hardware/samsung-galaxy-phone.webp, image_source: "https://target.scene7.com/is/image/Target/GUEST_e8e82193-490d-4a89-8d60-26b589f2f82f" }
   tablet:
     role: Android tablet
     examples:
