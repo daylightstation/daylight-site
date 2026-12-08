@@ -44,6 +44,19 @@ parts:
     role: Zigbee coordinator
     examples:
       - { name: "SMLIGHT SLZB-06p7", asin: B0D1C9BGGJ, image: assets/hardware/smlight-slzb-06p7.webp, image_source: "https://smlight.tech/product/slzb-06p7/" }
+      - { name: "SONOFF Zigbee 3.0 USB Dongle Plus V2", search: "SONOFF Zigbee 3.0 USB Dongle Plus V2" }
+  zwave-stick:
+    role: Z-Wave stick
+    examples:
+      - { name: "Zooz 800 Series Z-Wave stick (ZST39 LR)", search: "Zooz ZST39 LR 800 series Z-Wave stick" }
+  lutron-bridge:
+    role: Lutron bridge
+    examples:
+      - { name: "Lutron Caseta Smart Bridge Pro (L-BDGPRO2-WH)", search: "Lutron Caseta Smart Bridge Pro L-BDGPRO2-WH" }
+  redlink-gateway:
+    role: Honeywell RedLINK gateway
+    examples:
+      - { name: "Honeywell RedLINK Internet Gateway", search: "Honeywell RedLINK Internet Gateway THM6000R7001" }
   tv:
     role: TV with HDMI
     examples:
@@ -291,10 +304,13 @@ areas:
           - { part: ups, optional: true, note: "Rides out short power cuts." }
           - { part: router, note: "Every device on this page shares one home network." }
       - id: zigbee
-        name: Zigbee network
-        get: Buttons, plugs, sensors and lights talk to the server over Zigbee.
+        name: Smart-home radios
+        get: Plugs, sensors, switches and thermostats reach the server through one radio per system. Add only the ones your devices use.
         parts:
-          - zigbee-coordinator
+          - { part: zigbee-coordinator, note: "Zigbee: plugs, sensors, buttons and lights." }
+          - { part: zwave-stick, optional: true, note: "Z-Wave: wall switches, dimmers and sirens." }
+          - { part: lutron-bridge, optional: true, note: "Lutron Caseta dimmers, fan controls and Pico remotes." }
+          - { part: redlink-gateway, optional: true, note: "Honeywell RedLINK thermostats and heaters." }
 
   - name: Media and games
     kits:
@@ -361,8 +377,8 @@ areas:
           - ant-radio
           - { part: hr-monitor, note: "One per person." }
           - { part: hr-watch, optional: true }
-          - { part: led-strip, optional: true, note: "Zone lighting; needs the Zigbee network." }
-          - { part: smart-plug, optional: true, note: "Runs the fan; needs the Zigbee network." }
+          - { part: led-strip, optional: true, note: "Zone lighting; needs the Zigbee radio." }
+          - { part: smart-plug, optional: true, note: "Runs the fan; needs the Zigbee radio." }
       - id: cycle-game
         name: Cycle game
         get: Pedal a stationary bike to play.
