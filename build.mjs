@@ -86,7 +86,7 @@ function renderHardware(data) {
       const needs = k.needs ? `<p class="hw-needs">Builds on <a href="#${esc(k.needs)}" data-jump="${esc(k.needs)}">${esc(kitNames.get(k.needs))}</a>.</p>` : '';
       sections.push(`<section id="${esc(k.id)}" class="hw-kit" data-area="${aid}">
         <header class="hw-kit-head"><p class="hw-area">${esc(a.name)}</p><h2>${esc(k.name)}</h2><p class="hw-get">${esc(k.get)}</p>${needs}</header>
-        <ul class="hw-list">
+        <ul class="hw-list" style="--rows:${Math.ceil(k.parts.length / 2)}">
           ${k.parts.map(ref => partRow(ref, k)).join('\n          ')}
         </ul>
       </section>`);
