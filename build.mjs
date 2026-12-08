@@ -204,10 +204,9 @@ function renderHardware(data) {
   <main class="hw">
     <header class="hw-head">
       <h1>Hardware</h1>
-      <p class="hw-lede">What to get, room by room. The models are the ones Daylight Station was tested with: examples, not requirements.</p>
+      <p class="hw-lede">What to get, room by room. Every model listed is one the test setup runs; treat them as examples, not requirements.</p>
+      <p class="hw-disclosure"><span class="hw-disc-long">As an Amazon Associate, Daylight Station earns from qualifying purchases.</span><span class="hw-disc-short">Daylight Station earns from qualifying Amazon purchases.</span></p>
     </header>
-
-    <p class="hw-disclosure"><span class="hw-disc-long">As an Amazon Associate, Daylight Station earns from qualifying purchases.</span><span class="hw-disc-short">Daylight Station earns from qualifying Amazon purchases.</span><span class="hw-legend"> Green links go to the exact item in the test setup; grey links open an Amazon search. <strong>Adapter</strong> marks a part whose other models need a device adapter first; <a href="https://github.com/daylightstation/daylight-station">contributions are welcome</a>.</span></p>
 
     <div class="hw-bar">
       <label class="hw-search"><span class="visually-hidden">Filter</span>
@@ -229,6 +228,8 @@ function renderHardware(data) {
       ${sections.join('\n\n      ')}
       <p class="hw-empty" hidden>Nothing matches that filter.</p>
     </div>
+
+    <p class="hw-legend">Green links go to the exact item in the test setup; grey links open an Amazon search. <strong>Adapter</strong> marks a part whose other models need a device adapter first; <a href="https://github.com/daylightstation/daylight-station">contributions are welcome</a>.</p>
   </main>
 
   <footer class="foot">

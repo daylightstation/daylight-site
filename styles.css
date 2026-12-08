@@ -151,11 +151,10 @@ section h2 { font: 400 clamp(32px, 5vw, 52px)/1.1 var(--serif); margin: 0 0 32px
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .nav nav a[aria-current="page"] { color: var(--ink); }
 .hw { max-width: 1440px; margin: 0 auto; padding: 8px 24px 0; }
-.hw-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; padding: 4px 0 20px; border-bottom: 1px solid var(--line); margin-bottom: 28px; }
-.hw-head h1 { font: 400 clamp(30px, 4vw, 40px)/1.1 var(--serif); letter-spacing: -0.01em; margin: 0; }
-.hw-lede { margin: 0; color: var(--muted); font-size: 16px; }
+.hw-head { padding: 24px 0 18px; }
+.hw-head h1 { font: 400 clamp(36px, 5vw, 56px)/1.05 var(--serif); letter-spacing: -0.02em; margin: 0 0 10px; }
+.hw-lede { margin: 0 0 8px; max-width: 46ch; color: var(--muted); font-size: 18px; line-height: 1.45; text-wrap: pretty; }
 
-.hw-head { border-bottom: 0; margin-bottom: 8px; padding-bottom: 8px; }
 .hw-bar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 10px 0; margin-bottom: 28px; background: var(--paper); border-bottom: 1px solid var(--line); }
 .hw-search input { width: 220px; font: inherit; font-size: 15px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--tile); color: var(--ink); }
 .hw-search input:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
@@ -185,10 +184,9 @@ section h2 { font: 400 clamp(32px, 5vw, 52px)/1.1 var(--serif); margin: 0 0 32px
 .hw-space-head h2 svg { width: 1.4em; height: 1.4em; color: var(--accent); flex: none; }
 .hw-space-head p { margin: 0; color: var(--muted); font-size: 15px; }
 @media (max-width: 760px) {
-  .hw-head { padding: 0 0 4px; margin-bottom: 4px; }
-  .hw-head h1 { font-size: 28px; }
-  .hw-lede { font-size: 15px; line-height: 1.45; }
-  .hw-legend { display: none; }
+  .hw-head { padding: 8px 0 10px; }
+  .hw-head h1 { font-size: 32px; margin-bottom: 6px; }
+  .hw-lede { font-size: 15px; }
   .hw-bar { margin-bottom: 8px; }
   .hw-space { padding: 16px 0 18px; }
   .hw-space-head { margin-bottom: 10px; }
@@ -238,11 +236,11 @@ section h2 { font: 400 clamp(32px, 5vw, 52px)/1.1 var(--serif); margin: 0 0 32px
 .hw-link::after { content: "\00a0\2197"; }
 .hw-link:hover { color: var(--ink); text-decoration: underline; }
 .hw-empty { color: var(--muted); }
-.hw-disclosure { margin: 0 0 10px; max-width: 78ch; font-size: 13px; color: var(--muted); }
-.hw-lede { max-width: 78ch; }
+.hw-disclosure { margin: 0; font-size: 13px; color: var(--muted); opacity: .85; }
+.hw-legend { max-width: 78ch; margin: 0 0 8px; font-size: 14px; color: var(--muted); text-wrap: pretty; }
 .hw-note { display: block; font-style: italic; font-weight: 400; color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .hw-disc-short { display: none; }
-.hw-disclosure strong { font-weight: 600; color: var(--ink); }
+.hw-legend strong { font-weight: 600; color: var(--ink); }
 
 @media (max-width: 560px) {
   .hw-main { --gap: 8px; }
@@ -265,3 +263,9 @@ section h2 { font: 400 clamp(32px, 5vw, 52px)/1.1 var(--serif); margin: 0 0 32px
   .hw-disc-long { display: none; }
   .hw-disc-short { display: inline; }
 }
+
+/* No one-word last lines in card text. */
+.hw-get, .hw-why, .hw-egs li, .hw-space-head p, .hw-row h4 { text-wrap: pretty; }
+/* Room headings: the subline sits on the title's text baseline, not the icon's bottom edge. */
+.hw-space-head h2 { align-items: baseline; }
+.hw-space-head h2 svg { align-self: center; }

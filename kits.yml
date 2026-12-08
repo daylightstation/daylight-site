@@ -208,6 +208,14 @@ parts:
     role: Barcode scanner
     examples:
       - { name: "Zebra DS2278", asin: B07K9QCXG1, image: assets/hardware/zebra-ds2278.webp, image_source: "https://www.zebra.com/us/en/products/scanners/general-purpose-handheld-scanners/ds2200-series/ds2278.html" }
+  disco-light:
+    role: Disco light
+    examples:
+      - { name: "TongChu TC-7013 disco light", url: "https://www.ebay.com/itm/168870806333", store: true, image: assets/hardware/mini-disco-ball-light.webp, image_source: "https://i.ebayimg.com/images/g/o0wAAeSwQ91q~ZSK/s-l1600.webp" }
+  rf-transmitter:
+    role: "433\u00A0MHz transmitter"
+    examples:
+      - { name: "M5Stack Unit RF433T (U114)", url: "https://www.digikey.com/en/products/detail/m5stack-technology-co-ltd/U114/14318862", store: true, image: assets/hardware/m5stack-unit-rf433t.webp, image_source: "https://static-cdn.m5stack.com/resource/docs/products/unit/rf433_t/rf433_t_02.webp" }
   relay-board:
     role: Relay board
     examples:
@@ -451,6 +459,14 @@ spaces:
         parts:
           - { part: led-strip, needs: zigbee, note: "Needs a Zigbee coordinator." }
           - { part: smart-plug, needs: zigbee, note: "Switches the fan; needs a Zigbee coordinator." }
+      - id: party-lights
+        name: Party lights
+        icon: sparkles
+        get: A disco light the screen switches on.
+        parts:
+          - { part: disco-light, note: "Any light with a 433\u00A0MHz remote." }
+          - { part: relay-board, note: "Puts the transmitter on the network." }
+          - { part: rf-transmitter, note: "Sends the remote's codes to the light." }
       - id: cycle-game
         name: Cycle game
         icon: bike
