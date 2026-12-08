@@ -22,7 +22,7 @@ parts:
   mini-pc:
     role: Mini PC
     examples:
-      - { name: "Beelink SER5 MAX (Ryzen 7 5800H)", search: "Beelink SER5 MAX Ryzen 7 5800H mini PC" }
+      - { name: "Beelink SER5 MAX (Ryzen 7 5800H)", search: "Beelink SER5 MAX Ryzen 7 5800H mini PC", image: assets/hardware/beelink-ser5-max.webp, image_source: "https://www.neweggbusiness.com/product/product.aspx?item=9b-2sw-0012-00144" }
   nas:
     role: NAS
     examples:
@@ -58,11 +58,16 @@ parts:
   sleep-headphones:
     role: Headband headphones
     examples:
-      - { name: "MUSICOZY sleep headphones", asin: B09K4WZGVD }
+      - { name: "MUSICOZY sleep headphones", asin: B09K4WZGVD, image: assets/hardware/musicozy-sleep-headphones.webp, image_source: "https://www.newegg.com/p/0TH-04V1-000X5" }
+      - { name: "Bandou 3.0 headband", search: "Bandou sleep headphones bluetooth headband" }
+  speaker-bulb:
+    role: Bluetooth speaker bulb
+    examples:
+      - { name: "10-SYNC speaker bulb", search: "bluetooth speaker light bulb" }
   speaker:
     role: Speaker
     examples:
-      - { name: "Bose Acoustic Wave Music System II", search: "Bose Acoustic Wave Music System II", note: "Discontinued; look for used units." }
+      - { name: "Bose Acoustic Wave Music System II", search: "Bose Acoustic Wave Music System II", note: "Discontinued; look for used units.", image: assets/hardware/bose-acoustic-wave-music-system-ii.webp, image_source: "https://porterelectronics.com/bose-acoustic-wave-music-system-ii-graphite-gray/" }
   touchscreen:
     role: Touchscreen or TV
     examples:
@@ -74,11 +79,12 @@ parts:
   vesa-arm:
     role: VESA arm
     examples:
+      - { name: "Mount-It! MI-4761 single monitor arm", search: "Mount-It MI-4761 single monitor arm", note: "On the piano kiosk.", image: assets/hardware/monitor-arm.webp, image_source: "https://www.mount-it.com/search?q=MI-4761" }
       - { name: "WALI long monitor arm (GSDM001L)", asin: B0FS7JBPWX }
   macropad:
     role: Macropad
     examples:
-      - { name: "SayoDevice 6x4M", search: "SayoDevice macropad" }
+      - { name: "SayoDevice 6x4M", search: "SayoDevice macropad", image: assets/hardware/sayodevice-6x4m.webp, image_source: "https://www.aliexpress.com/item/1005003305996167.html" }
   serial-adapter:
     role: USB serial adapter
     examples:
@@ -126,7 +132,7 @@ parts:
     role: Bluetooth food scale
     adapter: true
     examples:
-      - { name: "KitchenIQ 50797", search: "KitchenIQ 50797 bluetooth scale" }
+      - { name: "KitchenIQ 50797", search: "KitchenIQ 50797 bluetooth scale", image: assets/hardware/bluetooth-food-scale.webp, image_source: "https://cdn11.bigcommerce.com/s-j40z9v89c/images/stencil/500x659/products/425/9769/1__70531__19103.1660594988__56681__04319.1755206785.jpg" }
   barcode-scanner:
     role: Barcode scanner
     examples:
@@ -138,7 +144,7 @@ parts:
   midi-piano:
     role: Digital piano with MIDI
     examples:
-      - { name: "Suzuki MDG-400", search: "Suzuki MDG-400 digital piano" }
+      - { name: "Suzuki MDG-400", search: "Suzuki MDG-400 digital piano", image: assets/hardware/suzuki-mdg-400.webp, image_source: "https://media.guitarcenter.com/is/image/MMGS7/J21190000000000-00-600x600.jpg" }
   midi-router:
     role: MIDI router
     examples:
@@ -163,7 +169,11 @@ parts:
     role: Touch panel
     adapter: true
     examples:
-      - { name: 'Facebook Portal 10"', search: "Facebook Portal 10 inch", note: "Discontinued; look for used units.", image: assets/hardware/facebook-portal-10.webp, image_source: "https://about.fb.com/news/2018/10/introducing-portal" }
+      - { name: 'Facebook Portal 10"', search: "Facebook Portal 10 inch", note: "Discontinued; look for used units.", image: assets/hardware/facebook-portal-10.webp, image_source: "https://i.imgur.com/8K2UklR.png" }
+  bt-keyboard:
+    role: Bluetooth keyboard
+    examples:
+      - { name: "Any compact Bluetooth keyboard", search: "compact bluetooth keyboard" }
   thermal-printer:
     role: Thermal receipt printer
     examples:
@@ -171,7 +181,7 @@ parts:
   thermal-paper:
     role: Thermal paper
     examples:
-      - { name: "CLIPRA 80 mm rolls", asin: B0D5C61M3C }
+      - { name: "CLIPRA 80 mm rolls", asin: B0D5C61M3C, image: assets/hardware/clipra-thermal-paper-rolls.webp, image_source: "https://clipra.net/product/3-1-8-x-230ft-thermal-paper-receipt-rolls-10-pack-55-gsm-compatible-with-all-pos-systems-cash-registers-bpa-free-premium-quality-receipt-paper-rolls/" }
   laser-printer:
     role: Network laser printer
     examples:
@@ -180,7 +190,7 @@ parts:
     role: OMR reader
     adapter: true
     examples:
-      - { name: "Chatsworth Data OMR scanner", search: "Chatsworth Data OMR scanner", note: "Bought used; listings are rare." }
+      - { name: "Chatsworth Data OMR scanner", search: "Chatsworth Data OMR scanner", note: "Bought used; listings are rare.", image: assets/hardware/chatsworth-omr.webp, image_source: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTAseoA5LjG_CE4JkU4qZDQD3JqggPEybqI1xNDQMHunQ" }
   rs232-base:
     role: RS-232 base for the relay board
     examples:
@@ -192,7 +202,7 @@ parts:
   nfc-tags:
     role: NFC tags
     examples:
-      - { name: "NTAG215 cards", asin: B0DR2Y4YYF }
+      - { name: "NTAG215 cards", asin: B0DR2Y4YYF, image: assets/hardware/ntag215-cards-generic.webp, image_source: "https://tagtixrfid.com/products/nfc-card-ntag215" }
       - { name: "NTAG215 stickers", asin: B0CJ4GHWTB }
   calculator:
     role: Graphing calculator
@@ -261,6 +271,7 @@ areas:
           - { part: hub-pc, note: "Runs the playback hub." }
           - { part: bt-adapter, note: "One per room." }
           - sleep-headphones
+          - { part: speaker-bulb, optional: true, note: "A speaker in a lamp socket." }
 
   - name: Wellness
     kits:
@@ -322,6 +333,7 @@ areas:
         get: A locked-down panel for schoolwork.
         parts:
           - touch-panel
+          - { part: bt-keyboard, note: "For typed answers." }
           - { part: thermal-printer, note: "Prints slips." }
           - { part: barcode-scanner, note: "Scans codes." }
       - id: quizzes
