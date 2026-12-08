@@ -355,6 +355,7 @@ const SOCIAL = [
   ['YouTube', 'https://www.youtube.com/@daylight-station', 'brand-youtube'],
   ['X', 'https://x.com/stationdaylight', 'brand-x'],
   ['Facebook', 'https://www.facebook.com/daylightstation', 'brand-facebook'],
+  ['Instagram', 'https://www.instagram.com/daylight.station.dev', 'brand-instagram'],
   ['Reddit', 'https://www.reddit.com/r/daylightstation', 'brand-reddit'],
 ];
 const social = `<p class="social">${SOCIAL.map(([label, href, icon]) =>
