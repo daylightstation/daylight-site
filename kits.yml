@@ -521,10 +521,9 @@ spaces:
         base: true
         planned: true
         name: Kitchen screen
-        get: Recipes, lists and ambient controls. Either screen works.
+        get: Recipes, lists and ambient controls.
         also: Software is on the roadmap.
         parts:
-          - { part: tablet, note: "Any Android tablet or wall-mount display." }
           - { part: touch-panel, note: "Same panel as the school desk." }
       - id: food-logging
         name: Food logging
@@ -539,7 +538,6 @@ spaces:
         parts:
           - { part: thermal-printer, note: "Prints the daily slip." }
           - { part: thermal-paper, note: "80 mm rolls for the printer." }
-          - { part: laser-printer, optional: true, note: "For full pages." }
 
   - name: Bedrooms
     get: Screen-free bedtime audio that starts on its own in each room.
