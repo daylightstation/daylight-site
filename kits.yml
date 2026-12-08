@@ -4,11 +4,12 @@
 #   the test setup: each needs `name` and one link source:
 #     asin:   Amazon product ID (from /dp/<ASIN>)  -> tagged product link
 #     search: Amazon search terms                  -> tagged search link
-#     url:    non-Amazon product page
+#     url:    non-Amazon product page (add `store: true` when it is a reseller,
+#             not the maker, so the link says "Store")
 #   or `nolink: true` for things you cannot buy new.
 #   Optional per example: `note`, `image` (assets/hardware/x.webp) + `image_source`,
 #   and `image_credit` ("Author, licence") for Wikimedia Commons photos, which
-#   the page must credit.
+#   the page must credit (`image_caption` overrides the credit's link text).
 #   `role` is the part's job, never a vendor: brands belong in `examples`.
 #   Platforms (Android, Zigbee, Z-Wave, ANT+, NFC, MIDI...) are fine in a role.
 #   `adapter: true` marks a part that works through a device-specific adapter:
@@ -18,6 +19,7 @@
 #   each listing only the extra parts it needs. Kits take `name`, optional
 #   `get` (one short line) and `also` ("Also works on ..."), and `parts`:
 #   {part: id, note: "...", optional: true}. A part may repeat across kits.
+#   `needs: <kit id>` turns the note into a link to the kit that part depends on.
 #   Length bands keep the cards even (the build checks them), in characters:
 #   role 7-23, part note 14-45 (every part needs one), all example names and
 #   notes of a part together 10-56, whole card 41-111; at most 3 examples.
@@ -46,7 +48,7 @@ parts:
   nas-drives:
     role: NAS drives
     examples:
-      - { name: "Seagate Exos 20 TB", search: "Seagate Exos X20 20TB ST20000NM002C", image: assets/hardware/seagate-exos-x20.webp, image_source: "https://commons.wikimedia.org/wiki/File:Seagate_EXOS_X20_18_TB_HOF2315_RAW-Export_cens.png", image_credit: "PantheraLeo1359531, CC BY 4.0" }
+      - { name: "Seagate Exos 20 TB", search: "Seagate Exos X20 20TB ST20000NM002C", image: assets/hardware/seagate-exos-x20.webp, image_source: "https://commons.wikimedia.org/wiki/File:Seagate_EXOS_X20_18_TB_HOF2315_RAW-Export_cens.png", image_caption: "Seagate Exos X20 (18 TB model shown)", image_credit: "PantheraLeo1359531, CC BY 4.0" }
   zigbee-coordinator:
     role: Zigbee coordinator
     examples:
@@ -222,7 +224,7 @@ parts:
   phone-adapter:
     role: Analog phone adapter
     examples:
-      - { name: "Grandstream HT801 V2", url: "https://www.ipphone-warehouse.com/grandstream-ht801-v2-1-port-ata-analog-telephone-adapter", image: assets/hardware/grandstream-handytone.webp, image_source: "https://www.8x8.com/products/devices/grandstream-ht801-ata" }
+      - { name: "Grandstream HT801 V2", url: "https://www.ipphone-warehouse.com/grandstream-ht801-v2-1-port-ata-analog-telephone-adapter", store: true, image: assets/hardware/grandstream-handytone.webp, image_source: "https://www.8x8.com/products/devices/grandstream-ht801-ata" }
   corded-phone:
     role: Corded phone
     examples:
@@ -284,7 +286,7 @@ parts:
   omr-sheets:
     role: OMR answer sheets
     examples:
-      - { name: "Chatsworth-format card (form 3705)", url: "https://printlpp.com/", note: "Sold in packs of 500.", image: assets/hardware/chatsworth-3705-card.webp, image_source: "https://i.imgur.com/N6xZCC7.jpeg" }
+      - { name: "Chatsworth card (form 3705)", nolink: true, note: "Order from a forms printer.", image: assets/hardware/chatsworth-3705-card.webp, image_source: "https://i.imgur.com/N6xZCC7.jpeg" }
   rs232-base:
     role: RS-232 base
     examples:
@@ -340,7 +342,7 @@ parts:
 
 spaces:
   - name: Server
-    get: Everything runs on one always-on computer. The rest of this page is optional.
+    get: Everything runs on one always-on computer. Every other room is optional.
     kits:
       - id: server
         base: true
@@ -352,7 +354,7 @@ spaces:
         name: Storage
         get: For a large media library.
         parts:
-          - { part: nas, note: "Holds a large media library." }
+          - { part: nas, note: "Keeps the video, music and photos." }
           - { part: nas-drives, note: "Fill the bays as the library grows." }
       - id: backup-power
         name: Backup power
@@ -410,8 +412,8 @@ spaces:
         name: Zone lighting and fan
         get: Lights and a fan that follow the effort.
         parts:
-          - { part: led-strip, note: "Needs a Zigbee coordinator." }
-          - { part: smart-plug, note: "Switches the fan; needs a Zigbee coordinator." }
+          - { part: led-strip, needs: zigbee, note: "Needs a Zigbee coordinator." }
+          - { part: smart-plug, needs: zigbee, note: "Switches the fan; needs a Zigbee coordinator." }
       - id: cycle-game
         name: Cycle game
         get: Pedal a stationary bike to play.
@@ -447,7 +449,7 @@ spaces:
         base: true
         name: School desk
         parts:
-          - { part: touch-panel, note: "Drives itself; no extra box needed." }
+          - { part: touch-panel, note: "Runs the study app; no separate PC." }
           - { part: bt-keyboard, note: "For typed answers." }
       - id: tap-in
         name: Tap-in cards
@@ -571,7 +573,7 @@ spaces:
         name: Energy dashboard
         parts:
           - { part: energy-monitor, note: "Whole-house power at the panel." }
-          - { part: smart-plug, note: "Per-device power; needs Zigbee." }
+          - { part: smart-plug, needs: zigbee, note: "Per-device power; needs Zigbee." }
       - id: cameras
         name: Cameras
         parts:

@@ -30,7 +30,7 @@ function link(ex, tag) {
   }
   if (ex.url) {
     if (/(^|\.)amazon\./.test(new URL(ex.url).hostname)) fail(`${ex.name}: use asin or search for Amazon, not url`);
-    return { href: ex.url, label: 'Maker', exact: true };
+    return { href: ex.url, label: ex.store ? 'Store' : 'Maker', exact: true };
   }
   if (ex.search) return { href: `https://www.amazon.com/s?k=${encodeURIComponent(ex.search)}&tag=${tag}`, label: 'Search Amazon', exact: false };
   fail(`${ex.name} needs asin, url, search or nolink`);
@@ -41,7 +41,7 @@ function thumb(ex) {
   if (!/^assets\/hardware\/[\w.-]+\.webp$/.test(ex.image)) fail(`${ex.name}: image must be assets/hardware/<name>.webp`);
   if (!fs.existsSync(path.join(root, ex.image))) fail(`${ex.name}: missing ${ex.image}`);
   if (!ex.image_source) fail(`${ex.name}: image needs image_source (the maker page it came from)`);
-  return `<img class="hw-thumb" src="/${esc(ex.image)}" width="160" height="160" alt="" loading="lazy" decoding="async">`;
+  return `<img class="hw-thumb" src="/${esc(ex.image)}" width="160" height="160" alt="${esc(ex.name)}" loading="lazy" decoding="async">`;
 }
 
 function renderHardware(data) {
@@ -70,7 +70,7 @@ function renderHardware(data) {
   }
 
   const credits = Object.values(parts).flatMap(p => p.examples).filter(e => e.image_credit)
-    .map(e => `<a href="${esc(e.image_source)}">${esc(e.name)}</a> by ${esc(e.image_credit)}`);
+    .map(e => `<a href="${esc(e.image_source)}">${esc(e.image_caption || e.name)}</a> by ${esc(e.image_credit)}`);
   const ICONS = {
     'Server': '<path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.8 0"/>',
     'Living room': '<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',
@@ -116,7 +116,9 @@ function renderHardware(data) {
       r.optional ? '<span class="hw-tag">Optional</span>' : '',
       p.adapter ? '<span class="hw-tag adapter" title="Works through a device adapter. The model shown is the supported example; other models need an adapter, and contributions are welcome.">Adapter</span>' : '',
     ].join('');
-    const why = r.note ? `<p class="hw-why">${esc(r.note)}</p>` : '';
+    if (r.needs && !kitNames.has(r.needs)) fail(`kit ${kit.id}, part ${r.part}: needs unknown kit "${r.needs}"`);
+    const noteHtml = r.needs ? `<a href="#${esc(r.needs)}" data-jump="${esc(r.needs)}">${esc(r.note)}</a>` : esc(r.note || '');
+    const why = r.note ? `<p class="hw-why">${noteHtml}</p>` : '';
     const text = [kit.name, p.role, ...p.examples.map(e => e.name), r.note || ''].join(' ').toLowerCase();
     return `<li class="hw-row${r.optional ? ' optional' : ''}" data-text="${esc(text)}">
             <div class="hw-photo">${thumb(p.examples.find(e => e.image) || p.examples[0])}${tags ? `<div class="hw-tags">${tags}</div>` : ''}</div>
@@ -131,7 +133,7 @@ function renderHardware(data) {
     const groups = a.kits.map(k => {
       total++;
       return `<section id="${esc(k.id)}" class="hw-kit${k.base ? ' base' : ''}" data-n="${k.parts.length}">
-          <header class="hw-kit-head"><h3>${k.base ? '<span class="hw-base">Base</span>' : ''}${esc(k.name)}</h3>${k.get || k.also ? `<p class="hw-get">${esc([k.get, k.also].filter(Boolean).join(' '))}</p>` : ''}</header>
+          <header class="hw-kit-head"><h3>${k.base ? '<span class="hw-base">Base<span class="visually-hidden">: </span></span>' : ''}${esc(k.name)}</h3>${k.get || k.also ? `<p class="hw-get">${esc([k.get, k.also].filter(Boolean).join(' '))}</p>` : ''}</header>
           <ul class="hw-list">
             ${k.parts.map(ref => partRow(ref, k)).join('\n            ')}
           </ul>
@@ -175,7 +177,7 @@ function renderHardware(data) {
       <p class="hw-lede">Pick a room and see what to get. Each room starts with a base setup; everything after it is an add-on. Parts are named by their job. The models shown are the ones Daylight Station was built and tested with; they are examples, not requirements.</p>
     </header>
 
-    <p class="hw-disclosure">As an Amazon Associate, Daylight Station earns from qualifying purchases. Green links go to the exact item in the test setup; grey links open an Amazon search. <strong>Adapter</strong> marks a part whose other models need a device adapter first; contributions are welcome.</p>
+    <p class="hw-disclosure">As an Amazon Associate, Daylight Station earns from qualifying purchases. Green links go to the exact item in the test setup; grey links open an Amazon search. <strong>Adapter</strong> marks a part whose other models need a device adapter first; <a href="https://github.com/daylightstation/daylight-station">contributions are welcome</a>.</p>
 
     <div class="hw-bar">
       <label class="hw-search"><span class="visually-hidden">Filter</span>
