@@ -49,8 +49,8 @@ categories:
       - name: Seeed reTerminal E1003 (10.3" e-paper)
         use: Kitchen dashboard on battery.
         search: Seeed reTerminal E1003
-      - name: WALI long monitor arm (13-32")
-        use: Holds a kiosk screen at the right height.
+      - name: WALI long monitor arm (GSDM001L, VESA 75/100)
+        use: Holds the piano tablet above the keys, where the player can reach it.
         asin: B0FS7JBPWX
       - name: Angetube 4K webcam
         use: Camera and microphone for video calls on the TV.
