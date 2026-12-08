@@ -66,6 +66,10 @@ parts:
     role: Small Linux box
     examples:
       - { name: "Intel NUC 7 (NUC7CJYHN)", search: "Intel NUC7CJYHN" }
+  usb-hub:
+    role: USB hub
+    examples:
+      - { name: "Any 7-port USB 2.0 hub", search: "7 port USB 2.0 hub" }
   bt-adapter:
     role: USB Bluetooth adapter
     examples:
@@ -324,6 +328,7 @@ areas:
         parts:
           - { part: hub-pc, note: "Runs the playback hub." }
           - { part: bt-adapter, note: "One per headset or speaker." }
+          - { part: usb-hub, note: "Holds the adapters once the box runs out of ports." }
           - sleep-headphones
           - { part: speaker-bulb, optional: true, note: "A speaker in a lamp socket." }
 
