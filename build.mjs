@@ -12,6 +12,8 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 
 const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
+const PLATFORMS = new Set(['android', 'zigbee', 'z-wave', 'ant+', 'nfc', 'midi', 'usb', 'bluetooth', 'wi-fi', 'any', 'led', 'headband', 'chatsworth-format']);
+
 function fail(msg) { console.error('kits.yml: ' + msg); process.exit(1); }
 
 function link(ex, tag) {
@@ -33,20 +35,40 @@ function thumb(ex) {
   if (!/^assets\/hardware\/[\w.-]+\.webp$/.test(ex.image)) fail(`${ex.name}: image must be assets/hardware/<name>.webp`);
   if (!fs.existsSync(path.join(root, ex.image))) fail(`${ex.name}: missing ${ex.image}`);
   if (!ex.image_source) fail(`${ex.name}: image needs image_source (the maker page it came from)`);
-  return `<img class="hw-thumb" src="/${esc(ex.image)}" width="56" height="56" alt="" loading="lazy" decoding="async">`;
+  return `<img class="hw-thumb" src="/${esc(ex.image)}" width="160" height="160" alt="" loading="lazy" decoding="async">`;
 }
 
 function renderHardware(data) {
   const { tag, parts, areas } = data;
+  const copy = [
+    ...Object.values(parts || {}).flatMap(p => [p.role, ...(p.examples || []).flatMap(x => [x.name, x.note])]),
+    ...(areas || []).flatMap(a => [a.name, ...(a.kits || []).flatMap(k => [k.name, k.get, ...(k.parts || []).map(r => r.note)])]),
+  ].filter(Boolean);
+  const firstPerson = copy.find(t => /\b(we|our|ours|us)\b/i.test(t));
+  if (firstPerson) fail(`copy must not say we/our/ours (say "the test setup"): "${firstPerson}"`);
   if (!/^[\w-]+-\d+$/.test(tag || '')) fail('missing or bad tag');
   if (!parts || !Array.isArray(areas) || !areas.length) fail('needs parts and areas');
   for (const [id, p] of Object.entries(parts)) {
     if (!p.role || !Array.isArray(p.examples) || !p.examples.length) fail(`part ${id} needs role and examples`);
     for (const ex of p.examples) if (!ex.name) fail(`part ${id}: example needs a name`);
+    // Roles name the job, not the vendor. Platforms are allowed.
+    for (const ex of p.examples) {
+      const brand = (ex.name.match(/^[A-Za-z][\w-]{2,}/) || [''])[0].toLowerCase();
+      if (brand && !PLATFORMS.has(brand) && p.role.toLowerCase().split(/[^a-z0-9+-]+/).includes(brand)) fail(`part ${id}: role "${p.role}" names the vendor "${brand}"; put brands in examples`);
+    }
   }
 
   const credits = Object.values(parts).flatMap(p => p.examples).filter(e => e.image_credit)
     .map(e => `<a href="${esc(e.image_source)}">${esc(e.name)}</a> by ${esc(e.image_credit)}`);
+  const ICONS = {
+    'Start here': '<path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.8 0"/>',
+    'Media and games': '<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',
+    'Wellness': '<path d="M20.8 5.6a5.5 5.5 0 0 0-7.8 0L12 6.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 22l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/><path d="M3.5 12h4l2-3 3 6 2-3h6"/>',
+    'Learning': '<path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2.5 9 2.5 12 0v-5"/>',
+    'Household': '<path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
+    'News': '<path d="M4 4h13v16H6a2 2 0 0 1-2-2z"/><path d="M17 8h3v10a2 2 0 0 1-2 2"/><path d="M8 8h5M8 12h5M8 16h5"/>',
+  };
+  const icon = name => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || '<circle cx="12" cy="12" r="8"/>'}</svg>`;
   const used = new Set();
   const kitNames = new Map();
   for (const a of areas) for (const k of a.kits || []) {
@@ -69,19 +91,21 @@ function renderHardware(data) {
     used.add(r.part);
     const egs = p.examples.map((ex, i) => {
       const l = link(ex, tag);
-      const a = l ? ` <a class="hw-link${l.exact ? ' exact' : ''}" href="${esc(l.href)}" rel="sponsored noopener" target="_blank">${l.label}</a>` : '';
-      const note = ex.note ? ` <span class="hw-note">${esc(ex.note)}</span>` : '';
-      return `<li><span class="hw-eg">${i ? 'or' : 'e.g.'}</span> ${esc(ex.name)}${a}${note}</li>`;
+      const tip = [l?.label, ex.note].filter(Boolean).join(': ');
+      const name = l
+        ? `<a class="hw-link${l.exact ? ' exact' : ''}" href="${esc(l.href)}" rel="sponsored noopener" target="_blank" title="${esc(tip)}">${esc(ex.name)}</a>`
+        : `<span title="${esc(ex.note || '')}">${esc(ex.name)}</span>`;
+      return `<li>${i ? '<span class="hw-eg">or</span> ' : ''}${name}</li>`;
     }).join('');
     const tags = [
       r.optional ? '<span class="hw-tag">Optional</span>' : '',
-      p.adapter ? '<span class="hw-tag adapter" title="Works through a device adapter. Ours is the supported example; other models need an adapter, and contributions are welcome.">Device adapter</span>' : '',
+      p.adapter ? '<span class="hw-tag adapter" title="Works through a device adapter. The model shown is the supported example; other models need an adapter, and contributions are welcome.">Adapter</span>' : '',
     ].join('');
     const why = r.note ? `<p class="hw-why">${esc(r.note)}</p>` : '';
     const text = [kit.name, p.role, ...p.examples.map(e => e.name), r.note || ''].join(' ').toLowerCase();
     return `<li class="hw-row${r.optional ? ' optional' : ''}" data-text="${esc(text)}">
-            ${thumb(p.examples.find(e => e.image) || p.examples[0])}
-            <div class="hw-what"><h3>${esc(p.role)}${tags}</h3>${why}<ul class="hw-egs">${egs}</ul></div>
+            <div class="hw-photo">${thumb(p.examples.find(e => e.image) || p.examples[0])}${tags ? `<div class="hw-tags">${tags}</div>` : ''}</div>
+            <h3>${esc(p.role)}</h3>${why}<ul class="hw-egs">${egs}</ul>
           </li>`;
   };
 
@@ -97,14 +121,14 @@ function renderHardware(data) {
         usedBy.has(k.id) ? `<p class="hw-needs">Used by ${usedBy.get(k.id).map(u => jump(u.id)).join(', ')}.</p>` : '',
         k.pick === 'one' ? `<p class="hw-pick">Any one of these${k.parts.some(r => r.optional) ? '; the optional parts work with either' : ''}</p>` : '',
       ].join('');
-      sections.push(`<section id="${esc(k.id)}" class="hw-kit" data-area="${aid}">
-        <header class="hw-kit-head"><p class="hw-area">${esc(a.name)}</p><h2>${esc(k.name)}</h2><p class="hw-get">${esc(k.get)}</p>${needs}</header>
-        <ul class="hw-list" style="--rows:${Math.ceil(k.parts.length / 2)}">
+      sections.push(`<section id="${esc(k.id)}" class="hw-kit" style="--n:${k.parts.length}" data-area="${aid}">
+        <header class="hw-kit-head"><p class="hw-area">${icon(a.name)}${esc(a.name)}</p><h2>${esc(k.name)}</h2><p class="hw-get">${esc(k.get)}</p>${needs}</header>
+        <ul class="hw-list">
           ${k.parts.map(ref => partRow(ref, k)).join('\n          ')}
         </ul>
       </section>`);
     }
-    side.push(`<li><a href="#${aid}" data-area="${aid}">${esc(a.name)}<span class="hw-count">${a.kits.length}</span></a></li>`);
+    side.push(`<a class="hw-pill" href="#${aid}" data-area="${aid}">${icon(a.name)}${esc(a.name)}<span class="hw-count">${a.kits.length}</span></a>`);
   }
   const unused = Object.keys(parts).filter(id => !used.has(id));
   if (unused.length) fail(`parts in no kit: ${unused.join(', ')}`);
@@ -115,7 +139,7 @@ function renderHardware(data) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hardware kits: Daylight Station</title>
-  <meta name="description" content="What to get for each thing Daylight Station can do in your home, with the hardware we use as examples.">
+  <meta name="description" content="What to get for each thing Daylight Station can do in your home, with the hardware from the test setup as examples.">
   <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/roboto-condensed-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
@@ -133,32 +157,28 @@ function renderHardware(data) {
   <main class="hw">
     <header class="hw-head">
       <h1>Hardware</h1>
-      <p class="hw-lede">Pick what you want your home to do and see what to get. Parts are named by their job; the models are the ones we use, as examples.</p>
+      <p class="hw-lede">Pick what you want your home to do and see what to get. Parts are named by their job. The models shown are the ones Daylight Station was built and tested with; they are examples, not requirements.</p>
     </header>
 
-    <div class="hw-layout">
-      <aside class="hw-side" aria-label="Kits">
-        <label class="hw-search"><span class="visually-hidden">Filter</span>
-          <input type="search" id="hw-q" placeholder="Filter kits and parts" autocomplete="off">
-        </label>
-        <ul class="hw-cats">
-          <li><a href="#" data-area="" aria-current="true">All kits<span class="hw-count">${total}</span></a></li>
-          ${side.join('\n          ')}
-        </ul>
-        <p class="hw-disclosure">As an Amazon Associate we earn from qualifying purchases. <strong>Amazon</strong> links go to the exact item we bought; <strong>Search Amazon</strong> links open a search. <strong>Device adapter</strong> marks a part whose other models need an adapter first; contributions are welcome.</p>
-      </aside>
-
-      <div class="hw-main">
-        <div class="hw-kits">
-      ${sections.join('\n\n      ')}
-        </div>
-        <p class="hw-empty" hidden>Nothing matches that filter.</p>
-      </div>
+    <div class="hw-bar">
+      <label class="hw-search"><span class="visually-hidden">Filter</span>
+        <input type="search" id="hw-q" placeholder="Filter kits and parts" autocomplete="off">
+      </label>
+      <nav class="hw-cats" aria-label="Areas">
+        <a class="hw-pill" href="#" data-area="" aria-current="true">All<span class="hw-count">${total}</span></a>
+        ${side.join('\n        ')}
+      </nav>
     </div>
+
+    <div class="hw-main">
+      ${sections.join('\n\n      ')}
+      <p class="hw-empty" hidden>Nothing matches that filter.</p>
+    </div>
+    <p class="hw-disclosure">As an Amazon Associate, Daylight Station earns from qualifying purchases. Green links go to the exact item in the test setup; grey links open an Amazon search. <strong>Adapter</strong> marks a part whose other models need a device adapter first; contributions are welcome.</p>
   </main>
 
   <footer class="foot">
-    <p>As an Amazon Associate we earn from qualifying purchases.${credits.length ? ` Photos via Wikimedia Commons: ${credits.join('; ')}.` : ''}</p>
+    <p>As an Amazon Associate, Daylight Station earns from qualifying purchases.${credits.length ? ` Photos via Wikimedia Commons: ${credits.join('; ')}.` : ''}</p>
     <p><a href="https://github.com/daylightstation/daylight-station">github.com/daylightstation/daylight-station</a></p>
   </footer>
 

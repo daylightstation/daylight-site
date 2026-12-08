@@ -1,7 +1,7 @@
 # Hardware kits for /hardware/ (see build.mjs).
 #
-# parts: each physical thing once, named by ROLE. `examples` are the models we
-#   use: each needs `name` and one link source:
+# parts: each physical thing once, named by ROLE. `examples` are the models in
+#   the test setup: each needs `name` and one link source:
 #     asin:   Amazon product ID (from /dp/<ASIN>)  -> tagged product link
 #     search: Amazon search terms                  -> tagged search link
 #     url:    non-Amazon product page
@@ -9,12 +9,15 @@
 #   Optional per example: `note`, `image` (assets/hardware/x.webp) + `image_source`,
 #   and `image_credit` ("Author, licence") for Wikimedia Commons photos, which
 #   the page must credit.
+#   `role` is the part's job, never a vendor: brands belong in `examples`.
+#   Platforms (Android, Zigbee, Z-Wave, ANT+, NFC, MIDI...) are fine in a role.
 #   `adapter: true` marks a part that works through a device-specific adapter:
 #   our model is the supported example, not a requirement.
 # areas -> kits: a kit is one capability. `get` is what you end up with.
 #   `parts` entries are a part id, or {part: id, note: "...", optional: true}.
 #   `needs` lists the shared kits this one builds on (screen, driver, zigbee).
 #   `pick: one` marks a kit whose parts are alternatives.
+# Copy never says we/our/ours: say "the test setup" (the build checks this).
 # Never add prices: the Associates rules forbid static prices.
 
 tag: daylightstati-20
@@ -50,11 +53,11 @@ parts:
     examples:
       - { name: "Zooz 800 Series Z-Wave stick (ZST39 LR)", search: "Zooz ZST39 LR 800 series Z-Wave stick", image: assets/hardware/zooz-zst39.webp, image_source: "https://cloudfree.shop/cdn/shop/files/USB-stick-fixed.png" }
   lutron-bridge:
-    role: Lutron bridge
+    role: Smart lighting bridge
     examples:
       - { name: "Lutron Caseta Smart Bridge Pro (L-BDGPRO2-WH)", search: "Lutron Caseta Smart Bridge Pro L-BDGPRO2-WH", image: assets/hardware/lutron-smart-bridge.webp, image_source: "https://www.beeslighting.com/cdn/shop/files/L-BDG2-WH_Wireless-smart-bridge-02.jpg" }
   redlink-gateway:
-    role: Honeywell RedLINK gateway
+    role: Smart thermostat gateway
     examples:
       - { name: "Honeywell RedLINK Internet Gateway", search: "Honeywell RedLINK Internet Gateway THM6000R7001", image: assets/hardware/honeywell-redlink-gateway.webp, image_source: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRk-kBghVHTxBT4KDRe3RG4BIZrGUOgI7vhiwUqR5tb_omxBPqhHOeUYVE" }
   tv:
@@ -103,7 +106,7 @@ parts:
   touchscreen:
     role: Large display
     examples:
-      - { name: 'NEC MultiSync M651 (65")', search: "NEC MultiSync M651", note: "Ours came second-hand.", image: assets/hardware/nec-m651.webp, image_source: "https://www.sharpdisplays.eu/p/download/v/0dbc2f897ab7e30d81254a1e7f4838f1/cp/Products/LargeFormatDisplays/Products/CurrentProducts/M-Series/Shared/Media/M321-M431_M4914-M551-M651_USB-C/NEC_M651_Back_1600x1200.jpg" }
+      - { name: 'NEC MultiSync M651 (65")', search: "NEC MultiSync M651", note: "The test unit was bought second-hand.", image: assets/hardware/nec-m651.webp, image_source: "https://www.sharpdisplays.eu/p/download/v/0dbc2f897ab7e30d81254a1e7f4838f1/cp/Products/LargeFormatDisplays/Products/CurrentProducts/M-Series/Shared/Media/M321-M431_M4914-M551-M651_USB-C/NEC_M651_Back_1600x1200.jpg" }
   touch-frame:
     role: Touch frame
     examples:
@@ -207,7 +210,7 @@ parts:
   phone:
     role: Android phone
     examples:
-      - { name: "Any recent Android phone; ours is a Samsung Galaxy", search: "Samsung Galaxy unlocked Android phone", image: assets/hardware/samsung-galaxy-phone.webp, image_source: "https://target.scene7.com/is/image/Target/GUEST_e8e82193-490d-4a89-8d60-26b589f2f82f" }
+      - { name: "Any recent Android phone; tested on a Samsung Galaxy", search: "Samsung Galaxy unlocked Android phone", image: assets/hardware/samsung-galaxy-phone.webp, image_source: "https://target.scene7.com/is/image/Target/GUEST_e8e82193-490d-4a89-8d60-26b589f2f82f" }
   tablet:
     role: Android tablet
     examples:
@@ -324,12 +327,12 @@ areas:
           - tv
       - id: driver
         name: Something to drive the screen
-        get: A TV or bare display needs a box that keeps Daylight Station on it full screen. A screen next to the server can plug straight into it, as ours does in the office.
+        get: A TV or bare display needs a box that keeps Daylight Station on it full screen. A screen next to the server can plug straight into it, as the office screen in the test setup does.
         pick: one
         parts:
           - { part: streamer, note: "Living room." }
           - { part: kiosk-pc }
-          - { part: macropad, optional: true, note: "Buttons you map to whatever you like. Ours sit by the office and garage screens." }
+          - { part: macropad, optional: true, note: "Buttons you map to whatever you like. The test setup has one by the office screen and one by the garage screen." }
           - { part: mouse, optional: true, note: "Handy for setting up the streamer." }
       - id: video-calls
         name: Video calls on the TV
@@ -355,7 +358,7 @@ areas:
         parts:
           - { part: hub-pc, note: "Runs the playback hub." }
           - { part: bt-adapter, note: "One per headset or speaker." }
-          - { part: usb-hub, note: "Adds ports for more adapters; ours are two, chained." }
+          - { part: usb-hub, note: "Adds ports for more adapters. The test setup chains two." }
           - sleep-headphones
           - { part: speaker-bulb, optional: true, note: "A speaker in a lamp socket." }
 
@@ -456,8 +459,8 @@ areas:
         parts:
           - { part: zigbee-coordinator, note: "Zigbee: plugs, sensors, buttons and lights." }
           - { part: zwave-stick, optional: true, note: "Z-Wave: wall switches, dimmers and sirens." }
-          - { part: lutron-bridge, optional: true, note: "Lutron Caseta dimmers, fan controls and Pico remotes." }
-          - { part: redlink-gateway, optional: true, note: "Honeywell RedLINK thermostats and heaters." }
+          - { part: lutron-bridge, optional: true, note: "Wall dimmers, fan controls and remotes." }
+          - { part: redlink-gateway, optional: true, note: "Thermostats and heaters." }
       - id: household-tablet
         name: Household devices
         get: The phones and tablets the family already carries.
