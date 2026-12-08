@@ -185,6 +185,10 @@ parts:
       - { name: "CYCLACE exercise bike", search: "CYCLACE exercise bike stationary 330 lbs" }
       - { name: "Niceday recumbent", search: "Niceday recumbent exercise bike", image: assets/hardware/niceday-recumbent-bike.webp, image_source: "https://playitagainsports.com/locations/stpetersburg-fl/product/S000012002/NICEDAY-RECUMBENT-BIKE" }
       - { name: "Radio Flyer trike", search: "Radio Flyer Steer and Stroll Trike" }
+  bike-remote:
+    role: Handlebar remote
+    examples:
+      - { name: "Bluetooth handlebar media button", url: "https://www.aliexpress.us/item/3256809966618563.html", store: true, image: assets/hardware/handlebar-bt-remote.webp, image_source: "https://i.imgur.com/ujUmiDS.png" }
   cadence:
     role: Cadence sensor
     examples:
@@ -452,6 +456,7 @@ spaces:
           - { part: corner-mount, note: "Hangs the display across a corner." }
           - { part: kiosk-pc, note: "Drives the display in kiosk mode." }
           - { part: serial-adapter, note: "Switches the display on and off." }
+          - { part: scene-switch, needs: zigbee, note: "Turns the screen on; needs Zigbee." }
       - id: hr-zones
         name: Live heart-rate zones
         icon: heart-rate-monitor
@@ -460,6 +465,13 @@ spaces:
           - { part: ant-radio, note: "Receives every ANT+ sensor in the room." }
           - { part: hr-monitor, note: "One per person." }
           - { part: hr-watch, optional: true, note: "A watch can broadcast instead of a strap." }
+      - id: gym-camera
+        name: Camera and voice memos
+        icon: camera
+        get: Time-lapses and post-workout notes.
+        parts:
+          - { part: webcam, note: "Pose tracking and workout time-lapses." }
+          - { part: usb-mic, note: "Voice memos after a workout." }
       - id: zone-lights
         name: Zone lighting and fan
         icon: bulb
@@ -483,6 +495,7 @@ spaces:
           - { part: bike, note: "Any bike or trike the sensor straps to." }
           - { part: ant-radio, note: "The same radio as for heart rate." }
           - { part: cadence, note: "One per bike, on the crank." }
+          - { part: bike-remote, note: "Game buttons strapped to the handlebars." }
       - id: movement
         name: Steps, strikes and jumps
         icon: jump-rope
@@ -492,13 +505,6 @@ spaces:
           - { part: vibration, note: "On the punching bag or pull-up bar." }
           - { part: jump-rope, note: "Counts jumps over Bluetooth." }
           - { part: reflex-ball, note: "A drill the screen times." }
-      - id: gym-camera
-        name: Camera and voice memos
-        icon: camera
-        get: Time-lapses and post-workout notes.
-        parts:
-          - { part: webcam, note: "Pose tracking and workout time-lapses." }
-          - { part: usb-mic, note: "Voice memos after a workout." }
       - id: gym-sound
         name: Sound
         icon: volume
@@ -511,16 +517,6 @@ spaces:
         get: One press for common actions.
         parts:
           - { part: macropad, note: "Buttons you map to whatever you like." }
-      - id: gym-scene-switch
-        name: Scene switch
-        icon: toggle-right
-        get: Start a scene from the wall switch.
-        parts:
-          - { part: scene-switch, needs: zigbee, note: "Taps and holds run scenes; needs Zigbee." }
-
-  - name: Study
-    get: A locked-down desk for schoolwork.
-    kits:
       - id: school-desk
         base: true
         name: School desk
@@ -572,13 +568,13 @@ spaces:
           - { part: relay-board, note: "Connects the calculator to the network." }
 
   - name: Piano
-    get: A kiosk above the keys that listens as you play.
+    get: Lessons, sheet music, games and a recording studio on a screen above the keys.
     kits:
       - id: piano-kiosk
         base: true
         name: Piano kiosk
         icon: piano
-        get: A lesson screen above the keys.
+        get: Lessons, games and sheet music at the keys.
         parts:
           - { part: midi-piano, note: "Any piano or keyboard with MIDI out." }
           - { part: tablet, note: "The lesson screen." }
@@ -608,7 +604,7 @@ spaces:
         icon: tools-kitchen-2
         get: "Recipes and lists; software on the roadmap."
         parts:
-          - { part: touch-panel, note: "Same panel as the school desk." }
+          - { part: touch-panel, note: "Shows recipes, lists and the food log." }
       - id: food-logging
         name: Food logging
         icon: scale
