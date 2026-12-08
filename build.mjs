@@ -31,28 +31,34 @@ function renderHardware(data) {
   if (!/^[\w-]+-\d+$/.test(tag || '')) fail('missing or bad tag');
   if (!Array.isArray(categories) || !categories.length) fail('no categories');
 
-  const toc = categories.map(c => `<a href="#${slug(c.id || c.name)}">${esc(c.name)}</a>`).join('');
+  const total = categories.reduce((n, c) => n + (c.items?.length || 0), 0);
+  const side = categories.map(c => {
+    const id = slug(c.id || c.name);
+    return `<li><a href="#${id}" data-cat="${id}">${esc(c.name)}<span class="hw-count">${c.items.length}</span></a></li>`;
+  }).join('\n          ');
+
   const sections = categories.map(c => {
     if (!c.name || !Array.isArray(c.items) || !c.items.length) fail(`category ${c.id || '?'} needs a name and items`);
-    const items = c.items.map(item => {
+    const id = slug(c.id || c.name);
+    const rows = c.items.map(item => {
       if (!item.name || !item.use) fail(`item in ${c.name} needs name and use`);
       const l = link(item, tag);
-      const label = l.amazon ? (item.asin ? 'View on Amazon' : 'Find on Amazon') : 'Product page';
-      const note = item.note ? `<p class="hw-note">${esc(item.note)}</p>` : '';
-      return `<li class="hw-item">
-          <h3>${esc(item.name)}</h3>
-          <p>${esc(item.use)}</p>${note}
-          <a class="hw-link" href="${esc(l.href)}" rel="sponsored noopener" target="_blank">${label}</a>
+      const label = l.amazon ? (item.asin ? 'Amazon' : 'Search Amazon') : 'Maker';
+      const note = item.note ? ` <span class="hw-note">${esc(item.note)}</span>` : '';
+      const text = [item.name, item.use, item.note || ''].join(' ').toLowerCase();
+      return `<li class="hw-row" data-text="${esc(text)}">
+          <div class="hw-what"><h3>${esc(item.name)}</h3><p>${esc(item.use)}${note}</p></div>
+          <a class="hw-link${item.asin ? ' exact' : ''}" href="${esc(l.href)}" rel="sponsored noopener" target="_blank">${label}</a>
         </li>`;
     }).join('\n        ');
     const blurb = c.blurb ? `<p class="hw-blurb">${esc(c.blurb)}</p>` : '';
-    return `<section id="${slug(c.id || c.name)}" class="hw-cat">
-      <h2>${esc(c.name)}</h2>${blurb}
-      <ul class="hw-grid">
-        ${items}
+    return `<section id="${id}" class="hw-cat" data-cat="${id}">
+      <header class="hw-cat-head"><h2>${esc(c.name)}</h2><span class="hw-count">${c.items.length}</span></header>${blurb}
+      <ul class="hw-list">
+        ${rows}
       </ul>
     </section>`;
-  }).join('\n\n    ');
+  }).join('\n\n      ');
 
   return `<!doctype html>
 <html lang="en">
@@ -70,7 +76,7 @@ function renderHardware(data) {
     <a class="brand" href="/"><img src="/assets/logo.svg" width="32" height="32" alt="">Daylight Station</a>
     <nav>
       <a href="/#areas">What it does</a>
-      <a href="/hardware/">Hardware</a>
+      <a href="/hardware/" aria-current="page">Hardware</a>
       <a href="https://github.com/daylightstation/daylight-station">GitHub</a>
     </nav>
   </header>
@@ -78,18 +84,66 @@ function renderHardware(data) {
   <main class="hw">
     <header class="hw-head">
       <h1>Hardware we use</h1>
-      <p class="lede">The devices Daylight Station runs on in our own home, grouped by what they do. Nothing here is required: these are the parts we have tested, not a shopping list.</p>
-      <p class="hw-disclosure">As an Amazon Associate we earn from qualifying purchases. Links marked “Find on Amazon” open a search, because we have not pinned an exact listing.</p>
-      <nav class="hw-toc" aria-label="Categories">${toc}</nav>
+      <p class="hw-lede">The devices Daylight Station runs on in our own home. None of it is required; it is what we have tested.</p>
     </header>
 
-    ${sections}
+    <div class="hw-layout">
+      <aside class="hw-side" aria-label="Filter hardware">
+        <label class="hw-search"><span class="visually-hidden">Filter</span>
+          <input type="search" id="hw-q" placeholder="Filter ${total} items" autocomplete="off">
+        </label>
+        <ul class="hw-cats">
+          <li><a href="#" data-cat="" aria-current="true">All<span class="hw-count">${total}</span></a></li>
+          ${side}
+        </ul>
+        <p class="hw-disclosure">As an Amazon Associate we earn from qualifying purchases. <strong>Amazon</strong> links go to the exact item we bought; <strong>Search Amazon</strong> links open a search.</p>
+      </aside>
+
+      <div class="hw-main">
+      ${sections}
+        <p class="hw-empty" hidden>Nothing matches that filter.</p>
+      </div>
+    </div>
   </main>
 
   <footer class="foot">
     <p>As an Amazon Associate we earn from qualifying purchases.</p>
     <p><a href="https://github.com/daylightstation/daylight-station">github.com/daylightstation/daylight-station</a></p>
   </footer>
+
+  <script>
+  (() => {
+    const q = document.getElementById('hw-q');
+    const links = [...document.querySelectorAll('.hw-cats a')];
+    const sections = [...document.querySelectorAll('.hw-cat')];
+    const empty = document.querySelector('.hw-empty');
+    let cat = '';
+    function apply() {
+      const words = q.value.toLowerCase().split(/\\s+/).filter(Boolean);
+      let shown = 0;
+      for (const s of sections) {
+        let n = 0;
+        for (const r of s.querySelectorAll('.hw-row')) {
+          const ok = (!cat || s.dataset.cat === cat) && words.every(w => r.dataset.text.includes(w));
+          r.hidden = !ok; if (ok) n++;
+        }
+        s.hidden = n === 0; shown += n;
+      }
+      empty.hidden = shown > 0;
+    }
+    function pick(c, scroll) {
+      cat = c;
+      links.forEach(a => a.setAttribute('aria-current', String(a.dataset.cat === c)));
+      apply();
+      if (scroll) document.querySelector('.hw-main').scrollIntoView({ block: 'start', behavior: 'smooth' });
+      history.replaceState(null, '', c ? '#' + c : location.pathname);
+    }
+    links.forEach(a => a.addEventListener('click', e => { e.preventDefault(); pick(a.dataset.cat, true); }));
+    q.addEventListener('input', apply);
+    const h = location.hash.slice(1);
+    if (h && sections.some(s => s.dataset.cat === h)) pick(h, false);
+  })();
+  </script>
 </body>
 </html>
 `;
