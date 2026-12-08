@@ -17,10 +17,20 @@ const PLATFORMS = new Set(['android', 'zigbee', 'z-wave', 'ant+', 'nfc', 'midi',
 const LIMIT = { note: 52, name: 46, exNote: 30, get: 80 };
 // Card text bands, in characters: 1.5 standard deviations either side of the
 // mean when they were set, so no card is far emptier or fuller than the rest.
-const BAND = { role: [7, 23], note: [14, 45], models: [10, 56], card: [41, 111] };
+const BAND = { role: [7, 23], note: [14, 45], models: [10, 56], card: [41, 111], get: [24, 44] };
 const inBand = (n, [lo, hi]) => n >= lo && n <= hi;
 
 function fail(msg) { console.error('kits.yml: ' + msg); process.exit(1); }
+
+// Kit icons: Tabler Icons outline set (MIT), inlined at build time.
+const TABLER = path.join(root, 'node_modules/@tabler/icons/icons/outline');
+function tabler(name, cls) {
+  const f = path.join(TABLER, `${name}.svg`);
+  if (!/^[a-z0-9-]+$/.test(name || '') || !fs.existsSync(f)) fail(`unknown Tabler icon "${name}" (see https://tabler.io/icons)`);
+  const inner = fs.readFileSync(f, 'utf8').replace(/^[\s\S]*?>/, '').replace(/<\/svg>\s*$/, '')
+    .replace(/<path stroke="none"[^>]*\/>/, '').replace(/\s+/g, ' ').trim();
+  return `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
+}
 
 function link(ex, tag) {
   if (ex.nolink) return null;
@@ -93,7 +103,11 @@ function renderHardware(data) {
   for (const a of areas) {
     if (!a.name || !a.get) fail(`space ${a.name || '?'} needs name and get`);
     if (a.kits.filter(k => k.base).length > 1) fail(`space ${a.name}: only one base kit`);
-    for (const k of a.kits) for (const t of [a.get, k.get, k.also]) if (t && t.length > LIMIT.get) fail(`kit ${k.id}: text over ${LIMIT.get} characters: "${t}"`);
+    if (a.get.length > LIMIT.get) fail(`space ${a.name}: get over ${LIMIT.get} characters`);
+    for (const k of a.kits) {
+      if (!k.icon) fail(`kit ${k.id} needs an icon`);
+      if (!k.get || !inBand(k.get.length, BAND.get)) fail(`kit ${k.id}: get (the subline) must be ${BAND.get.join('-')} characters: "${k.get || ''}"`);
+    }
   }
 
   const partRow = (ref, kit) => {
@@ -134,7 +148,7 @@ function renderHardware(data) {
     const groups = a.kits.map(k => {
       total++;
       return `${k.break ? '<div class="hw-break" aria-hidden="true"></div>' : ''}<section id="${esc(k.id)}" class="hw-kit${k.base ? ' base' : ''}" data-n="${k.parts.length}">
-          <header class="hw-kit-head"><h3>${k.base ? '<span class="hw-base">Base<span class="visually-hidden">: </span></span>' : ''}${k.planned ? '<span class="hw-base planned" title="Not built or tested yet; the software is on the roadmap.">Planned<span class="visually-hidden">: </span></span>' : ''}${esc(k.name)}</h3>${k.get || k.also ? `<p class="hw-get">${esc([k.get, k.also].filter(Boolean).join(' '))}</p>` : ''}</header>
+          <header class="hw-kit-head">${tabler(k.icon, 'hw-kit-icon')}<h3>${k.base ? '<span class="hw-base">Base<span class="visually-hidden">: </span></span>' : ''}${k.planned ? '<span class="hw-base planned" title="Not built or tested yet; the software is on the roadmap.">Planned<span class="visually-hidden">: </span></span>' : ''}${esc(k.name)}</h3><p class="hw-get">${esc(k.get)}</p></header>
           <ul class="hw-list">
             ${k.parts.map(ref => partRow(ref, k)).join('\n            ')}
           </ul>
@@ -161,12 +175,15 @@ function renderHardware(data) {
   <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/roboto-condensed-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
+  <script src="/assets/nav.js" defer></script>
 </head>
 <body class="hw-page">
   <header class="nav">
     <a class="brand" href="/"><img src="/assets/logo.svg" width="32" height="32" alt="">Daylight Station</a>
-    <nav>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav id="site-nav">
       <a href="/#areas">What it does</a>
+      <a href="/#how">How it works</a>
       <a href="/hardware/" aria-current="page">Hardware</a>
       <a href="https://github.com/daylightstation/daylight-station">GitHub</a>
     </nav>
@@ -183,6 +200,12 @@ function renderHardware(data) {
     <div class="hw-bar">
       <label class="hw-search"><span class="visually-hidden">Filter</span>
         <input type="search" id="hw-q" placeholder="Filter parts" autocomplete="off">
+      </label>
+      <label class="hw-room"><span class="visually-hidden">Room</span>
+        <select id="hw-room">
+          <option value="">All rooms</option>
+          ${areas.map(a => `<option value="${slug(a.name)}">${esc(a.name)}</option>`).join('')}
+        </select>
       </label>
       <nav class="hw-cats" aria-label="Spaces">
         <a class="hw-pill" href="#" data-area="" aria-current="true">All</a>
@@ -205,6 +228,7 @@ function renderHardware(data) {
   (() => {
     const q = document.getElementById('hw-q');
     const links = [...document.querySelectorAll('.hw-cats a')];
+    const room = document.getElementById('hw-room');
     const spaces = [...document.querySelectorAll('.hw-space')];
     const empty = document.querySelector('.hw-empty');
     let area = '';
@@ -260,10 +284,14 @@ function renderHardware(data) {
       empty.hidden = shown > 0;
       balance();
     }
-    addEventListener('resize', balance);
+    const bar = document.querySelector('.hw-bar');
+    const barH = () => document.documentElement.style.setProperty('--bar-h', bar.offsetHeight + 'px');
+    barH();
+    addEventListener('resize', () => { barH(); balance(); });
     function pick(a, scroll) {
       area = a;
       links.forEach(l => l.setAttribute('aria-current', String(l.dataset.area === a)));
+      room.value = a;
       apply();
       if (scroll) document.querySelector('.hw-main').scrollIntoView({ block: 'start', behavior: 'smooth' });
       history.replaceState(null, '', a ? '#' + a : location.pathname);
@@ -274,6 +302,7 @@ function renderHardware(data) {
       document.getElementById(l.dataset.jump).scrollIntoView({ block: 'start', behavior: 'smooth' });
     }));
     q.addEventListener('input', apply);
+    room.addEventListener('change', () => pick(room.value, true));
     const h = location.hash.slice(1);
     if (h && links.some(l => l.dataset.area === h)) pick(h, false);
     else balance();

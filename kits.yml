@@ -17,7 +17,8 @@
 # spaces -> kits: a space is a place in the house. Its `base: true` kit is the
 #   screen or hub everything else there builds on; the other kits are add-ons,
 #   each listing only the extra parts it needs. Kits take `name`, optional
-#   `get` (one short line) and `also` ("Also works on ..."), `planned: true`
+#   `icon` (a Tabler outline icon name, https://tabler.io/icons) and `get`
+#   (the subline, 24-44 characters; both required), `planned: true`
 #   (not built or tested yet; shows a Planned badge), `break: true` (start a
 #   new line of kits), and `parts`:
 #   {part: id, note: "...", optional: true}. A part may repeat across kits.
@@ -353,17 +354,22 @@ spaces:
       - id: server-pc
         base: true
         name: The server
+        icon: server
+        get: One always-on computer runs it all.
         parts:
           - { part: mini-pc, note: "Runs everything on this page." }
           - { part: router, note: "Every device shares one home network." }
       - id: storage
         name: Storage
-        get: For a large media library.
+        icon: database
+        get: Room for a large media library.
         parts:
           - { part: nas, note: "Keeps the video, music and photos." }
           - { part: nas-drives, note: "Fill the bays as the library grows." }
       - id: backup-power
         name: Backup power
+        icon: battery-charging
+        get: Keeps it running through outages.
         parts:
           - { part: ups, note: "Rides out short power cuts." }
 
@@ -373,6 +379,8 @@ spaces:
       - id: tv-setup
         base: true
         name: TV setup
+        icon: device-remote
+        get: The TV, ready for shows and music.
         parts:
           - { part: tv, note: "Any TV with a spare HDMI port." }
           - { part: streamer, note: "Keeps Daylight Station on the TV full screen." }
@@ -380,17 +388,21 @@ spaces:
           - { part: mouse, optional: true, note: "Handy for setting up the streamer." }
       - id: video-calls
         name: Video calls
+        icon: video
+        get: Calls on the big screen.
         parts:
           - { part: webcam, note: "Sits on top of the TV." }
       - id: retro-games
         break: true
         name: Retro games
-        also: Also works on the gym screen or a tablet.
+        icon: device-gamepad-2
+        get: Console classics, on any screen.
         parts:
           - { part: gamepad, note: "One per player." }
       - id: tap-to-listen
         name: Tap a book to listen
-        get: A child taps a tagged book on the reader to hear it read aloud.
+        icon: book
+        get: Tap a tagged book to hear it read.
         parts:
           - { part: nfc-stickers, note: "One sticker per book." }
           - { part: nfc-reader, note: "Reads the tag." }
@@ -402,6 +414,8 @@ spaces:
       - id: gym-screen
         base: true
         name: Gym screen
+        icon: barbell
+        get: A big touch screen for workouts.
         parts:
           - { part: touchscreen, note: "The screen; a touch frame goes over it." }
           - { part: touch-frame, note: "Fits over the display; touch over USB." }
@@ -410,19 +424,22 @@ spaces:
           - { part: serial-adapter, note: "Switches the display on and off." }
       - id: hr-zones
         name: Live heart-rate zones
-        get: Everyone's heart rate on screen.
+        icon: heart-rate-monitor
+        get: "Everyone's heart rate on screen."
         parts:
           - { part: ant-radio, note: "Receives every ANT+ sensor in the room." }
           - { part: hr-monitor, note: "One per person." }
           - { part: hr-watch, optional: true, note: "A watch can broadcast instead of a strap." }
       - id: zone-lights
         name: Zone lighting and fan
-        get: Lights and a fan that follow the effort.
+        icon: bulb
+        get: Lights and a fan follow the effort.
         parts:
           - { part: led-strip, needs: zigbee, note: "Needs a Zigbee coordinator." }
           - { part: smart-plug, needs: zigbee, note: "Switches the fan; needs a Zigbee coordinator." }
       - id: cycle-game
         name: Cycle game
+        icon: bike
         get: Pedal a stationary bike to play.
         parts:
           - { part: bike, note: "Any bike or trike the sensor straps to." }
@@ -430,6 +447,8 @@ spaces:
           - { part: cadence, note: "One per bike, on the crank." }
       - id: movement
         name: Steps, strikes and jumps
+        icon: jump-rope
+        get: Counts steps, punches and jumps.
         parts:
           - { part: pressure-mat, note: "Counts steps as you stand on it." }
           - { part: vibration, note: "On the punching bag or pull-up bar." }
@@ -437,15 +456,21 @@ spaces:
           - { part: reflex-ball, note: "A drill the screen times." }
       - id: gym-camera
         name: Camera and voice memos
+        icon: camera
+        get: Time-lapses and post-workout notes.
         parts:
           - { part: webcam, note: "Pose tracking and workout time-lapses." }
           - { part: usb-mic, note: "Voice memos after a workout." }
       - id: gym-sound
         name: Sound
+        icon: volume
+        get: Music and cues for the room.
         parts:
           - { part: speaker, note: "Anything with a line input works." }
       - id: gym-buttons
         name: Shortcut buttons
+        icon: keyboard
+        get: One press for common actions.
         parts:
           - { part: macropad, note: "Buttons you map to whatever you like." }
 
@@ -455,26 +480,35 @@ spaces:
       - id: school-desk
         base: true
         name: School desk
+        icon: school
+        get: A locked-down screen for schoolwork.
         parts:
           - { part: touch-panel, note: "Runs the study app; no separate PC." }
           - { part: bt-keyboard, note: "For typed answers." }
       - id: tap-in
         name: Tap-in cards
+        icon: id-badge-2
+        get: Students tap a card to sign in.
         parts:
           - { part: nfc-tags, note: "One card per student, to tap in." }
           - { part: nfc-reader, note: "Reads the card." }
           - { part: relay-board, note: "Connects the reader to the network." }
       - id: slips
         name: Printed slips
+        icon: receipt
+        get: A receipt for each finished task.
         parts:
           - { part: thermal-printer, note: "Prints receipts for finished work." }
           - { part: thermal-paper, note: "80 mm rolls for the printer." }
       - id: scanning
         name: Barcode scanning
+        icon: barcode
+        get: Scan worksheets and books.
         parts:
           - { part: barcode-scanner, note: "Scans printed worksheets and books." }
       - id: quizzes
         name: Bubble-sheet quizzes
+        icon: list-check
         get: Paper quizzes graded on the spot.
         parts:
           - { part: omr-reader, note: "Reads the bubbles; comes with its cable." }
@@ -485,7 +519,8 @@ spaces:
           - { part: laser-printer, optional: true, note: "Overprints questions and names." }
       - id: calculator-link
         name: Calculator link
-        get: A graphing calculator that talks to the study app.
+        icon: calculator
+        get: A graphing calculator talks to the app.
         parts:
           - { part: calculator, note: "Linked through its data port." }
           - { part: ti-link-cable, note: "2.5 mm stereo plug, smaller than headphones." }
@@ -498,6 +533,8 @@ spaces:
       - id: piano-kiosk
         base: true
         name: Piano kiosk
+        icon: piano
+        get: A lesson screen above the keys.
         parts:
           - { part: midi-piano, note: "Any piano or keyboard with MIDI out." }
           - { part: tablet, note: "The lesson screen." }
@@ -505,12 +542,15 @@ spaces:
           - { part: locking-case, note: "Keeps the tablet on the arm." }
       - id: midi-link
         name: MIDI link
-        get: Either one carries the notes to the tablet.
+        icon: plug-connected
+        get: Either one carries notes to the tablet.
         parts:
           - { part: midi-router, note: "Several connections at once; records too." }
           - { part: ble-midi, note: "Simpler: one connection at a time." }
       - id: quiet-practice
         name: Quiet practice
+        icon: headphones
+        get: Practice without filling the house.
         parts:
           - { part: piano-headphones, note: "Plug into the piano's headphone jack." }
 
@@ -521,19 +561,21 @@ spaces:
         base: true
         planned: true
         name: Kitchen screen
-        get: Recipes, lists and ambient controls.
-        also: Software is on the roadmap.
+        icon: tools-kitchen-2
+        get: "Recipes and lists; software on the roadmap."
         parts:
           - { part: touch-panel, note: "Same panel as the school desk." }
       - id: food-logging
         name: Food logging
-        get: Weigh and scan food straight into the log.
+        icon: scale
+        get: Weigh and scan food into the log.
         parts:
           - { part: food-scale, note: "Sends each weight to the log." }
           - { part: barcode-scanner, note: "Scans the package." }
           - { part: relay-board, note: "Connects both to the network." }
       - id: morning-paper
         name: Printed morning paper
+        icon: news
         get: A daily paper off a receipt printer.
         parts:
           - { part: thermal-printer, note: "Prints the daily slip." }
@@ -545,23 +587,29 @@ spaces:
       - id: room-audio
         base: true
         name: Audio hub
-        get: Screen-free; plays through headsets and speakers.
+        icon: broadcast
+        get: Plays to every headset and speaker.
         parts:
           - { part: hub-pc, note: "Runs the playback hub." }
           - { part: bt-adapter, note: "One per headset or speaker." }
           - { part: usb-hub, note: "Adds ports for more adapters." }
       - id: sleep-audio
         name: Sleep headphones
+        icon: zzz
+        get: Bedtime audio without a speaker.
         parts:
           - { part: sleep-headphones, note: "Soft enough to sleep in." }
       - id: dial-a-story
         name: Dial-a-story phone
-        get: A child dials a number to hear a song or story.
+        icon: phone
+        get: Dial a number for a song or story.
         parts:
           - { part: corded-phone, note: "Any touch-tone phone; big buttons help." }
           - { part: phone-adapter, note: "Turns the dialed number into a request." }
       - id: lamp-speaker
         name: Lamp speaker
+        icon: lamp
+        get: Audio from a bedside lamp.
         parts:
           - { part: speaker-bulb, note: "A speaker in a lamp socket." }
 
@@ -571,7 +619,8 @@ spaces:
       - id: zigbee
         base: true
         name: Smart-home radios
-        get: One radio per system. Add only the ones your devices use.
+        icon: antenna
+        get: Add only the radios your devices use.
         parts:
           - { part: zigbee-coordinator, note: "Plugs, sensors, buttons and lights." }
           - { part: zwave-stick, optional: true, note: "Wall switches, dimmers and sirens." }
@@ -579,26 +628,36 @@ spaces:
           - { part: redlink-gateway, optional: true, note: "Thermostats and heaters from one maker." }
       - id: household-devices
         name: Personal devices
+        icon: devices
+        get: The apps on laptop, phone and tablet.
         parts:
           - { part: laptop, note: "Where most people open the web apps." }
           - { part: phone, note: "Runs the Daylight phone app." }
           - { part: tablet, note: "Wall-mounted or handheld; controls audio." }
       - id: energy
         name: Energy dashboard
+        icon: bolt
+        get: Whole-house and per-device power.
         parts:
           - { part: energy-monitor, note: "Whole-house power at the panel." }
           - { part: smart-plug, needs: zigbee, note: "Per-device power; needs Zigbee." }
       - id: cameras
         name: Cameras
+        icon: device-cctv
+        get: Live feeds and doorbell rings.
         parts:
           - { part: camera, note: "Live feeds with detection overlays." }
           - { part: doorbell, note: "A ring puts the door on the screens." }
           - { part: nvr, note: "Records the cameras." }
       - id: eink
         name: E-ink dashboards
+        icon: layout-dashboard
+        get: Agenda and photos on e-paper.
         parts:
           - { part: epaper, note: "Agenda and photos on battery power." }
       - id: car-log
         name: Car log
+        icon: car
+        get: Trips and mileage, logged on their own.
         parts:
           - { part: obd, note: "Trips and mileage, recorded automatically." }

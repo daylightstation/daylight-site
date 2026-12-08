@@ -2,6 +2,11 @@
   "name": "daylight-site",
   "private": true,
   "type": "module",
-  "scripts": { "build": "node build.mjs" },
-  "devDependencies": { "js-yaml": "^4.1.0" }
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "@tabler/icons": "^3.56.0",
+    "js-yaml": "^4.1.0"
+  }
 }
