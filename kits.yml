@@ -442,7 +442,7 @@ spaces:
           - { part: nfc-reader, note: "Reads the tag." }
           - { part: relay-board, note: "Connects the reader to the network." }
 
-  - name: Gym
+  - name: Garage gym
     get: A touch screen for workouts, with live sensors and games.
     kits:
       - id: gym-screen
