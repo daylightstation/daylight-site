@@ -200,6 +200,10 @@ parts:
     role: Bluetooth MIDI adapter
     examples:
       - { name: "CME WIDI Master", asin: B08F8F57JX, image: assets/hardware/cme-widi-master.webp, image_source: "https://www.cme-pro.com/widi-master/" }
+  phone:
+    role: Android phone
+    examples:
+      - { name: "Any recent Android phone; ours is a Samsung Galaxy", search: "Samsung Galaxy unlocked Android phone" }
   tablet:
     role: Android tablet
     examples:
@@ -446,9 +450,10 @@ areas:
   - name: Household
     kits:
       - id: household-tablet
-        name: Household tablet
-        get: A shared tablet for the family's day.
+        name: Household devices
+        get: The phones and tablets the family already carries.
         parts:
+          - { part: phone, note: "Runs the Daylight phone app; the model does not matter." }
           - { part: tablet, note: "Drives itself; no extra box needed." }
       - id: eink
         name: E-ink dashboards
