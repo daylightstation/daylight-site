@@ -219,6 +219,10 @@ parts:
     role: Android phone
     examples:
       - { name: "Samsung Galaxy (any recent Android)", search: "Samsung Galaxy unlocked Android phone", image: assets/hardware/samsung-galaxy-phone.webp, image_source: "https://target.scene7.com/is/image/Target/GUEST_e8e82193-490d-4a89-8d60-26b589f2f82f" }
+  laptop:
+    role: Laptop computer
+    examples:
+      - { name: "MacBook Air (any laptop works)", search: "MacBook Air laptop", image: assets/hardware/macbook-air.webp, image_source: "https://commons.wikimedia.org/wiki/File:MacBook_M1.jpg", image_credit: "Wilfredo Rodríguez, CC0" }
   tablet:
     role: Android tablet
     examples:
@@ -528,10 +532,11 @@ spaces:
           - { part: lutron-bridge, optional: true, note: "Wall dimmers and remotes from one maker." }
           - { part: redlink-gateway, optional: true, note: "Thermostats and heaters from one maker." }
       - id: household-devices
-        name: Phones and tablets
+        name: Personal devices
         parts:
+          - { part: laptop, note: "Where most people open the web apps." }
           - { part: phone, note: "Runs the Daylight phone app." }
-          - { part: tablet, note: "A dashboard anywhere in the house." }
+          - { part: tablet, note: "Wall-mounted or handheld; controls audio." }
       - id: energy
         name: Energy dashboard
         parts:
