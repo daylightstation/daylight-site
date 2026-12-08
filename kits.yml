@@ -311,15 +311,6 @@ areas:
           - { part: nas-drives, optional: true }
           - { part: ups, optional: true, note: "Rides out short power cuts." }
           - { part: router, note: "Every device on this page shares one home network." }
-      - id: zigbee
-        name: Smart-home radios
-        get: Plugs, sensors, switches and thermostats reach the server through one radio per system. Add only the ones your devices use.
-        parts:
-          - { part: zigbee-coordinator, note: "Zigbee: plugs, sensors, buttons and lights." }
-          - { part: zwave-stick, optional: true, note: "Z-Wave: wall switches, dimmers and sirens." }
-          - { part: lutron-bridge, optional: true, note: "Lutron Caseta dimmers, fan controls and Pico remotes." }
-          - { part: redlink-gateway, optional: true, note: "Honeywell RedLINK thermostats and heaters." }
-
   - name: Media and games
     kits:
       - id: screen
@@ -454,6 +445,14 @@ areas:
 
   - name: Household
     kits:
+      - id: zigbee
+        name: Smart-home radios
+        get: Plugs, sensors, switches and thermostats reach the server through one radio per system. Add only the ones your devices use.
+        parts:
+          - { part: zigbee-coordinator, note: "Zigbee: plugs, sensors, buttons and lights." }
+          - { part: zwave-stick, optional: true, note: "Z-Wave: wall switches, dimmers and sirens." }
+          - { part: lutron-bridge, optional: true, note: "Lutron Caseta dimmers, fan controls and Pico remotes." }
+          - { part: redlink-gateway, optional: true, note: "Honeywell RedLINK thermostats and heaters." }
       - id: household-tablet
         name: Household devices
         get: The phones and tablets the family already carries.
