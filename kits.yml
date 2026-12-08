@@ -104,6 +104,14 @@ parts:
     examples:
       - { name: "MUSICOZY sleep headphones", asin: B09K4WZGVD, image: assets/hardware/musicozy-sleep-headphones.webp, image_source: "https://www.newegg.com/p/0TH-04V1-000X5" }
       - { name: "Bandou 3.0 headband", search: "Bandou sleep headphones bluetooth headband" }
+  bt-speaker:
+    role: Bluetooth speaker
+    examples:
+      - { name: "Yoto Player", url: "https://us.yotoplay.com/yoto-player", note: "Used as a Bluetooth speaker.", image: assets/hardware/yoto-player.webp, image_source: "https://cdn.shopify.com/s/files/1/0310/7487/7577/files/Player_AJ_Blue_2_768x.png" }
+  lamp-switch:
+    role: Smart light switch
+    examples:
+      - { name: "Lutron Caseta smart switch", search: "Lutron Caseta smart switch" }
   speaker-bulb:
     role: Bluetooth speaker bulb
     examples:
@@ -630,9 +638,9 @@ spaces:
           - { part: bt-adapter, note: "One per headset or speaker." }
           - { part: usb-hub, note: "Adds ports for more adapters." }
       - id: sleep-audio
-        name: Sleep headphones
+        name: Sleep audio
         icon: zzz
-        get: Bedtime audio without a speaker.
+        get: Bedtime audio by headset or speaker.
         parts:
           - { part: sleep-headphones, note: "Soft enough to sleep in." }
       - id: dial-a-story
@@ -645,7 +653,9 @@ spaces:
       - id: lamp-speaker
         name: Lamp speaker
         icon: lamp
+          - { part: bt-speaker, note: "The speaker in a child's room." }
         get: Audio from a bedside lamp.
+        break: true
         parts:
           - { part: speaker-bulb, note: "A speaker in a lamp socket." }
 
@@ -658,6 +668,7 @@ spaces:
         icon: antenna
         get: Add only the radios your devices use.
         parts:
+          - { part: lamp-switch, needs: zigbee, note: "Turns the bulb on and off; needs Lutron." }
           - { part: zigbee-coordinator, note: "Plugs, sensors, buttons and lights." }
           - { part: zwave-stick, optional: true, note: "Wall switches, dimmers and sirens." }
           - { part: lutron-bridge, optional: true, note: "Wall dimmers and remotes from one maker." }
