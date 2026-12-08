@@ -10,6 +10,8 @@ const STATIC = ['index.html', 'styles.css', 'assets'];
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
+const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
 function fail(msg) { console.error('kits.yml: ' + msg); process.exit(1); }
 
 function link(ex, tag) {
@@ -77,20 +79,19 @@ function renderHardware(data) {
   let total = 0;
   const side = [], sections = [];
   for (const a of areas) {
-    const kitLinks = [];
+    const aid = slug(a.name);
     for (const k of a.kits) {
       total++;
       if (k.needs && !kitNames.has(k.needs)) fail(`kit ${k.id}: needs unknown kit "${k.needs}"`);
-      const needs = k.needs ? `<p class="hw-needs">Builds on <a href="#${esc(k.needs)}" data-kit="${esc(k.needs)}">${esc(kitNames.get(k.needs))}</a>.</p>` : '';
-      kitLinks.push(`<li><a href="#${esc(k.id)}" data-kit="${esc(k.id)}">${esc(k.name)}</a></li>`);
-      sections.push(`<section id="${esc(k.id)}" class="hw-kit" data-kit="${esc(k.id)}">
+      const needs = k.needs ? `<p class="hw-needs">Builds on <a href="#${esc(k.needs)}" data-jump="${esc(k.needs)}">${esc(kitNames.get(k.needs))}</a>.</p>` : '';
+      sections.push(`<section id="${esc(k.id)}" class="hw-kit" data-area="${aid}">
         <header class="hw-kit-head"><p class="hw-area">${esc(a.name)}</p><h2>${esc(k.name)}</h2><p class="hw-get">${esc(k.get)}</p>${needs}</header>
         <ul class="hw-list">
           ${k.parts.map(ref => partRow(ref, k)).join('\n          ')}
         </ul>
       </section>`);
     }
-    side.push(`<li class="hw-group"><span>${esc(a.name)}</span><ul>${kitLinks.join('')}</ul></li>`);
+    side.push(`<li><a href="#${aid}" data-area="${aid}">${esc(a.name)}<span class="hw-count">${a.kits.length}</span></a></li>`);
   }
   const unused = Object.keys(parts).filter(id => !used.has(id));
   if (unused.length) fail(`parts in no kit: ${unused.join(', ')}`);
@@ -106,7 +107,7 @@ function renderHardware(data) {
   <link rel="preload" href="/assets/fonts/roboto-condensed-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
 </head>
-<body>
+<body class="hw-page">
   <header class="nav">
     <a class="brand" href="/"><img src="/assets/logo.svg" width="32" height="32" alt="">Daylight Station</a>
     <nav>
@@ -128,14 +129,16 @@ function renderHardware(data) {
           <input type="search" id="hw-q" placeholder="Filter kits and parts" autocomplete="off">
         </label>
         <ul class="hw-cats">
-          <li><a href="#" data-kit="" aria-current="true">All kits<span class="hw-count">${total}</span></a></li>
+          <li><a href="#" data-area="" aria-current="true">All kits<span class="hw-count">${total}</span></a></li>
           ${side.join('\n          ')}
         </ul>
         <p class="hw-disclosure">As an Amazon Associate we earn from qualifying purchases. <strong>Amazon</strong> links go to the exact item we bought; <strong>Search Amazon</strong> links open a search. <strong>Device adapter</strong> marks a part whose other models need an adapter first; contributions are welcome.</p>
       </aside>
 
       <div class="hw-main">
+        <div class="hw-kits">
       ${sections.join('\n\n      ')}
+        </div>
         <p class="hw-empty" hidden>Nothing matches that filter.</p>
       </div>
     </div>
@@ -149,34 +152,38 @@ function renderHardware(data) {
   <script>
   (() => {
     const q = document.getElementById('hw-q');
-    const links = [...document.querySelectorAll('a[data-kit]')];
+    const links = [...document.querySelectorAll('.hw-cats a')];
     const kits = [...document.querySelectorAll('.hw-kit')];
     const empty = document.querySelector('.hw-empty');
-    let kit = '';
+    let area = '';
     function apply() {
       const words = q.value.toLowerCase().split(/\\s+/).filter(Boolean);
       let shown = 0;
       for (const s of kits) {
         let n = 0;
         for (const r of s.querySelectorAll('.hw-row')) {
-          const ok = (!kit || s.dataset.kit === kit) && words.every(w => r.dataset.text.includes(w));
+          const ok = (!area || s.dataset.area === area) && words.every(w => r.dataset.text.includes(w));
           r.hidden = !ok; if (ok) n++;
         }
         s.hidden = n === 0; shown += n;
       }
       empty.hidden = shown > 0;
     }
-    function pick(k, scroll) {
-      kit = k;
-      document.querySelectorAll('.hw-cats a').forEach(a => a.setAttribute('aria-current', String(a.dataset.kit === k)));
+    function pick(a, scroll) {
+      area = a;
+      links.forEach(l => l.setAttribute('aria-current', String(l.dataset.area === a)));
       apply();
       if (scroll) document.querySelector('.hw-main').scrollIntoView({ block: 'start', behavior: 'smooth' });
-      history.replaceState(null, '', k ? '#' + k : location.pathname);
+      history.replaceState(null, '', a ? '#' + a : location.pathname);
     }
-    links.forEach(a => a.addEventListener('click', e => { e.preventDefault(); pick(a.dataset.kit, true); }));
+    links.forEach(l => l.addEventListener('click', e => { e.preventDefault(); pick(l.dataset.area, true); }));
+    document.querySelectorAll('a[data-jump]').forEach(l => l.addEventListener('click', e => {
+      e.preventDefault(); q.value = ''; pick('', false);
+      document.getElementById(l.dataset.jump).scrollIntoView({ block: 'start', behavior: 'smooth' });
+    }));
     q.addEventListener('input', apply);
     const h = location.hash.slice(1);
-    if (h && kits.some(s => s.dataset.kit === h)) pick(h, false);
+    if (h && links.some(l => l.dataset.area === h)) pick(h, false);
   })();
   </script>
 </body>

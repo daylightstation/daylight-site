@@ -129,12 +129,12 @@ section h2 { font: 400 clamp(32px, 5vw, 52px)/1.1 var(--serif); margin: 0 0 32px
 /* Hardware page */
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .nav nav a[aria-current="page"] { color: var(--ink); }
-.hw { max-width: 1200px; margin: 0 auto; padding: 8px 24px 0; }
+.hw { max-width: 1440px; margin: 0 auto; padding: 8px 24px 0; }
 .hw-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; padding: 4px 0 20px; border-bottom: 1px solid var(--line); margin-bottom: 28px; }
 .hw-head h1 { font: 400 clamp(30px, 4vw, 40px)/1.1 var(--serif); letter-spacing: -0.01em; margin: 0; }
 .hw-lede { margin: 0; color: var(--muted); font-size: 16px; }
 
-.hw-layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 56px; align-items: start; }
+.hw-layout { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 48px; align-items: start; }
 .hw-side { position: sticky; top: 20px; }
 .hw-search input {
   width: 100%; font: inherit; font-size: 15px; padding: 10px 12px; margin-bottom: 20px;
@@ -155,9 +155,10 @@ section h2 { font: 400 clamp(32px, 5vw, 52px)/1.1 var(--serif); margin: 0 0 32px
 
 .hw-group > span { display: block; margin: 16px 0 2px; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #a8a396; }
 .hw-group ul { list-style: none; margin: 0; padding: 0; }
-.hw-cats a { padding-top: 4px; padding-bottom: 4px; }
 
-.hw-kit { margin-bottom: 44px; scroll-margin-top: 24px; }
+.hw-kits { columns: 2 400px; column-gap: 48px; }
+.hw-kit { margin-bottom: 40px; scroll-margin-top: 24px; break-inside: avoid; }
+.hw-kit[hidden] { display: none; }
 .hw-area { margin: 0 0 2px; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
 .hw-kit-head h2 { font: 400 clamp(24px, 3vw, 30px)/1.15 var(--serif); margin: 0; }
 .hw-get { color: var(--muted); margin: 4px 0 0; font-size: 16px; }
@@ -195,3 +196,4 @@ section h2 { font: 400 clamp(32px, 5vw, 52px)/1.1 var(--serif); margin: 0 0 32px
   .hw-cats .hw-count { margin-left: 6px; }
   .hw-row { gap: 12px; align-items: start; }
 }
+.hw-page .nav, .hw-page .foot { max-width: 1440px; }
