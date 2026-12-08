@@ -422,17 +422,18 @@ areas:
         parts:
           - { part: touch-panel, note: "Drives itself; no extra box needed." }
           - { part: bt-keyboard, note: "For typed answers." }
+          - { part: nfc-tags, note: "One per student, to tap in." }
+          - nfc-reader
+          - { part: relay-board, note: "Connects the reader to the network." }
           - { part: thermal-printer, note: "Prints slips." }
           - { part: barcode-scanner, note: "Scans codes." }
       - id: quizzes
         name: Bubble-sheet quizzes
-        get: Paper quizzes graded on the spot, with tap-in cards.
+        get: Paper quizzes graded on the spot.
         parts:
           - omr-reader
           - relay-board
           - rs232-base
-          - nfc-reader
-          - nfc-tags
       - id: calculator-link
         name: Calculator link
         get: A graphing calculator that talks to the study app.
