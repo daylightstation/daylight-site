@@ -253,7 +253,7 @@ parts:
   nfc-stickers:
     role: NFC stickers
     examples:
-      - { name: "NTAG215 stickers", asin: B0CJ4GHWTB }
+      - { name: "NTAG215 stickers", asin: B0CJ4GHWTB, image: assets/hardware/ntag215-stickers.webp, image_source: "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcTy4PiLx2KGqTQTtA0C8JCCnBo3gR4285elwqsJze9NWsb3lIkWoQtixCAy1Uj8E4jRkr0pYp3caGy8QjCD7u0nxblNVtA3aaiRCbcVMV8O6MUwh3xlUYGSL9rLzX9osiEX_2hhhWNDeA" }
   calculator:
     role: Graphing calculator
     adapter: true
