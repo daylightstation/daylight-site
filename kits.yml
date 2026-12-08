@@ -56,7 +56,7 @@ parts:
   redlink-gateway:
     role: Honeywell RedLINK gateway
     examples:
-      - { name: "Honeywell RedLINK Internet Gateway", search: "Honeywell RedLINK Internet Gateway THM6000R7001" }
+      - { name: "Honeywell RedLINK Internet Gateway", search: "Honeywell RedLINK Internet Gateway THM6000R7001", image: assets/hardware/honeywell-redlink-gateway.webp, image_source: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRk-kBghVHTxBT4KDRe3RG4BIZrGUOgI7vhiwUqR5tb_omxBPqhHOeUYVE" }
   tv:
     role: TV with HDMI
     examples:
