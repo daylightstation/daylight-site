@@ -431,6 +431,7 @@ areas:
         name: Bubble-sheet quizzes
         get: Paper quizzes graded on the spot.
         parts:
+          - { part: laser-printer, note: "Prints the bubble sheets." }
           - omr-reader
           - relay-board
           - rs232-base
