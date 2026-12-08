@@ -183,10 +183,10 @@ parts:
     role: Locking tablet case
     examples:
       - { name: "TABcare anti-theft metal case", search: "TABcare locking anti-theft metal case Samsung Galaxy Tab", note: "TABcare makes one per tablet model.", image: assets/hardware/tabcare-metal-case.webp, image_source: "https://www.tabcare.com/products/galaxy97-metal" }
-  zigbee-button:
-    role: Zigbee button
+  piano-headphones:
+    role: Wired headphones
     examples:
-      - { name: "THIRDREALITY smart button", asin: B0BTGXWXPR, image: assets/hardware/thirdreality-smart-button.webp, image_source: "https://www.thirdreality.com/products/smart-button" }
+      - { name: "Acer kids wired headphones (volume-limited)", search: "Acer kids wired headphones volume limit", image: assets/hardware/acer-kids-headphones.webp, image_source: "https://www.aliexpress.us/item/3256812998419063.html" }
   touch-panel:
     role: Touch panel
     adapter: true
@@ -371,7 +371,7 @@ areas:
           - tablet
           - vesa-arm
           - locking-case
-          - { part: zigbee-button, optional: true, note: "Wakes the screen; needs the Zigbee network." }
+          - { part: piano-headphones, note: "Plugged into the piano with a 1/4-inch adapter, for quiet practice." }
       - id: school-desk
         name: School desk
         get: A locked-down panel for schoolwork.
