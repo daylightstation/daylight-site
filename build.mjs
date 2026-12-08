@@ -12,7 +12,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 
 const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-const PLATFORMS = new Set(['android', 'zigbee', 'z-wave', 'ant+', 'nfc', 'midi', 'usb', 'bluetooth', 'wi-fi', 'any', 'led', 'headband', 'chatsworth-format']);
+const PLATFORMS = new Set(['android', 'zigbee', 'z-wave', 'ant+', 'nfc', 'midi', 'usb', 'bluetooth', 'wi-fi', 'db9', 'any', 'led', 'headband', 'chatsworth-format']);
 
 const LIMIT = { note: 52, name: 46, exNote: 30, get: 80 };
 // Card text bands, in characters: 1.5 standard deviations either side of the

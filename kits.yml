@@ -260,7 +260,11 @@ parts:
     role: OMR reader
     adapter: true
     examples:
-      - { name: "Chatsworth Data OMR scanner", search: "Chatsworth Data OMR scanner", note: "Bought used; rare.", image: assets/hardware/chatsworth-omr.webp, image_source: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTAseoA5LjG_CE4JkU4qZDQD3JqggPEybqI1xNDQMHunQ" }
+      - { name: "Chatsworth OMR 1100 scanner", search: "Chatsworth Data OMR scanner", note: "Bought used; rare.", image: assets/hardware/chatsworth-omr.webp, image_source: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTAseoA5LjG_CE4JkU4qZDQD3JqggPEybqI1xNDQMHunQ" }
+  db9-breakout:
+    role: DB9 breakout board
+    examples:
+      - { name: "DB9 male screw-terminal breakout", search: "DB9 male breakout board screw terminal", image: assets/hardware/db9-breakout.webp, image_source: "https://core-electronics.com.au/db9-male-breakout-board.html" }
   omr-sheets:
     role: OMR answer sheets
     examples:
@@ -447,8 +451,9 @@ spaces:
         name: Bubble-sheet quizzes
         get: Paper quizzes graded on the spot.
         parts:
-          - { part: omr-reader, note: "Reads the filled-in bubbles." }
+          - { part: omr-reader, note: "Reads the bubbles; comes with its cable." }
           - { part: omr-sheets, note: "The reader only takes its own format." }
+          - { part: db9-breakout, note: "Wires the reader's cable to the RS-232 base." }
           - { part: rs232-base, note: "Gives the relay board a serial port." }
           - { part: relay-board, note: "Connects the reader to the network." }
           - { part: laser-printer, optional: true, note: "Overprints questions and names." }
