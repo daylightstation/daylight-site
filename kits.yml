@@ -219,6 +219,14 @@ parts:
     role: Android phone
     examples:
       - { name: "Samsung Galaxy (any recent Android)", search: "Samsung Galaxy unlocked Android phone", image: assets/hardware/samsung-galaxy-phone.webp, image_source: "https://target.scene7.com/is/image/Target/GUEST_e8e82193-490d-4a89-8d60-26b589f2f82f" }
+  phone-adapter:
+    role: Analog phone adapter
+    examples:
+      - { name: "Grandstream HT801 V2", url: "https://www.ipphone-warehouse.com/grandstream-ht801-v2-1-port-ata-analog-telephone-adapter", image: assets/hardware/grandstream-handytone.webp, image_source: "https://www.8x8.com/products/devices/grandstream-ht801-ata" }
+  corded-phone:
+    role: Corded phone
+    examples:
+      - { name: "Big-button corded phone", search: "big button corded phone", image: assets/hardware/big-button-phone.webp, image_source: "https://i.imgur.com/L5yMJa2.png" }
   laptop:
     role: Laptop computer
     examples:
@@ -519,6 +527,12 @@ spaces:
         name: Sleep headphones
         parts:
           - { part: sleep-headphones, note: "Soft enough to sleep in." }
+      - id: dial-a-story
+        name: Dial-a-story phone
+        get: A child dials a number to hear a song or story.
+        parts:
+          - { part: corded-phone, note: "Any touch-tone phone; big buttons help." }
+          - { part: phone-adapter, note: "Turns the dialed number into a request." }
       - id: lamp-speaker
         name: Lamp speaker
         parts:
