@@ -226,9 +226,12 @@ parts:
     examples:
       - { name: "M5Stack Unit NFC (ST25R3916)", search: "M5Stack Unit NFC ST25R3916", image: assets/hardware/m5stack-unit-nfc.webp, image_source: "https://shop.m5stack.com/products/nfc-universal-unit-st25r3916" }
   nfc-tags:
-    role: NFC tags
+    role: NFC cards
     examples:
       - { name: "NTAG215 cards", asin: B0DR2Y4YYF, image: assets/hardware/ntag215-cards-generic.webp, image_source: "https://tagtixrfid.com/products/nfc-card-ntag215" }
+  nfc-stickers:
+    role: NFC stickers
+    examples:
       - { name: "NTAG215 stickers", asin: B0CJ4GHWTB }
   calculator:
     role: Graphing calculator
@@ -308,6 +311,13 @@ areas:
         get: Family calls from the couch.
         needs: [screen, driver]
         parts: [webcam]
+      - id: tap-to-listen
+        name: Tap a book to listen
+        get: Stick a tag on a book, and a child can tap it on the reader to hear it read aloud.
+        parts:
+          - { part: nfc-stickers, note: "One per book." }
+          - nfc-reader
+          - { part: relay-board, note: "Connects the reader to the network." }
       - id: room-audio
         name: Room-by-room audio
         get: Bedtime audio that starts on its own in each room.
