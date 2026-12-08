@@ -178,7 +178,6 @@ section h2 { font: 400 clamp(32px, 5vw, 52px)/1.1 var(--serif); margin: 0 0 32px
   .hw-head { padding: 0 0 4px; margin-bottom: 4px; }
   .hw-head h1 { font-size: 28px; }
   .hw-lede { font-size: 15px; line-height: 1.45; }
-  .hw-disclosure { font-size: 12px; margin-bottom: 4px; }
   .hw-legend { display: none; }
   .hw-bar { margin-bottom: 8px; }
   .hw-space { padding: 16px 0 18px; }
@@ -232,6 +231,7 @@ section h2 { font: 400 clamp(32px, 5vw, 52px)/1.1 var(--serif); margin: 0 0 32px
 .hw-disclosure { margin: 0 0 10px; max-width: 78ch; font-size: 13px; color: var(--muted); }
 .hw-lede { max-width: 78ch; }
 .hw-note { display: block; font-style: italic; font-weight: 400; color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hw-disc-short { display: none; }
 .hw-disclosure strong { font-weight: 600; color: var(--ink); }
 
 @media (max-width: 560px) {
@@ -248,3 +248,10 @@ section h2 { font: 400 clamp(32px, 5vw, 52px)/1.1 var(--serif); margin: 0 0 32px
 }
 .hw-page .nav, .hw-page .foot { max-width: 1440px; }
 .hw-pick { margin: 10px 0 -4px; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+
+/* Phones: the affiliate disclosure stays on one line. */
+@media (max-width: 760px) {
+  .hw-disclosure { font-size: min(12px, calc((100vw - 48px) / 29.6)); white-space: nowrap; overflow: hidden; margin-bottom: 4px; }
+  .hw-disc-long { display: none; }
+  .hw-disc-short { display: inline; }
+}

@@ -195,7 +195,7 @@ function renderHardware(data) {
       <p class="hw-lede">What to get, room by room. The models are the ones Daylight Station was tested with: examples, not requirements.</p>
     </header>
 
-    <p class="hw-disclosure">As an Amazon Associate, Daylight Station earns from qualifying purchases.<span class="hw-legend"> Green links go to the exact item in the test setup; grey links open an Amazon search. <strong>Adapter</strong> marks a part whose other models need a device adapter first; <a href="https://github.com/daylightstation/daylight-station">contributions are welcome</a>.</span></p>
+    <p class="hw-disclosure"><span class="hw-disc-long">As an Amazon Associate, Daylight Station earns from qualifying purchases.</span><span class="hw-disc-short">Daylight Station earns from qualifying Amazon purchases.</span><span class="hw-legend"> Green links go to the exact item in the test setup; grey links open an Amazon search. <strong>Adapter</strong> marks a part whose other models need a device adapter first; <a href="https://github.com/daylightstation/daylight-station">contributions are welcome</a>.</span></p>
 
     <div class="hw-bar">
       <label class="hw-search"><span class="visually-hidden">Filter</span>
