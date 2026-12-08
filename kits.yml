@@ -82,7 +82,7 @@ parts:
   speaker:
     role: Speaker
     examples:
-      - { name: "Bose Acoustic Wave Music System II", search: "Bose Acoustic Wave Music System II", note: "Discontinued; look for used units.", image: assets/hardware/bose-acoustic-wave-music-system-ii.webp, image_source: "https://porterelectronics.com/bose-acoustic-wave-music-system-ii-graphite-gray/" }
+      - { name: "Bose Acoustic Wave Music System (CD-3000)", search: "Bose Acoustic Wave Music System CD-3000", note: "Discontinued; look for used units.", image: assets/hardware/bose-cd-3000.webp, image_source: "https://i.ebayimg.com/images/g/qzgAAOSwNoxm6dQf/s-l1200.jpg" }
   touchscreen:
     role: Touchscreen display
     examples:
@@ -324,7 +324,7 @@ areas:
           - { part: webcam, optional: true, note: "Pose tracking and workout time-lapses." }
           - { part: usb-mic, optional: true, note: "Voice memos after a workout." }
           - { part: serial-adapter, optional: true, note: "Switches the display on and off." }
-          - { part: speaker, optional: true }
+          - { part: speaker, optional: true, note: "Garage sound; anything with a line input works." }
       - id: hr-zones
         name: Live heart-rate zones
         get: Everyone's heart rate on screen, with lights and a fan that follow the effort.
