@@ -221,7 +221,7 @@ function renderHardware(data) {
 
   <footer class="foot">
     <p>${credits.length ? `Photos via Wikimedia Commons: ${credits.join('; ')}.` : ''}</p>
-    <p><a href="https://github.com/daylightstation/daylight-station">github.com/daylightstation/daylight-station</a></p>
+    <p><a href="https://github.com/daylightstation/daylight-station">github.com/daylightstation/daylight-station</a> &middot; <a href="https://uplink.daylightstation.dev/privacy">Privacy</a></p>
   </footer>
 
   <script>
@@ -336,3 +336,17 @@ const page = renderHardware(yaml.load(fs.readFileSync(path.join(root, 'kits.yml'
 fs.mkdirSync(path.join(out, 'hardware'));
 fs.writeFileSync(path.join(out, 'hardware/index.html'), page.html);
 console.log(`built dist/ with hardware page: ${page.total} kits, ${page.parts} parts`);
+
+// Analytics: added only when the hosting settings provide it (set by deploy/run.sh from
+// Infisical), so this public repo names no site id or proxy path. The script and its
+// beacon load from this site's own domain through hosting rewrites.
+const { CLICKY_SITE_ID, CLICKY_JS_PATH } = process.env;
+if (CLICKY_SITE_ID && CLICKY_JS_PATH) {
+  const tag = `<script async data-id="${esc(CLICKY_SITE_ID)}" src="${esc(CLICKY_JS_PATH)}"></script>`;
+  const pages = fs.readdirSync(out, { recursive: true }).filter(f => f.endsWith('.html'));
+  for (const f of pages) {
+    const file = path.join(out, f);
+    fs.writeFileSync(file, fs.readFileSync(file, 'utf8').replace('</head>', `  ${tag}\n</head>`));
+  }
+  console.log(`analytics tag added to ${pages.length} pages`);
+}

@@ -51,14 +51,14 @@ const shell = ({ preheader, inner, footer }) => `<!DOCTYPE html>
   @media (max-width:620px){ .pad{padding-left:24px !important;padding-right:24px !important;} .h1{font-size:30px !important;} .code{font-size:30px !important;} }
 </style>
 </head>
-<body style="margin:0;padding:0;background:${C.paper};">
+<body style="margin:0;padding:0;background:${C.tile};">
 <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;">${preheader}&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="${C.paper}" style="background:${C.paper};">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="${C.tile}" style="background:${C.tile};">
 <tr><td align="center" style="padding:24px 12px 40px;">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;">
-    <tr><td bgcolor="${C.tile}" style="background:${C.tile};border:1px solid ${C.line};border-radius:16px;overflow:hidden;">
+    <tr><td bgcolor="${C.paper}" style="background:${C.paper};border:1px solid ${C.line};border-radius:16px;overflow:hidden;">
       ${strip}
-      <div class="pad" style="padding:34px 40px 38px;font:16px/1.6 ${F.sans};color:${C.ink};">
+      <div class="pad" style="padding:34px 40px 38px;font:16px/1.6 ${F.sans};color:${C.ink};text-wrap:pretty;">
 ${inner}
       </div>
     </td></tr>
@@ -75,7 +75,7 @@ ${inner}
     <tr><td align="center" style="padding:22px 12px 0;">
       <table role="presentation" width="48" cellpadding="0" cellspacing="0" border="0"><tr><td height="1" bgcolor="${C.line}" style="height:1px;line-height:1px;font-size:0;background:${C.line};">&nbsp;</td></tr></table>
     </td></tr>
-    <tr><td align="center" style="padding:18px 12px 0;font:12px/1.6 ${F.sans};color:${C.muted};">
+    <tr><td align="center" style="padding:18px 12px 0;font:12px/1.6 ${F.sans};color:${C.muted};text-wrap:pretty;">
 ${footer}
     </td></tr>
   </table>
@@ -88,8 +88,11 @@ const h1 = text => `<h1 class="h1" style="margin:0 0 14px;font:400 34px/1.12 ${F
 const heading = h1('{{heading}}');
 const link = (href, text) => `<a href="${href}" style="color:${C.muted};text-decoration:underline;">${text}</a>`;
 
-const transactionalFooter = `      This is a service message about your Daylight Station account. It is sent even if you have unsubscribed from updates.<br>
-      ${link(SITE, 'daylightstation.dev')}`;
+// Service mail always goes out, but every email still offers a way to stop updates.
+// The sender passes unsubscribe_url (a signed link from the waitlist API).
+const transactionalFooter = `      This is a service message about your Daylight Station account.<br>
+      It is sent even if you have unsubscribed from updates.<br>
+      {{#if unsubscribe_url}}${link('{{unsubscribe_url}}', 'Unsubscribe from updates')} &middot; {{/if}}${link(SITE, 'daylightstation.dev')}`;
 
 const marketingFooter = `      You subscribed to Daylight Station updates. ${link('{{amazonSESUnsubscribeUrl}}', 'Unsubscribe')}<br>
       {{mailing_address}}<br>
@@ -97,7 +100,7 @@ const marketingFooter = `      You subscribed to Daylight Station updates. ${lin
 
 const templates = {
   // General service message: notices, receipts, account changes.
-  // Vars: subject, preheader, heading, body_html, [cta_url, cta_label]
+  // Vars: subject, preheader, heading, body_html, body_text, [cta_url, cta_label, unsubscribe_url]
   'daylight-notice': {
     Subject: '{{subject}}',
     Html: shell({
@@ -107,11 +110,11 @@ const templates = {
 {{#if cta_url}}${button('{{cta_url}}', '{{cta_label}}')}{{/if}}`,
       footer: transactionalFooter,
     }),
-    Text: `{{heading}}\n\n{{body_text}}\n{{#if cta_url}}\n{{cta_label}}: {{cta_url}}\n{{/if}}\n--\nDaylight Station\nhttps://daylightstation.dev\nThis is a service message about your account.`,
+    Text: `{{heading}}\n\n{{body_text}}\n{{#if cta_url}}\n{{cta_label}}: {{cta_url}}\n{{/if}}\n--\nDaylight Station\nhttps://daylightstation.dev\nThis is a service message about your account.{{#if unsubscribe_url}}\nUnsubscribe from updates: {{unsubscribe_url}}{{/if}}`,
   },
 
   // Sign-in / verification code.
-  // Vars: code, minutes, [purpose]
+  // Vars: code, minutes, [purpose, unsubscribe_url]
   'daylight-code': {
     Subject: 'Your Daylight Station code: {{code}}',
     Html: shell({
@@ -119,14 +122,14 @@ const templates = {
       inner: `${h1('Your sign-in code')}
 <p style="margin:0 0 22px;color:${C.muted};">Enter it to {{#if purpose}}{{purpose}}{{else}}sign in{{/if}}. It expires in {{minutes}} minutes.</p>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
-  <td align="center" bgcolor="${C.paper}" style="background:${C.paper};border:1px solid ${C.line};border-radius:12px;padding:20px 12px;">
+  <td align="center" bgcolor="${C.tile}" style="background:${C.tile};border:1px solid ${C.line};border-radius:12px;padding:20px 12px;">
     <span class="code" style="font:600 38px/1 ${F.sans};letter-spacing:0.14em;font-variant-numeric:tabular-nums;color:${C.ink};">{{code}}</span>
   </td>
 </tr></table>
 <p style="margin:22px 0 0;color:${C.muted};font-size:14px;">Didn't ask for this? You can ignore it. Nobody can sign in without the code.</p>`,
       footer: transactionalFooter,
     }),
-    Text: `Your Daylight Station code: {{code}}\n\nEnter it to {{#if purpose}}{{purpose}}{{else}}sign in{{/if}}. It expires in {{minutes}} minutes.\nIf you did not ask for this, ignore this email.\n\n--\nDaylight Station\nhttps://daylightstation.dev`,
+    Text: `Your Daylight Station code: {{code}}\n\nEnter it to {{#if purpose}}{{purpose}}{{else}}sign in{{/if}}. It expires in {{minutes}} minutes.\nIf you did not ask for this, ignore this email.\n\n--\nDaylight Station\nhttps://daylightstation.dev{{#if unsubscribe_url}}\nUnsubscribe from updates: {{unsubscribe_url}}{{/if}}`,
   },
 
   // Newsletter / product update. Send with config set daylight-marketing and
@@ -147,10 +150,18 @@ ${heading}
   },
 };
 
+// No single word alone on the last line: tie the last two words of every text run
+// with a no-break space. Works in every client; text-wrap:pretty covers what clients
+// that support it can do for the variable content.
+export const tieLastWords = html => html.replace(/<(style|title)[\s\S]*?<\/\1>|>([^<>]+)</g, (m, tag, text) => {
+  if (tag || !text || text.trim().split(/\s+/).length < 4) return m;
+  return '>' + text.replace(/ +(\S+)(\s*)$/, '&nbsp;$1$2') + '<';
+});
+
 const out = path.join(path.dirname(new URL(import.meta.url).pathname), 'dist');
 fs.mkdirSync(out, { recursive: true });
 for (const [name, content] of Object.entries(templates)) {
-  const input = { TemplateName: name, TemplateContent: content };
+  const input = { TemplateName: name, TemplateContent: { ...content, Html: tieLastWords(content.Html) } };
   fs.writeFileSync(path.join(out, `${name}.json`), JSON.stringify(input, null, 2));
   console.log(`wrote email/dist/${name}.json`);
 }
