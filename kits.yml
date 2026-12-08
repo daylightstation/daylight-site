@@ -550,7 +550,7 @@ spaces:
           - { part: speaker-bulb, note: "A speaker in a lamp socket." }
 
   - name: Around the house
-    get: Whole-house systems and devices that go from room to room.
+    get: Not tied to any one room; whole-house systems, personal devices and the car.
     kits:
       - id: zigbee
         base: true
