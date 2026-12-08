@@ -45,6 +45,8 @@ function renderHardware(data) {
     for (const ex of p.examples) if (!ex.name) fail(`part ${id}: example needs a name`);
   }
 
+  const credits = Object.values(parts).flatMap(p => p.examples).filter(e => e.image_credit)
+    .map(e => `<a href="${esc(e.image_source)}">${esc(e.name)}</a> by ${esc(e.image_credit)}`);
   const used = new Set();
   const kitNames = new Map();
   for (const a of areas) for (const k of a.kits || []) {
@@ -145,7 +147,7 @@ function renderHardware(data) {
   </main>
 
   <footer class="foot">
-    <p>As an Amazon Associate we earn from qualifying purchases.</p>
+    <p>As an Amazon Associate we earn from qualifying purchases.${credits.length ? ` Photos via Wikimedia Commons: ${credits.join('; ')}.` : ''}</p>
     <p><a href="https://github.com/daylightstation/daylight-station">github.com/daylightstation/daylight-station</a></p>
   </footer>
 

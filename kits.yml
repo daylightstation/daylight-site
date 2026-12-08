@@ -6,7 +6,9 @@
 #     search: Amazon search terms                  -> tagged search link
 #     url:    non-Amazon product page
 #   or `nolink: true` for things you cannot buy new.
-#   Optional per example: `note`, `image` (assets/hardware/x.webp) + `image_source`.
+#   Optional per example: `note`, `image` (assets/hardware/x.webp) + `image_source`,
+#   and `image_credit` ("Author, licence") for Wikimedia Commons photos, which
+#   the page must credit.
 #   `adapter: true` marks a part that works through a device-specific adapter:
 #   our model is the supported example, not a requirement.
 # areas -> kits: a kit is one capability. `get` is what you end up with.
@@ -28,7 +30,7 @@ parts:
   nas-drives:
     role: NAS drives
     examples:
-      - { name: "Seagate Exos 20 TB", search: "Seagate Exos X20 20TB ST20000NM002C" }
+      - { name: "Seagate Exos 20 TB", search: "Seagate Exos X20 20TB ST20000NM002C", image: assets/hardware/seagate-exos-x20.webp, image_source: "https://commons.wikimedia.org/wiki/File:Seagate_EXOS_X20_18_TB_HOF2315_RAW-Export_cens.png", image_credit: "PantheraLeo1359531, CC BY 4.0" }
   zigbee-coordinator:
     role: Zigbee coordinator
     examples:
@@ -68,7 +70,7 @@ parts:
   kiosk-pc:
     role: Small Linux PC
     examples:
-      - { name: "Any mini PC that runs a browser full screen", nolink: true }
+      - { name: "Any mini PC that runs a browser full screen", nolink: true, image: assets/hardware/mini-pc-generic.webp, image_source: "https://commons.wikimedia.org/wiki/File:Intel_NUC8.jpg", image_credit: "Laserlicht, CC BY-SA 4.0" }
   vesa-arm:
     role: VESA arm
     examples:
@@ -97,7 +99,7 @@ parts:
   led-strip:
     role: Zigbee LED strip
     examples:
-      - { name: "GIDEALED Zigbee LED strip", asin: B09MQ2GJDB }
+      - { name: "GIDEALED Zigbee LED strip", asin: B09MQ2GJDB, image: assets/hardware/gidealed-zigbee-led-strip.webp, image_source: "https://www.gidealed.com/products/gidealed-smart-zigbee-3-0-controller-16-4ft-rgbww-led-strip-kit-compatible-hub-bridge-echo-plus-with-app-alexa-voice-control" }
   smart-plug:
     role: Metering smart plug
     examples:
@@ -161,7 +163,7 @@ parts:
     role: Touch panel
     adapter: true
     examples:
-      - { name: 'Facebook Portal 10"', search: "Facebook Portal 10 inch", note: "Discontinued; look for used units." }
+      - { name: 'Facebook Portal 10"', search: "Facebook Portal 10 inch", note: "Discontinued; look for used units.", image: assets/hardware/facebook-portal-10.webp, image_source: "https://about.fb.com/news/2018/10/introducing-portal" }
   thermal-printer:
     role: Thermal receipt printer
     examples:
@@ -196,7 +198,7 @@ parts:
     role: Graphing calculator
     adapter: true
     examples:
-      - { name: "Texas Instruments TI-86", search: "Texas Instruments TI-86 graphing calculator", note: "Discontinued; look for used units." }
+      - { name: "Texas Instruments TI-86", search: "Texas Instruments TI-86 graphing calculator", note: "Discontinued; look for used units.", image: assets/hardware/ti-86.webp, image_source: "https://commons.wikimedia.org/wiki/File:TI-86_Front.jpg", image_credit: "NotInIreland, CC BY-SA 4.0" }
   level-shifter:
     role: Level shifter
     examples:
