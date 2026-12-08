@@ -82,7 +82,7 @@ parts:
   usb-hub:
     role: USB hub
     examples:
-      - { name: "Any 7-port USB 2.0 hub", search: "7 port USB 2.0 hub" }
+      - { name: "3-port USB plug-in hub, sold in pairs", search: "3 port USB hub adapter mini 2 pack", image: assets/hardware/usb-plug-hub.webp, image_source: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxTeRfPF2EKRZw8MsRBtSuiyuN65St7sW8QdrZxF410A" }
   bt-adapter:
     role: USB Bluetooth adapter
     examples:
@@ -351,7 +351,7 @@ areas:
         parts:
           - { part: hub-pc, note: "Runs the playback hub." }
           - { part: bt-adapter, note: "One per headset or speaker." }
-          - { part: usb-hub, note: "Holds the adapters once the box runs out of ports." }
+          - { part: usb-hub, note: "Adds ports for more adapters; ours are two, chained." }
           - sleep-headphones
           - { part: speaker-bulb, optional: true, note: "A speaker in a lamp socket." }
 
