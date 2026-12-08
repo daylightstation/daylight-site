@@ -53,11 +53,11 @@ a { color: inherit; }
   letter-spacing: -0.02em; margin: 0 0 24px;
 }
 /* Two lines, same width: the break always falls after "life", and each line is sized
-   so it fills the hero's width (measured in Iowan Old Style: line 1 is 5.54 em wide,
-   line 2 is 9.39 em). 48px is the hero's side padding; 1152px is its widest content. */
+   to the lede's width below it (40rem, or the screen less the hero's 48px padding).
+   Measured in Iowan Old Style: line 1 is 5.54 em wide, line 2 is 9.39 em. */
 .hero h1 .l1, .hero h1 .l2 { display: block; white-space: nowrap; }
-.hero h1 .l1 { font-size: min(calc((100vw - 48px) * 0.175), 201px); line-height: 1.04; }
-.hero h1 .l2 { font-size: min(calc((100vw - 48px) * 0.1055), 121px); line-height: 1.1; }
+.hero h1 .l1 { font-size: calc(min(100vw - 48px, 40rem) * 0.175); line-height: 1.04; }
+.hero h1 .l2 { font-size: calc(min(100vw - 48px, 40rem) * 0.1055); line-height: 1.1; }
 .lede { max-width: 40rem; margin: 0 auto 32px; color: var(--muted); font-size: 19px; }
 .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 36px; }
 .button {
