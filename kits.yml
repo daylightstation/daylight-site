@@ -680,7 +680,7 @@ spaces:
         parts:
           - { part: laptop, note: "Where most people open the web apps." }
           - { part: phone, note: "Runs the Daylight phone app." }
-          - { part: tablet, note: "Wall-mounted or handheld; controls audio." }
+          - { part: tablet, note: "Wall panel or handheld; runs the apps." }
       - id: energy
         name: Energy dashboard
         icon: bolt
@@ -708,3 +708,21 @@ spaces:
         get: Trips and mileage, logged on their own.
         parts:
           - { part: obd, note: "Trips and mileage, recorded automatically." }
+
+# Shown in the "Plus a box of cables" note under the rooms: examples, not a shopping list.
+cables:
+  - { name: "Outlet extender with USB", asin: B08R6S1M1K }
+  - { name: "USB wall chargers", asin: B097X7YT25 }
+  - { name: "USB-A to USB-C cables", asin: B082Z1YYRK }
+  - { name: "15 ft USB-C cable", asin: B08V95W2TY }
+  - { name: "20 ft USB-C cable", asin: B0BTT6ZT3Q }
+  - { name: "USB-B to USB-C cable", asin: B0GWL122SB }
+  - { name: "USB-C couplers", asin: B0CSVGGLH9 }
+  - { name: "USB splitter, 1 to 2", asin: B08LGG2WYQ }
+  - { name: "4-port USB hub", asin: B0CN3F9Y1Z }
+  - { name: "8-port USB hub", asin: B0DFCBYSBV }
+  - { name: "25 ft DisplayPort to HDMI", asin: B0B76CW342 }
+  - { name: "75 ft Ethernet cable", asin: B01F4XBTH0 }
+  - { name: "5-port Ethernet switch", asin: B00A128S24 }
+  - { name: "MoCA adapter (Ethernet over coax)", asin: B08JD2BK7L }
+  - { name: "Cable management box", asin: B08JC55TTL }

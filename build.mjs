@@ -57,6 +57,12 @@ function thumb(ex) {
 }
 
 function renderHardware(data) {
+  const cables = (data.cables || []).map(c => {
+    const l = link(c, data.tag);
+    const img = `assets/hardware/cables/${c.asin.toLowerCase()}.webp`;
+    if (!fs.existsSync(path.join(root, img))) fail(`missing cable image ${img}`);
+    return `<li><a href="${esc(l.href)}" rel="sponsored noopener" target="_blank"><img src="/${img}" alt="" width="160" height="160" loading="lazy"><span>${esc(c.name).replace(/-/g, '\u2011')}</span></a></li>`;
+  });
   const { tag, parts, spaces: areas } = data;
   const copy = [
     ...Object.values(parts || {}).flatMap(p => [p.role, ...(p.examples || []).flatMap(x => [x.name, x.note])]),
@@ -230,11 +236,16 @@ function renderHardware(data) {
     </div>
 
     <aside class="hw-cables">
-      ${tabler('plug-connected', 'hw-cables-icon')}
-      <div>
-        <h2>Plus a box of cables</h2>
-        <p>Every kit above also needs wiring that isn't listed: USB and power cables, Ethernet runs, USB extensions, hubs, splitters and adapters for this and that. Expect a drawer of it.</p>
+      <div class="hw-cables-head">
+        ${tabler('plug-connected', 'hw-cables-icon')}
+        <div>
+          <h2>Plus a box of cables</h2>
+          <p>Every kit above also needs wiring that isn't listed: USB and power cables, Ethernet runs, USB extensions, hubs, splitters and adapters for this and that. Expect a drawer of it. Some of what the test setup uses:</p>
+        </div>
       </div>
+      <ul class="hw-cable-list">
+        ${cables.join('\n        ')}
+      </ul>
     </aside>
 
     <p class="hw-legend">Green links go to the exact item in the test setup; grey links open an Amazon search. <strong>Adapter</strong> marks a part whose other models need a device adapter first; <a href="https://github.com/daylightstation/daylight-station">contributions are welcome</a>.</p>
