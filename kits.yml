@@ -334,7 +334,7 @@ areas:
           - nfc-reader
           - { part: relay-board, note: "Connects the reader to the network." }
       - id: room-audio
-        name: Centralized audio hub
+        name: Centralized short-range audio
         get: Bedtime audio that starts on its own in each room.
         parts:
           - { part: hub-pc, note: "Runs the playback hub." }
