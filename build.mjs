@@ -192,10 +192,10 @@ function renderHardware(data) {
   <main class="hw">
     <header class="hw-head">
       <h1>Hardware</h1>
-      <p class="hw-lede">Pick a room and see what to get. Each room starts with a base setup; everything after it is an add-on. Parts are named by their job. The models shown are the ones Daylight Station was built and tested with; they are examples, not requirements.</p>
+      <p class="hw-lede">What to get, room by room. The models are the ones Daylight Station was tested with: examples, not requirements.</p>
     </header>
 
-    <p class="hw-disclosure">As an Amazon Associate, Daylight Station earns from qualifying purchases. Green links go to the exact item in the test setup; grey links open an Amazon search. <strong>Adapter</strong> marks a part whose other models need a device adapter first; <a href="https://github.com/daylightstation/daylight-station">contributions are welcome</a>.</p>
+    <p class="hw-disclosure">As an Amazon Associate, Daylight Station earns from qualifying purchases.<span class="hw-legend"> Green links go to the exact item in the test setup; grey links open an Amazon search. <strong>Adapter</strong> marks a part whose other models need a device adapter first; <a href="https://github.com/daylightstation/daylight-station">contributions are welcome</a>.</span></p>
 
     <div class="hw-bar">
       <label class="hw-search"><span class="visually-hidden">Filter</span>
@@ -299,9 +299,23 @@ function renderHardware(data) {
     links.forEach(l => l.addEventListener('click', e => { e.preventDefault(); pick(l.dataset.area, true); }));
     document.querySelectorAll('a[data-jump]').forEach(l => l.addEventListener('click', e => {
       e.preventDefault(); q.value = ''; pick('', false);
+      document.getElementById(l.dataset.jump).classList.add('open'); sync();
       document.getElementById(l.dataset.jump).scrollIntoView({ block: 'start', behavior: 'smooth' });
     }));
-    q.addEventListener('input', apply);
+    // Small screens: each kit folds to its header; tap to open its parts.
+    const small = matchMedia('(max-width: 760px)');
+    const heads = [...document.querySelectorAll('.hw-kit-head')];
+    const sync = () => heads.forEach(h => {
+      if (small.matches) { h.setAttribute('role', 'button'); h.tabIndex = 0; h.setAttribute('aria-expanded', String(h.parentElement.classList.contains('open'))); }
+      else { h.removeAttribute('role'); h.removeAttribute('tabindex'); h.removeAttribute('aria-expanded'); }
+    });
+    heads.forEach(h => {
+      const toggle = () => { if (!small.matches) return; h.parentElement.classList.toggle('open'); sync(); balance(); };
+      h.addEventListener('click', e => { if (!e.target.closest('a')) toggle(); });
+      h.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+    });
+    small.addEventListener('change', sync); sync();
+    q.addEventListener('input', () => { document.querySelector('.hw-main').classList.toggle('searching', !!q.value.trim()); apply(); });
     room.addEventListener('change', () => pick(room.value, true));
     const h = location.hash.slice(1);
     if (h && links.some(l => l.dataset.area === h)) pick(h, false);
