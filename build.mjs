@@ -15,6 +15,10 @@ const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^
 const PLATFORMS = new Set(['android', 'zigbee', 'z-wave', 'ant+', 'nfc', 'midi', 'usb', 'bluetooth', 'wi-fi', 'any', 'led', 'headband', 'chatsworth-format']);
 
 const LIMIT = { note: 52, name: 46, exNote: 30, get: 80 };
+// Card text bands, in characters: 1.5 standard deviations either side of the
+// mean when they were set, so no card is far emptier or fuller than the rest.
+const BAND = { role: [7, 23], note: [14, 45], models: [10, 56], card: [41, 111] };
+const inBand = (n, [lo, hi]) => n >= lo && n <= hi;
 
 function fail(msg) { console.error('kits.yml: ' + msg); process.exit(1); }
 
@@ -96,7 +100,10 @@ function renderHardware(data) {
     const p = parts[r.part];
     if (!p) fail(`kit ${kit.id}: unknown part "${r.part}"`);
     used.add(r.part);
-    if (r.note && r.note.length > LIMIT.note) fail(`kit ${kit.id}: note over ${LIMIT.note} characters: "${r.note}"`);
+    const models = p.examples.reduce((n, e) => n + e.name.length + (e.note || '').length, 0);
+    const sizes = { role: p.role.length, note: (r.note || '').length, models };
+    sizes.card = sizes.role + sizes.note + sizes.models;
+    for (const [f, n] of Object.entries(sizes)) if (!inBand(n, BAND[f])) fail(`kit ${kit.id}, part ${r.part}: ${f} text is ${n} characters; keep it within ${BAND[f].join('-')}`);
     const egs = p.examples.map((ex, i) => {
       const l = link(ex, tag);
       const tip = [l?.label, ex.note].filter(Boolean).join(': ');

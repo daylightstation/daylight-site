@@ -18,8 +18,9 @@
 #   each listing only the extra parts it needs. Kits take `name`, optional
 #   `get` (one short line) and `also` ("Also works on ..."), and `parts`:
 #   {part: id, note: "...", optional: true}. A part may repeat across kits.
-#   Length limits keep the cards even (the build checks them): part note 52,
-#   example name 46, example note 30 characters; at most 3 examples.
+#   Length bands keep the cards even (the build checks them), in characters:
+#   role 7-23, part note 14-45 (every part needs one), all example names and
+#   notes of a part together 10-56, whole card 41-111; at most 3 examples.
 # Copy never says we/our/ours: say "the test setup" (the build checks this).
 # Never add prices: the Associates rules forbid static prices.
 
@@ -31,15 +32,15 @@ parts:
     examples:
       - { name: "Beelink SER5 MAX (Ryzen 7 5800H)", search: "Beelink SER5 MAX Ryzen 7 5800H mini PC", image: assets/hardware/beelink-ser5-max.webp, image_source: "https://www.neweggbusiness.com/product/product.aspx?item=9b-2sw-0012-00144" }
   ups:
-    role: UPS
+    role: Battery backup (UPS)
     examples:
       - { name: "CyberPower PR1500LCD (1500 VA)", search: "CyberPower PR1500LCD 1500VA UPS", image: assets/hardware/cyberpower-1500va.webp, image_source: "https://i5.walmartimages.com/asr/8e515481-c9a5-490e-9273-18b7c439794b.7557069e6d5d44bc7ddd80b1adfddeac.jpeg" }
   router:
-    role: Router
+    role: Wi-Fi router
     examples:
       - { name: "NETGEAR Nighthawk router", search: "NETGEAR Nighthawk router", note: "Any router works.", image: assets/hardware/netgear-nighthawk.webp, image_source: "https://i.ebayimg.com/images/g/WnAAAeSw4HVrDWRL/s-l1600.webp" }
   nas:
-    role: NAS
+    role: Network storage (NAS)
     examples:
       - { name: "UGREEN NASync DXP4800 Plus", search: "UGREEN NASync DXP4800 Plus", image: assets/hardware/ugreen-nasync-dxp4800-plus.webp, image_source: "https://nas.ugreen.com/products/ugreen-nasync-dxp4800-plus-nas-storage" }
   nas-drives:
@@ -56,18 +57,18 @@ parts:
     examples:
       - { name: "Zooz 800 Series Z-Wave stick (ZST39 LR)", search: "Zooz ZST39 LR 800 series Z-Wave stick", image: assets/hardware/zooz-zst39.webp, image_source: "https://cloudfree.shop/cdn/shop/files/USB-stick-fixed.png" }
   lutron-bridge:
-    role: Smart lighting bridge
+    role: Lighting bridge
     examples:
       - { name: "Lutron Caseta Smart Bridge Pro (L-BDGPRO2-WH)", search: "Lutron Caseta Smart Bridge Pro L-BDGPRO2-WH", image: assets/hardware/lutron-smart-bridge.webp, image_source: "https://www.beeslighting.com/cdn/shop/files/L-BDG2-WH_Wireless-smart-bridge-02.jpg" }
   redlink-gateway:
-    role: Smart thermostat gateway
+    role: Thermostat gateway
     examples:
       - { name: "Honeywell RedLINK Internet Gateway", search: "Honeywell RedLINK Internet Gateway THM6000R7001", image: assets/hardware/honeywell-redlink-gateway.webp, image_source: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRk-kBghVHTxBT4KDRe3RG4BIZrGUOgI7vhiwUqR5tb_omxBPqhHOeUYVE" }
   tv:
     role: TV with HDMI
     examples:
-      - { name: 'LG OLED B3 (65")', search: "LG OLED65B3PUA", image: assets/hardware/lg-oled-b3-65.webp, image_source: "https://www.lg.com/us/tvs/lg-oled65b3pua", note: "Living room." }
-      - { name: 'VIZIO V-Series 60" (V605-G3)', search: "VIZIO V605-G3", note: "Can plug into the server." }
+      - { name: 'LG OLED B3 (65")', search: "LG OLED65B3PUA", image: assets/hardware/lg-oled-b3-65.webp, image_source: "https://www.lg.com/us/tvs/lg-oled65b3pua" }
+      - { name: 'VIZIO V-Series 60" (V605-G3)', search: "VIZIO V605-G3" }
   streamer:
     role: Android TV streamer
     examples:
@@ -105,7 +106,7 @@ parts:
   speaker:
     role: Speaker
     examples:
-      - { name: "Bose Acoustic Wave Music System (CD-3000)", search: "Bose Acoustic Wave Music System CD-3000", note: "Discontinued; buy used.", image: assets/hardware/bose-cd-3000.webp, image_source: "https://i.ebayimg.com/images/g/qzgAAOSwNoxm6dQf/s-l1200.jpg" }
+      - { name: "Bose Acoustic Wave (CD-3000)", search: "Bose Acoustic Wave Music System CD-3000", note: "Discontinued; buy used.", image: assets/hardware/bose-cd-3000.webp, image_source: "https://i.ebayimg.com/images/g/qzgAAOSwNoxm6dQf/s-l1200.jpg" }
   touchscreen:
     role: Large display
     examples:
@@ -150,7 +151,7 @@ parts:
       - { name: "COOSPO HW807 armband", asin: B09BCFRKR6, image: assets/hardware/coospo-hw807.webp, image_source: "https://coospo.com/products/hw807-armband-heart-rate-monitor" }
       - { name: "moofit armband", asin: B0DBVJX2TM }
   hr-watch:
-    role: Heart-rate broadcast watch
+    role: Heart-rate watch
     examples:
       - { name: "Garmin Forerunner 245", search: "Garmin Forerunner 245", image: assets/hardware/garmin-forerunner-245.webp, image_source: "https://www.garmin.com/en-US/p/628939" }
   led-strip:
@@ -164,9 +165,9 @@ parts:
   bike:
     role: Stationary bike
     examples:
-      - { name: "CYCLACE stationary exercise bike", search: "CYCLACE exercise bike stationary 330 lbs" }
-      - { name: "Niceday recumbent bike", search: "Niceday recumbent exercise bike", image: assets/hardware/niceday-recumbent-bike.webp, image_source: "https://playitagainsports.com/locations/stpetersburg-fl/product/S000012002/NICEDAY-RECUMBENT-BIKE" }
-      - { name: "Radio Flyer Steer and Stroll trike", search: "Radio Flyer Steer and Stroll Trike", note: "For the smallest riders." }
+      - { name: "CYCLACE exercise bike", search: "CYCLACE exercise bike stationary 330 lbs" }
+      - { name: "Niceday recumbent", search: "Niceday recumbent exercise bike", image: assets/hardware/niceday-recumbent-bike.webp, image_source: "https://playitagainsports.com/locations/stpetersburg-fl/product/S000012002/NICEDAY-RECUMBENT-BIKE" }
+      - { name: "Radio Flyer trike", search: "Radio Flyer Steer and Stroll Trike" }
   cadence:
     role: Cadence sensor
     examples:
@@ -209,7 +210,7 @@ parts:
   midi-router:
     role: MIDI router
     examples:
-      - { name: "Jamcorder", url: "https://www.jamcorder.com/", image: assets/hardware/jamcorder.webp, image_source: "https://www.jamcorder.com/" }
+      - { name: "Jamcorder MIDI recorder", url: "https://www.jamcorder.com/", image: assets/hardware/jamcorder.webp, image_source: "https://www.jamcorder.com/" }
   ble-midi:
     role: Bluetooth MIDI adapter
     examples:
@@ -259,9 +260,9 @@ parts:
   omr-sheets:
     role: OMR answer sheets
     examples:
-      - { name: "Chatsworth-format 50-question card (form 3705)", url: "https://printlpp.com/", note: "Sold in packs of 500.", image: assets/hardware/chatsworth-3705-card.webp, image_source: "https://i.imgur.com/N6xZCC7.jpeg" }
+      - { name: "Chatsworth-format card (form 3705)", url: "https://printlpp.com/", note: "Sold in packs of 500.", image: assets/hardware/chatsworth-3705-card.webp, image_source: "https://i.imgur.com/N6xZCC7.jpeg" }
   rs232-base:
-    role: RS-232 base for the relay board
+    role: RS-232 base
     examples:
       - { name: "M5Stack ATOMIC RS232 Base", search: "M5Stack ATOMIC RS232 Base", image: assets/hardware/m5stack-atomic-rs232-base.webp, image_source: "https://shop.m5stack.com/products/atomic-rs232-base-w-o-atom-lite" }
   nfc-reader:
@@ -289,8 +290,8 @@ parts:
     role: E-paper panel
     adapter: true
     examples:
-      - { name: 'Seeed reTerminal E1004 (13.3" color)', search: "Seeed reTerminal E1004", image: assets/hardware/seeed-reterminal-e1004.webp, image_source: "https://www.seeedstudio.com/reTerminal-E1004-p-6692.html" }
-      - { name: 'Seeed reTerminal E1003 (10.3")', search: "Seeed reTerminal E1003", image: assets/hardware/seeed-reterminal-e1003.webp, image_source: "https://www.seeedstudio.com/reTerminal-E1003-p-6731.html" }
+      - { name: 'Seeed reTerminal E1004', search: "Seeed reTerminal E1004", image: assets/hardware/seeed-reterminal-e1004.webp, image_source: "https://www.seeedstudio.com/reTerminal-E1004-p-6692.html" }
+      - { name: 'Seeed reTerminal E1003', search: "Seeed reTerminal E1003", image: assets/hardware/seeed-reterminal-e1003.webp, image_source: "https://www.seeedstudio.com/reTerminal-E1003-p-6731.html" }
   energy-monitor:
     role: Energy monitor
     examples:
@@ -300,7 +301,7 @@ parts:
     examples:
       - { name: "Reolink Elite Pro floodlight", asin: B0DXJTPBYT, image: assets/hardware/reolink-elite-pro-floodlight-poe.webp, image_source: "https://reolink.com/us/product/elite-pro-floodlight-poe/" }
   nvr:
-    role: NVR
+    role: Camera recorder (NVR)
     examples:
       - { name: "Reolink NVR", asin: B09Y5VTBQW, image: assets/hardware/reolink-nvr.webp, image_source: "https://reolink.com/us/product/rln8-410/" }
   obd:
@@ -326,7 +327,9 @@ spaces:
       - id: storage
         name: Storage
         get: For a large media library.
-        parts: [nas, nas-drives]
+        parts:
+          - { part: nas, note: "Holds a large media library." }
+          - { part: nas-drives, note: "Fill the bays as the library grows." }
       - id: backup-power
         name: Backup power
         parts:
@@ -355,7 +358,7 @@ spaces:
         name: Tap a book to listen
         get: A child taps a tagged book on the reader to hear it read aloud.
         parts:
-          - { part: nfc-stickers, note: "One per book." }
+          - { part: nfc-stickers, note: "One sticker per book." }
           - { part: nfc-reader, note: "Reads the tag." }
           - { part: relay-board, note: "Connects the reader to the network." }
 
@@ -366,11 +369,11 @@ spaces:
         base: true
         name: Gym screen
         parts:
-          - { part: touchscreen, note: "The screen itself, with a touch frame over it." }
-          - { part: touch-frame, note: "Fits over the display; reports touches over USB." }
-          - { part: corner-mount, note: "Hangs the display across a corner of the room." }
-          - { part: kiosk-pc, note: "Drives the display in full-screen kiosk mode." }
-          - { part: serial-adapter, note: "RS-232 to the display, to switch it on and off." }
+          - { part: touchscreen, note: "The screen; a touch frame goes over it." }
+          - { part: touch-frame, note: "Fits over the display; touch over USB." }
+          - { part: corner-mount, note: "Hangs the display across a corner." }
+          - { part: kiosk-pc, note: "Drives the display in kiosk mode." }
+          - { part: serial-adapter, note: "Switches the display on and off." }
       - id: hr-zones
         name: Live heart-rate zones
         get: Everyone's heart rate on screen.
@@ -388,13 +391,13 @@ spaces:
         name: Cycle game
         get: Pedal a stationary bike to play.
         parts:
-          - { part: bike, note: "Anything the cadence sensor can strap to." }
+          - { part: bike, note: "Any bike or trike the sensor straps to." }
           - { part: ant-radio, note: "The same radio as for heart rate." }
-          - { part: cadence, note: "One per bike." }
+          - { part: cadence, note: "One per bike, on the crank." }
       - id: movement
         name: Steps, strikes and jumps
         parts:
-          - { part: pressure-mat, note: "Counts steps." }
+          - { part: pressure-mat, note: "Counts steps as you stand on it." }
           - { part: vibration, note: "On the punching bag or pull-up bar." }
           - { part: jump-rope, note: "Counts jumps over Bluetooth." }
           - { part: reflex-ball, note: "A drill the screen times." }
@@ -424,14 +427,14 @@ spaces:
       - id: tap-in
         name: Tap-in cards
         parts:
-          - { part: nfc-tags, note: "One per student." }
+          - { part: nfc-tags, note: "One card per student, to tap in." }
           - { part: nfc-reader, note: "Reads the card." }
           - { part: relay-board, note: "Connects the reader to the network." }
       - id: slips
         name: Printed slips
         parts:
           - { part: thermal-printer, note: "Prints receipts for finished work." }
-          - { part: thermal-paper, note: "80 mm rolls." }
+          - { part: thermal-paper, note: "80 mm rolls for the printer." }
       - id: scanning
         name: Barcode scanning
         parts:
@@ -441,7 +444,7 @@ spaces:
         get: Paper quizzes graded on the spot.
         parts:
           - { part: omr-reader, note: "Reads the filled-in bubbles." }
-          - { part: omr-sheets, note: "The reader only takes cards in its format." }
+          - { part: omr-sheets, note: "The reader only takes its own format." }
           - { part: rs232-base, note: "Gives the relay board a serial port." }
           - { part: relay-board, note: "Connects the reader to the network." }
           - { part: laser-printer, optional: true, note: "Overprints questions and names." }
@@ -490,7 +493,7 @@ spaces:
         get: A daily paper off a receipt printer.
         parts:
           - { part: thermal-printer, note: "Prints the daily slip." }
-          - { part: thermal-paper, note: "80 mm rolls." }
+          - { part: thermal-paper, note: "80 mm rolls for the printer." }
           - { part: laser-printer, optional: true, note: "For full pages." }
 
   - name: Bedrooms
