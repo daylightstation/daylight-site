@@ -327,6 +327,10 @@ parts:
     role: PoE camera
     examples:
       - { name: "Reolink Elite Pro floodlight", asin: B0DXJTPBYT, image: assets/hardware/reolink-elite-pro-floodlight-poe.webp, image_source: "https://reolink.com/us/product/elite-pro-floodlight-poe/" }
+  doorbell:
+    role: Video doorbell
+    examples:
+      - { name: "Reolink Video Doorbell (PoE)", search: "Reolink Video Doorbell PoE", image: assets/hardware/reolink-video-doorbell-poe.webp, image_source: "https://reolink.com/us/product/reolink-video-doorbell-poe/" }
   nvr:
     role: Camera recorder (NVR)
     examples:
@@ -588,6 +592,7 @@ spaces:
         name: Cameras
         parts:
           - { part: camera, note: "Live feeds with detection overlays." }
+          - { part: doorbell, note: "A ring puts the door on the screens." }
           - { part: nvr, note: "Records the cameras." }
       - id: eink
         name: E-ink dashboards
