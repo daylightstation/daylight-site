@@ -1,5 +1,5 @@
 // Build the site into dist/: copy the static files and generate
-// hardware/index.html from hardware.yml.
+// hardware/index.html from kits.yml.
 import fs from 'node:fs';
 import path from 'node:path';
 import yaml from 'js-yaml';
@@ -9,64 +9,99 @@ const out = path.join(root, 'dist');
 const STATIC = ['index.html', 'styles.css', 'assets'];
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-function fail(msg) { console.error('hardware.yml: ' + msg); process.exit(1); }
+function fail(msg) { console.error('kits.yml: ' + msg); process.exit(1); }
 
-function link(item, tag) {
-  if (item.asin) {
-    if (!/^[A-Z0-9]{10}$/.test(item.asin)) fail(`bad ASIN "${item.asin}" for ${item.name}`);
-    return { href: `https://www.amazon.com/dp/${item.asin}?tag=${tag}`, amazon: true };
+function link(ex, tag) {
+  if (ex.nolink) return null;
+  if (ex.asin) {
+    if (!/^[A-Z0-9]{10}$/.test(ex.asin)) fail(`bad ASIN "${ex.asin}" for ${ex.name}`);
+    return { href: `https://www.amazon.com/dp/${ex.asin}?tag=${tag}`, label: 'Amazon', exact: true };
   }
-  if (item.url) {
-    if (/(^|\.)amazon\./.test(new URL(item.url).hostname)) fail(`${item.name}: use asin or search for Amazon, not url`);
-    return { href: item.url, amazon: false };
+  if (ex.url) {
+    if (/(^|\.)amazon\./.test(new URL(ex.url).hostname)) fail(`${ex.name}: use asin or search for Amazon, not url`);
+    return { href: ex.url, label: 'Maker', exact: true };
   }
-  if (item.search) return { href: `https://www.amazon.com/s?k=${encodeURIComponent(item.search)}&tag=${tag}`, amazon: true };
-  fail(`${item.name} needs asin, url or search`);
+  if (ex.search) return { href: `https://www.amazon.com/s?k=${encodeURIComponent(ex.search)}&tag=${tag}`, label: 'Search Amazon', exact: false };
+  fail(`${ex.name} needs asin, url, search or nolink`);
+}
+
+function thumb(ex) {
+  if (!ex.image) return '<span class="hw-thumb none" aria-hidden="true"></span>';
+  if (!/^assets\/hardware\/[\w.-]+\.webp$/.test(ex.image)) fail(`${ex.name}: image must be assets/hardware/<name>.webp`);
+  if (!fs.existsSync(path.join(root, ex.image))) fail(`${ex.name}: missing ${ex.image}`);
+  if (!ex.image_source) fail(`${ex.name}: image needs image_source (the maker page it came from)`);
+  return `<img class="hw-thumb" src="/${esc(ex.image)}" width="56" height="56" alt="" loading="lazy" decoding="async">`;
 }
 
 function renderHardware(data) {
-  const { tag, categories } = data;
+  const { tag, parts, areas } = data;
   if (!/^[\w-]+-\d+$/.test(tag || '')) fail('missing or bad tag');
-  if (!Array.isArray(categories) || !categories.length) fail('no categories');
+  if (!parts || !Array.isArray(areas) || !areas.length) fail('needs parts and areas');
+  for (const [id, p] of Object.entries(parts)) {
+    if (!p.role || !Array.isArray(p.examples) || !p.examples.length) fail(`part ${id} needs role and examples`);
+    for (const ex of p.examples) if (!ex.name) fail(`part ${id}: example needs a name`);
+  }
 
-  const total = categories.reduce((n, c) => n + (c.items?.length || 0), 0);
-  const side = categories.map(c => {
-    const id = slug(c.id || c.name);
-    return `<li><a href="#${id}" data-cat="${id}">${esc(c.name)}<span class="hw-count">${c.items.length}</span></a></li>`;
-  }).join('\n          ');
+  const used = new Set();
+  const kitNames = new Map();
+  for (const a of areas) for (const k of a.kits || []) {
+    if (!k.id || !k.name || !k.get || !Array.isArray(k.parts) || !k.parts.length) fail(`kit ${k.id || k.name || '?'} needs id, name, get and parts`);
+    if (kitNames.has(k.id)) fail(`duplicate kit id ${k.id}`);
+    kitNames.set(k.id, k.name);
+  }
 
-  const sections = categories.map(c => {
-    if (!c.name || !Array.isArray(c.items) || !c.items.length) fail(`category ${c.id || '?'} needs a name and items`);
-    const id = slug(c.id || c.name);
-    const rows = c.items.map(item => {
-      if (!item.name || !item.use) fail(`item in ${c.name} needs name and use`);
-      const l = link(item, tag);
-      const label = l.amazon ? (item.asin ? 'Amazon' : 'Search Amazon') : 'Maker';
-      const note = item.note ? ` <span class="hw-note">${esc(item.note)}</span>` : '';
-      const text = [item.name, item.use, item.note || ''].join(' ').toLowerCase();
-      return `<li class="hw-row" data-text="${esc(text)}">
-          <div class="hw-what"><h3>${esc(item.name)}</h3><p>${esc(item.use)}${note}</p></div>
-          <a class="hw-link${item.asin ? ' exact' : ''}" href="${esc(l.href)}" rel="sponsored noopener" target="_blank">${label}</a>
-        </li>`;
-    }).join('\n        ');
-    const blurb = c.blurb ? `<p class="hw-blurb">${esc(c.blurb)}</p>` : '';
-    return `<section id="${id}" class="hw-cat" data-cat="${id}">
-      <header class="hw-cat-head"><h2>${esc(c.name)}</h2><span class="hw-count">${c.items.length}</span></header>${blurb}
-      <ul class="hw-list">
-        ${rows}
-      </ul>
-    </section>`;
-  }).join('\n\n      ');
+  const partRow = (ref, kit) => {
+    const r = typeof ref === 'string' ? { part: ref } : ref;
+    const p = parts[r.part];
+    if (!p) fail(`kit ${kit.id}: unknown part "${r.part}"`);
+    used.add(r.part);
+    const egs = p.examples.map((ex, i) => {
+      const l = link(ex, tag);
+      const a = l ? ` <a class="hw-link${l.exact ? ' exact' : ''}" href="${esc(l.href)}" rel="sponsored noopener" target="_blank">${l.label}</a>` : '';
+      const note = ex.note ? ` <span class="hw-note">${esc(ex.note)}</span>` : '';
+      return `<li><span class="hw-eg">${i ? 'or' : 'e.g.'}</span> ${esc(ex.name)}${a}${note}</li>`;
+    }).join('');
+    const tags = [
+      r.optional ? '<span class="hw-tag">Optional</span>' : '',
+      p.adapter ? '<span class="hw-tag adapter" title="Works through a device adapter. Ours is the supported example; other models need an adapter, and contributions are welcome.">Device adapter</span>' : '',
+    ].join('');
+    const why = r.note ? `<p class="hw-why">${esc(r.note)}</p>` : '';
+    const text = [kit.name, p.role, ...p.examples.map(e => e.name), r.note || ''].join(' ').toLowerCase();
+    return `<li class="hw-row${r.optional ? ' optional' : ''}" data-text="${esc(text)}">
+            ${thumb(p.examples.find(e => e.image) || p.examples[0])}
+            <div class="hw-what"><h3>${esc(p.role)}${tags}</h3>${why}<ul class="hw-egs">${egs}</ul></div>
+          </li>`;
+  };
 
-  return `<!doctype html>
+  let total = 0;
+  const side = [], sections = [];
+  for (const a of areas) {
+    const kitLinks = [];
+    for (const k of a.kits) {
+      total++;
+      if (k.needs && !kitNames.has(k.needs)) fail(`kit ${k.id}: needs unknown kit "${k.needs}"`);
+      const needs = k.needs ? `<p class="hw-needs">Builds on <a href="#${esc(k.needs)}" data-kit="${esc(k.needs)}">${esc(kitNames.get(k.needs))}</a>.</p>` : '';
+      kitLinks.push(`<li><a href="#${esc(k.id)}" data-kit="${esc(k.id)}">${esc(k.name)}</a></li>`);
+      sections.push(`<section id="${esc(k.id)}" class="hw-kit" data-kit="${esc(k.id)}">
+        <header class="hw-kit-head"><p class="hw-area">${esc(a.name)}</p><h2>${esc(k.name)}</h2><p class="hw-get">${esc(k.get)}</p>${needs}</header>
+        <ul class="hw-list">
+          ${k.parts.map(ref => partRow(ref, k)).join('\n          ')}
+        </ul>
+      </section>`);
+    }
+    side.push(`<li class="hw-group"><span>${esc(a.name)}</span><ul>${kitLinks.join('')}</ul></li>`);
+  }
+  const unused = Object.keys(parts).filter(id => !used.has(id));
+  if (unused.length) fail(`parts in no kit: ${unused.join(', ')}`);
+
+  return { total, parts: Object.keys(parts).length, html: `<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hardware we use: Daylight Station</title>
-  <meta name="description" content="The tablets, sensors, printers, scanners and other hardware we run Daylight Station on, grouped by what they do.">
+  <title>Hardware kits: Daylight Station</title>
+  <meta name="description" content="What to get for each thing Daylight Station can do in your home, with the hardware we use as examples.">
   <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/roboto-condensed-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
@@ -83,24 +118,24 @@ function renderHardware(data) {
 
   <main class="hw">
     <header class="hw-head">
-      <h1>Hardware we use</h1>
-      <p class="hw-lede">The devices Daylight Station runs on in our own home. None of it is required; it is what we have tested.</p>
+      <h1>Hardware</h1>
+      <p class="hw-lede">Pick what you want your home to do and see what to get. Parts are named by their job; the models are the ones we use, as examples.</p>
     </header>
 
     <div class="hw-layout">
-      <aside class="hw-side" aria-label="Filter hardware">
+      <aside class="hw-side" aria-label="Kits">
         <label class="hw-search"><span class="visually-hidden">Filter</span>
-          <input type="search" id="hw-q" placeholder="Filter ${total} items" autocomplete="off">
+          <input type="search" id="hw-q" placeholder="Filter kits and parts" autocomplete="off">
         </label>
         <ul class="hw-cats">
-          <li><a href="#" data-cat="" aria-current="true">All<span class="hw-count">${total}</span></a></li>
-          ${side}
+          <li><a href="#" data-kit="" aria-current="true">All kits<span class="hw-count">${total}</span></a></li>
+          ${side.join('\n          ')}
         </ul>
-        <p class="hw-disclosure">As an Amazon Associate we earn from qualifying purchases. <strong>Amazon</strong> links go to the exact item we bought; <strong>Search Amazon</strong> links open a search.</p>
+        <p class="hw-disclosure">As an Amazon Associate we earn from qualifying purchases. <strong>Amazon</strong> links go to the exact item we bought; <strong>Search Amazon</strong> links open a search. <strong>Device adapter</strong> marks a part whose other models need an adapter first; contributions are welcome.</p>
       </aside>
 
       <div class="hw-main">
-      ${sections}
+      ${sections.join('\n\n      ')}
         <p class="hw-empty" hidden>Nothing matches that filter.</p>
       </div>
     </div>
@@ -114,47 +149,46 @@ function renderHardware(data) {
   <script>
   (() => {
     const q = document.getElementById('hw-q');
-    const links = [...document.querySelectorAll('.hw-cats a')];
-    const sections = [...document.querySelectorAll('.hw-cat')];
+    const links = [...document.querySelectorAll('a[data-kit]')];
+    const kits = [...document.querySelectorAll('.hw-kit')];
     const empty = document.querySelector('.hw-empty');
-    let cat = '';
+    let kit = '';
     function apply() {
       const words = q.value.toLowerCase().split(/\\s+/).filter(Boolean);
       let shown = 0;
-      for (const s of sections) {
+      for (const s of kits) {
         let n = 0;
         for (const r of s.querySelectorAll('.hw-row')) {
-          const ok = (!cat || s.dataset.cat === cat) && words.every(w => r.dataset.text.includes(w));
+          const ok = (!kit || s.dataset.kit === kit) && words.every(w => r.dataset.text.includes(w));
           r.hidden = !ok; if (ok) n++;
         }
         s.hidden = n === 0; shown += n;
       }
       empty.hidden = shown > 0;
     }
-    function pick(c, scroll) {
-      cat = c;
-      links.forEach(a => a.setAttribute('aria-current', String(a.dataset.cat === c)));
+    function pick(k, scroll) {
+      kit = k;
+      document.querySelectorAll('.hw-cats a').forEach(a => a.setAttribute('aria-current', String(a.dataset.kit === k)));
       apply();
       if (scroll) document.querySelector('.hw-main').scrollIntoView({ block: 'start', behavior: 'smooth' });
-      history.replaceState(null, '', c ? '#' + c : location.pathname);
+      history.replaceState(null, '', k ? '#' + k : location.pathname);
     }
-    links.forEach(a => a.addEventListener('click', e => { e.preventDefault(); pick(a.dataset.cat, true); }));
+    links.forEach(a => a.addEventListener('click', e => { e.preventDefault(); pick(a.dataset.kit, true); }));
     q.addEventListener('input', apply);
     const h = location.hash.slice(1);
-    if (h && sections.some(s => s.dataset.cat === h)) pick(h, false);
+    if (h && kits.some(s => s.dataset.kit === h)) pick(h, false);
   })();
   </script>
 </body>
 </html>
-`;
+` };
 }
 
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out);
 for (const f of STATIC) fs.cpSync(path.join(root, f), path.join(out, f), { recursive: true });
 
-const data = yaml.load(fs.readFileSync(path.join(root, 'hardware.yml'), 'utf8'));
+const page = renderHardware(yaml.load(fs.readFileSync(path.join(root, 'kits.yml'), 'utf8')));
 fs.mkdirSync(path.join(out, 'hardware'));
-fs.writeFileSync(path.join(out, 'hardware/index.html'), renderHardware(data));
-const n = data.categories.reduce((s, c) => s + c.items.length, 0);
-console.log(`built dist/ with hardware page: ${data.categories.length} categories, ${n} items`);
+fs.writeFileSync(path.join(out, 'hardware/index.html'), page.html);
+console.log(`built dist/ with hardware page: ${page.total} kits, ${page.parts} parts`);

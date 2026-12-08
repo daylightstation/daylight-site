@@ -1,0 +1,381 @@
+# Hardware kits for /hardware/ (see build.mjs).
+#
+# parts: each physical thing once, named by ROLE. `examples` are the models we
+#   use: each needs `name` and one link source:
+#     asin:   Amazon product ID (from /dp/<ASIN>)  -> tagged product link
+#     search: Amazon search terms                  -> tagged search link
+#     url:    non-Amazon product page
+#   or `nolink: true` for things you cannot buy new.
+#   Optional per example: `note`, `image` (assets/hardware/x.webp) + `image_source`.
+#   `adapter: true` marks a part that works through a device-specific adapter:
+#   our model is the supported example, not a requirement.
+# areas -> kits: a kit is one capability. `get` is what you end up with.
+#   `parts` entries are a part id, or {part: id, note: "...", optional: true}.
+#   `needs` names another kit this one builds on.
+# Never add prices: the Associates rules forbid static prices.
+
+tag: daylightstati-20
+
+parts:
+  mini-pc:
+    role: Mini PC
+    examples:
+      - { name: "Beelink SER5 MAX (Ryzen 7 5800H)", search: "Beelink SER5 MAX Ryzen 7 5800H mini PC" }
+  nas:
+    role: NAS
+    examples:
+      - { name: "UGREEN NASync DXP4800 Plus", search: "UGREEN NASync DXP4800 Plus", image: assets/hardware/ugreen-nasync-dxp4800-plus.webp, image_source: "https://nas.ugreen.com/products/ugreen-nasync-dxp4800-plus-nas-storage" }
+  nas-drives:
+    role: NAS drives
+    examples:
+      - { name: "Seagate Exos 20 TB", search: "Seagate Exos X20 20TB ST20000NM002C" }
+  zigbee-coordinator:
+    role: Zigbee coordinator
+    examples:
+      - { name: "SMLIGHT SLZB-06p7", asin: B0D1C9BGGJ, image: assets/hardware/smlight-slzb-06p7.webp, image_source: "https://smlight.tech/product/slzb-06p7/" }
+  tv:
+    role: TV with HDMI
+    examples:
+      - { name: 'LG OLED B3 (65")', search: "LG OLED65B3PUA", image: assets/hardware/lg-oled-b3-65.webp, image_source: "https://www.lg.com/us/tvs/lg-oled65b3pua" }
+  streamer:
+    role: Android TV streamer
+    examples:
+      - { name: "NVIDIA SHIELD TV Pro", search: "NVIDIA SHIELD Android TV Pro", image: assets/hardware/nvidia-shield-tv-pro.webp, image_source: "https://www.nvidia.com/en-us/shield/shield-tv-pro/" }
+  webcam:
+    role: USB webcam with mic
+    examples:
+      - { name: "Angetube 4K webcam", asin: B09QLXC9J8, image: assets/hardware/angetube-4k-webcam.webp, image_source: "https://www.angetube.com/products/angetube-4k-webcam-with-light-for-pc-866max" }
+  hub-pc:
+    role: Small Linux box
+    examples:
+      - { name: "MINIX NGC N512 (Core i5-12600H)", asin: B0DRNSHKBH, image: assets/hardware/minix-ngc-n512.webp, image_source: "https://www.minix.com.hk/products/minix-ngc-n512-512gb-ssd-mini-pc" }
+  bt-adapter:
+    role: USB Bluetooth adapter
+    examples:
+      - { name: "Edimax BT-8500", asin: B08M1VJHVD, image: assets/hardware/edimax-bt-8500.webp, image_source: "https://www.edimax.com/edimax/merchandise/merchandise_detail/data/edimax/global/bluetooth/bt-8500" }
+  sleep-headphones:
+    role: Headband headphones
+    examples:
+      - { name: "MUSICOZY sleep headphones", asin: B09K4WZGVD }
+  speaker:
+    role: Speaker
+    examples:
+      - { name: "Bose Acoustic Wave Music System II", search: "Bose Acoustic Wave Music System II", note: "Discontinued; look for used units." }
+  touchscreen:
+    role: Touchscreen or TV
+    examples:
+      - { name: "A second-hand touchscreen kiosk display", nolink: true }
+  kiosk-pc:
+    role: Small Linux PC
+    examples:
+      - { name: "Any mini PC that runs a browser full screen", nolink: true }
+  vesa-arm:
+    role: VESA arm
+    examples:
+      - { name: "WALI long monitor arm (GSDM001L)", asin: B0FS7JBPWX }
+  macropad:
+    role: Macropad
+    examples:
+      - { name: "SayoDevice 6x4M", search: "SayoDevice macropad" }
+  serial-adapter:
+    role: USB serial adapter
+    examples:
+      - { name: "DTECH USB to RS-232", asin: B017CZ3FZ2, image: assets/hardware/dtech-usb-to-rs232-cable.webp, image_source: "https://www.dtechelectronics.com/dt-5002a-usb-to-rs232-converter-cable_p40.html" }
+  ant-radio:
+    role: ANT+ USB radio
+    examples:
+      - { name: "Garmin USB ANT stick", asin: B00CM381SQ, image: assets/hardware/garmin-usb-ant-stick.webp, image_source: "https://www.garmin.com/en-US/p/10997" }
+  hr-monitor:
+    role: ANT+ heart-rate monitor
+    examples:
+      - { name: "COOSPO HW807 armband", asin: B09BCFRKR6, image: assets/hardware/coospo-hw807.webp, image_source: "https://coospo.com/products/hw807-armband-heart-rate-monitor" }
+      - { name: "moofit armband", asin: B0DBVJX2TM }
+  hr-watch:
+    role: Heart-rate broadcast watch
+    examples:
+      - { name: "Garmin Forerunner 245", search: "Garmin Forerunner 245", image: assets/hardware/garmin-forerunner-245.webp, image_source: "https://www.garmin.com/en-US/p/628939" }
+  led-strip:
+    role: Zigbee LED strip
+    examples:
+      - { name: "GIDEALED Zigbee LED strip", asin: B09MQ2GJDB }
+  smart-plug:
+    role: Metering smart plug
+    examples:
+      - { name: "THIRDREALITY Zigbee smart plug", asin: B0BPY5D1KC, image: assets/hardware/thirdreality-smart-plug.webp, image_source: "https://www.thirdreality.com/products/smart-plug-gen2-power-metering" }
+  cadence:
+    role: Cadence sensor
+    examples:
+      - { name: "COOSPO cadence and speed sensor", asin: B0B9X3ZSTV, image: assets/hardware/coospo-bk467.webp, image_source: "https://coospo.com/products/bk467-cycling-speed-cadence-sensor" }
+  pressure-mat:
+    role: Wi-Fi pressure mat
+    adapter: true
+    examples:
+      - { name: "TrampleTek Blue", search: "TrampleTek pressure mat", image: assets/hardware/trampletek-blue.webp, image_source: "https://asc.com/products/trampletek-blue" }
+  vibration:
+    role: Zigbee vibration sensor
+    examples:
+      - { name: "THIRDREALITY vibration sensor", asin: B0C9DP249C, image: assets/hardware/thirdreality-vibration-sensor.webp, image_source: "https://www.thirdreality.com/products/vibration-sensor" }
+  jump-rope:
+    role: Smart jump rope
+    adapter: true
+    examples:
+      - { name: "RENPHO smart jump rope", asin: B09D3DGS4T, image: assets/hardware/renpho-smart-jump-rope.webp, image_source: "https://renpho.com/products/smart-jump-rope-1" }
+  food-scale:
+    role: Bluetooth food scale
+    adapter: true
+    examples:
+      - { name: "KitchenIQ 50797", search: "KitchenIQ 50797 bluetooth scale" }
+  barcode-scanner:
+    role: Barcode scanner
+    examples:
+      - { name: "Zebra DS2278", asin: B07K9QCXG1, image: assets/hardware/zebra-ds2278.webp, image_source: "https://www.zebra.com/us/en/products/scanners/general-purpose-handheld-scanners/ds2200-series/ds2278.html" }
+  relay-board:
+    role: Relay board
+    examples:
+      - { name: "M5Stack ATOM Lite (ESP32)", asin: B0D6LDXRJ4, image: assets/hardware/m5stack-atom-lite.webp, image_source: "https://shop.m5stack.com/products/atom-lite-esp32-development-kit" }
+  midi-piano:
+    role: Digital piano with MIDI
+    examples:
+      - { name: "Suzuki MDG-400", search: "Suzuki MDG-400 digital piano" }
+  midi-router:
+    role: MIDI router
+    examples:
+      - { name: "Jamcorder", url: "https://www.jamcorder.com/", image: assets/hardware/jamcorder.webp, image_source: "https://www.jamcorder.com/" }
+  ble-midi:
+    role: Bluetooth MIDI adapter
+    examples:
+      - { name: "CME WIDI Master", asin: B08F8F57JX, image: assets/hardware/cme-widi-master.webp, image_source: "https://www.cme-pro.com/widi-master/" }
+  tablet:
+    role: Android tablet
+    examples:
+      - { name: "Samsung Galaxy Tab A 10.5 (SM-T590)", search: "Samsung Galaxy Tab A 10.5 SM-T590", image: assets/hardware/samsung-galaxy-tab-a-10-5.webp, image_source: "https://www.samsung.com/sg/tablets/galaxy-tab-a-10-5-wifi/SM-T590NZKAXSP/" }
+  locking-case:
+    role: Locking tablet case
+    examples:
+      - { name: "TABcare anti-theft metal case", search: "TABcare locking anti-theft metal case Samsung Galaxy Tab", note: "TABcare makes one per tablet model.", image: assets/hardware/tabcare-metal-case.webp, image_source: "https://www.tabcare.com/products/galaxy97-metal" }
+  zigbee-button:
+    role: Zigbee button
+    examples:
+      - { name: "THIRDREALITY smart button", asin: B0BTGXWXPR, image: assets/hardware/thirdreality-smart-button.webp, image_source: "https://www.thirdreality.com/products/smart-button" }
+  touch-panel:
+    role: Touch panel
+    adapter: true
+    examples:
+      - { name: 'Facebook Portal 10"', search: "Facebook Portal 10 inch", note: "Discontinued; look for used units." }
+  thermal-printer:
+    role: Thermal receipt printer
+    examples:
+      - { name: "Volcora 80 mm (Wi-Fi or Ethernet)", asin: B0CPDB7P36, image: assets/hardware/volcora-thermal-printer.webp, image_source: "https://volcora.com/products/wifi-thermal-receipt-printer" }
+  thermal-paper:
+    role: Thermal paper
+    examples:
+      - { name: "CLIPRA 80 mm rolls", asin: B0D5C61M3C }
+  laser-printer:
+    role: Network laser printer
+    examples:
+      - { name: "Brother HL-L2460DW", search: "Brother HL-L2460DW", image: assets/hardware/brother-hl-l2460dw.webp, image_source: "https://www.brother-usa.com/products/hll2460dw" }
+  omr-reader:
+    role: OMR reader
+    adapter: true
+    examples:
+      - { name: "Chatsworth Data OMR scanner", search: "Chatsworth Data OMR scanner", note: "Bought used; listings are rare." }
+  rs232-base:
+    role: RS-232 base for the relay board
+    examples:
+      - { name: "M5Stack ATOMIC RS232 Base", search: "M5Stack ATOMIC RS232 Base", image: assets/hardware/m5stack-atomic-rs232-base.webp, image_source: "https://shop.m5stack.com/products/atomic-rs232-base-w-o-atom-lite" }
+  nfc-reader:
+    role: NFC reader
+    examples:
+      - { name: "M5Stack Unit NFC (ST25R3916)", search: "M5Stack Unit NFC ST25R3916", image: assets/hardware/m5stack-unit-nfc.webp, image_source: "https://shop.m5stack.com/products/nfc-universal-unit-st25r3916" }
+  nfc-tags:
+    role: NFC tags
+    examples:
+      - { name: "NTAG215 cards", asin: B0DR2Y4YYF }
+      - { name: "NTAG215 stickers", asin: B0CJ4GHWTB }
+  calculator:
+    role: Graphing calculator
+    adapter: true
+    examples:
+      - { name: "Texas Instruments TI-86", search: "Texas Instruments TI-86 graphing calculator", note: "Discontinued; look for used units." }
+  level-shifter:
+    role: Level shifter
+    examples:
+      - { name: "Adafruit BSS138 4-channel (#757)", url: "https://www.adafruit.com/product/757", image: assets/hardware/adafruit-level-shifter-757.webp, image_source: "https://www.adafruit.com/product/757" }
+  epaper:
+    role: E-paper panel
+    adapter: true
+    examples:
+      - { name: 'Seeed reTerminal E1004 (13.3" color)', search: "Seeed reTerminal E1004", image: assets/hardware/seeed-reterminal-e1004.webp, image_source: "https://www.seeedstudio.com/reTerminal-E1004-p-6692.html" }
+      - { name: 'Seeed reTerminal E1003 (10.3")', search: "Seeed reTerminal E1003", image: assets/hardware/seeed-reterminal-e1003.webp, image_source: "https://www.seeedstudio.com/reTerminal-E1003-p-6731.html" }
+  energy-monitor:
+    role: Energy monitor
+    examples:
+      - { name: "Emporia Vue 3", asin: B0C79PNK84, image: assets/hardware/emporia-vue-3.webp, image_source: "https://www.emporiaenergy.com/energy-monitors/" }
+  camera:
+    role: PoE camera
+    examples:
+      - { name: "Reolink Elite Pro floodlight", asin: B0DXJTPBYT, image: assets/hardware/reolink-elite-pro-floodlight-poe.webp, image_source: "https://reolink.com/us/product/elite-pro-floodlight-poe/" }
+  nvr:
+    role: NVR
+    examples:
+      - { name: "Reolink NVR", asin: B09Y5VTBQW, image: assets/hardware/reolink-nvr.webp, image_source: "https://reolink.com/us/product/rln8-410/" }
+  obd:
+    role: OBD-II logger
+    adapter: true
+    examples:
+      - { name: "Freematics ONE+ Model B", url: "https://freematics.com/products/freematics-one-plus-model-b/", image: assets/hardware/freematics-one-plus-model-b.webp, image_source: "https://freematics.com/products/freematics-one-plus-model-b/" }
+  gamepad:
+    role: Bluetooth gamepad
+    examples:
+      - { name: "8BitDo SN30 Pro", asin: B0CSP6TTJJ, image: assets/hardware/8bitdo-sn30-pro.webp, image_source: "https://8bitdo.com/sn30-pro-g-classic-or-sn30-pro-sn" }
+
+areas:
+  - name: Start here
+    kits:
+      - id: server
+        name: Run Daylight Station
+        get: Everything runs on one always-on computer. The rest of this page is optional.
+        parts:
+          - mini-pc
+          - { part: nas, optional: true, note: "For a large media library." }
+          - { part: nas-drives, optional: true }
+          - { part: zigbee-coordinator, optional: true, note: "Needed by any kit with Zigbee parts." }
+
+  - name: Media
+    kits:
+      - id: tv-kiosk
+        name: TV kiosk
+        get: Daylight Station on the living-room TV.
+        parts: [tv, streamer]
+      - id: video-calls
+        name: Video calls on the TV
+        get: Family calls from the couch.
+        needs: tv-kiosk
+        parts: [webcam]
+      - id: room-audio
+        name: Room-by-room audio
+        get: Bedtime audio that starts on its own in each room.
+        parts:
+          - { part: hub-pc, note: "Runs the playback hub." }
+          - { part: bt-adapter, note: "One per room." }
+          - sleep-headphones
+
+  - name: Wellness
+    kits:
+      - id: gym-screen
+        name: Gym screen
+        get: A workout display you can run with wet hands.
+        parts:
+          - touchscreen
+          - kiosk-pc
+          - vesa-arm
+          - { part: macropad, note: "Emergency keys beside the screen." }
+          - { part: serial-adapter, optional: true, note: "Switches the TV on and off." }
+          - { part: speaker, optional: true }
+      - id: hr-zones
+        name: Live heart-rate zones
+        get: Everyone's heart rate on screen, with lights and a fan that follow the effort.
+        parts:
+          - ant-radio
+          - { part: hr-monitor, note: "One per person." }
+          - { part: hr-watch, optional: true }
+          - { part: led-strip, optional: true, note: "Zone lighting." }
+          - { part: smart-plug, optional: true, note: "Runs the fan." }
+      - id: cycle-game
+        name: Cycle game
+        get: Pedal a stationary bike to play.
+        parts:
+          - ant-radio
+          - { part: cadence, note: "One per bike." }
+      - id: movement
+        name: Steps, strikes and jumps
+        get: Counts steps, punches and rope jumps.
+        parts:
+          - pressure-mat
+          - { part: vibration, note: "On the punching bag or pull-up bar." }
+          - jump-rope
+      - id: food-logging
+        name: Food logging
+        get: Weigh and scan food straight into the log.
+        parts:
+          - food-scale
+          - barcode-scanner
+          - { part: relay-board, note: "Bridges the scale and scanner to the network." }
+
+  - name: Learning
+    kits:
+      - id: piano
+        name: Piano lessons
+        get: A kiosk above the keys that listens as you play.
+        parts:
+          - midi-piano
+          - { part: midi-router, note: "Lets the tablet and its bridge app connect at once, and records everything." }
+          - { part: ble-midi, optional: true, note: "Simpler alternative: one connection at a time." }
+          - tablet
+          - vesa-arm
+          - locking-case
+          - { part: zigbee-button, optional: true, note: "Wakes the screen." }
+      - id: school-desk
+        name: School desk
+        get: A locked-down panel for schoolwork.
+        parts:
+          - touch-panel
+          - { part: thermal-printer, note: "Prints slips." }
+          - { part: barcode-scanner, note: "Scans codes." }
+      - id: quizzes
+        name: Bubble-sheet quizzes
+        get: Paper quizzes graded on the spot, with tap-in cards.
+        parts:
+          - omr-reader
+          - relay-board
+          - rs232-base
+          - nfc-reader
+          - nfc-tags
+      - id: calculator-link
+        name: Calculator link
+        get: A graphing calculator that talks to the study app.
+        parts:
+          - calculator
+          - relay-board
+          - level-shifter
+
+  - name: Household
+    kits:
+      - id: eink
+        name: E-ink dashboards
+        get: Agenda and photos on battery-powered panels.
+        parts: [epaper]
+      - id: energy
+        name: Energy dashboard
+        get: Whole-house and per-device power.
+        parts:
+          - energy-monitor
+          - smart-plug
+      - id: cameras
+        name: Cameras
+        get: Live feeds with detection overlays.
+        parts: [camera, nvr]
+      - id: car-log
+        name: Car log
+        get: Trips and mileage recorded automatically.
+        parts: [obd]
+
+  - name: Play
+    kits:
+      - id: retro-games
+        name: Retro games
+        get: Emulators on the TV or a tablet.
+        needs: tv-kiosk
+        parts:
+          - gamepad
+          - { part: tablet, optional: true, note: "A second place to play." }
+
+  - name: News
+    kits:
+      - id: morning-paper
+        name: Printed morning paper
+        get: A daily paper and slips off a receipt printer.
+        parts:
+          - thermal-printer
+          - thermal-paper
+          - { part: laser-printer, optional: true, note: "For full pages." }
