@@ -300,13 +300,9 @@ areas:
     kits:
       - id: screen
         name: A screen
-        get: Any browser works. To make Daylight Station part of a room, give it a screen of its own.
-        pick: one
+        get: Any browser works. To make Daylight Station part of the living room, give it a TV.
         parts:
           - tv
-          - { part: touchscreen, note: "Garage gym, with a touch frame over it." }
-          - { part: tablet, note: "Drives itself; no extra box needed." }
-          - { part: touch-panel, note: "Drives itself; no extra box needed." }
       - id: driver
         name: Something to drive the screen
         get: A TV or bare display needs a box that keeps Daylight Station on it full screen. A screen next to the server can plug straight into it, as ours does in the office.
@@ -348,9 +344,9 @@ areas:
       - id: gym-screen
         name: Gym screen
         get: A workout display you can run with wet hands.
-        needs: [screen, driver]
+        needs: [driver]
         parts:
-          - { part: touchscreen, note: "The screen itself." }
+          - { part: touchscreen, note: "The screen itself, with a touch frame over it." }
           - { part: touch-frame, note: "Fits over the display and reports touches over USB." }
           - { part: serial-adapter, note: "RS-232 to the display, to switch it on and off." }
           - { part: macropad, note: "Emergency keys beside the screen. A second one sits on the office desk." }
@@ -360,7 +356,7 @@ areas:
       - id: hr-zones
         name: Live heart-rate zones
         get: Everyone's heart rate on screen, with lights and a fan that follow the effort.
-        needs: [screen, driver]
+        needs: [gym-screen]
         parts:
           - ant-radio
           - { part: hr-monitor, note: "One per person." }
@@ -370,7 +366,7 @@ areas:
       - id: cycle-game
         name: Cycle game
         get: Pedal a stationary bike to play.
-        needs: [screen, driver]
+        needs: [gym-screen]
         parts:
           - { part: bike, note: "Anything with a crank or wheel the sensor can strap to." }
           - ant-radio
@@ -378,7 +374,7 @@ areas:
       - id: movement
         name: Steps, strikes and jumps
         get: Counts steps, punches and rope jumps.
-        needs: [screen, driver, zigbee]
+        needs: [gym-screen, zigbee]
         parts:
           - pressure-mat
           - { part: vibration, note: "On the punching bag or pull-up bar." }
@@ -408,7 +404,7 @@ areas:
         name: School desk
         get: A locked-down panel for schoolwork.
         parts:
-          - touch-panel
+          - { part: touch-panel, note: "Drives itself; no extra box needed." }
           - { part: bt-keyboard, note: "For typed answers." }
           - { part: thermal-printer, note: "Prints slips." }
           - { part: barcode-scanner, note: "Scans codes." }
@@ -431,6 +427,11 @@ areas:
 
   - name: Household
     kits:
+      - id: household-tablet
+        name: Household tablet
+        get: A shared tablet for the family's day.
+        parts:
+          - { part: tablet, note: "Drives itself; no extra box needed." }
       - id: eink
         name: E-ink dashboards
         get: Agenda and photos on battery-powered panels.
