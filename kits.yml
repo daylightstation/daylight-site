@@ -78,7 +78,7 @@ parts:
   hub-pc:
     role: Small Linux box
     examples:
-      - { name: "Intel NUC 7 (NUC7CJYHN)", search: "Intel NUC7CJYHN" }
+      - { name: "Intel NUC 7 (NUC7CJYHN)", search: "Intel NUC7CJYHN", image: assets/hardware/intel-nuc7cjyhn.webp, image_source: "https://i.ebayimg.com/images/g/2fMAAeSwFMtrExjS/s-l1600.webp" }
   usb-hub:
     role: USB hub
     examples:
