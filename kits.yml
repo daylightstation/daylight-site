@@ -119,6 +119,10 @@ parts:
     role: Small PC in kiosk mode
     examples:
       - { name: "MINIX NGC N512 (Core i5-12600H)", asin: B0DRNSHKBH, image: assets/hardware/minix-ngc-n512.webp, image_source: "https://www.minix.com.hk/products/minix-ngc-n512-512gb-ssd-mini-pc", note: "Garage gym, running Firefox full screen." }
+  corner-mount:
+    role: Corner TV mount
+    examples:
+      - { name: "Dual-arm corner TV wall mount", search: "corner TV wall mount dual arm full motion", image: assets/hardware/corner-tv-mount.webp, image_source: "https://i.imgur.com/F8J0nH1.jpeg" }
   vesa-arm:
     role: VESA arm
     examples:
@@ -371,6 +375,7 @@ areas:
         parts:
           - { part: touchscreen, note: "The screen itself, with a touch frame over it." }
           - { part: touch-frame, note: "Fits over the display and reports touches over USB." }
+          - { part: corner-mount, note: "Hangs the display across a corner of the room." }
           - { part: serial-adapter, note: "RS-232 to the display, to switch it on and off." }
           - { part: webcam, optional: true, note: "Pose tracking and workout time-lapses." }
           - { part: usb-mic, optional: true, note: "Voice memos after a workout." }
