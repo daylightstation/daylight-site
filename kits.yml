@@ -136,6 +136,10 @@ parts:
     role: VESA arm
     examples:
       - { name: "Mount-It! MI-4761 single monitor arm", search: "Mount-It MI-4761 single monitor arm", image: assets/hardware/monitor-arm.webp, image_source: "https://www.mount-it.com/search?q=MI-4761" }
+  scene-switch:
+    role: Zigbee scene switch
+    examples:
+      - { name: "Inovelli Blue Series On/Off Switch", url: "https://inovelli.com/products/blue-series-smart-on-off-switch-w-humidity-sensor", image: assets/hardware/inovelli-blue-on-off.webp, image_source: "https://cdn.shopify.com/s/files/1/0612/9519/8373/files/Blue2-1-White.jpg" }
   macropad:
     role: Macropad
     examples:
@@ -483,6 +487,12 @@ spaces:
         get: One press for common actions.
         parts:
           - { part: macropad, note: "Buttons you map to whatever you like." }
+      - id: gym-scene-switch
+        name: Scene switch
+        icon: toggle-right
+        get: Start a scene from the wall switch.
+        parts:
+          - { part: scene-switch, needs: zigbee, note: "Taps and holds run scenes; needs Zigbee." }
 
   - name: Study
     get: A locked-down desk for schoolwork.
