@@ -234,7 +234,7 @@ parts:
   ti-link-cable:
     role: Calculator link cable
     examples:
-      - { name: "TI unit-to-unit link cable", search: "TI graphing calculator unit to unit link cable 2.5mm", image: assets/hardware/ti-link-cable.webp, image_source: "https://underwooddistributing.com/products/unit-to-unit-transfer-cable" }
+      - { name: "2.5 mm calculator link cable", url: "https://www.vernier.com/product/short-calculator-link-cable/", image: assets/hardware/ti-link-cable.webp, image_source: "https://www.mycablemart.com/store/images/products/8353_large.jpg" }
   laptop:
     role: Laptop computer
     examples:
