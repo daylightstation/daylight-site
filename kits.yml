@@ -27,7 +27,7 @@ parts:
   ups:
     role: UPS
     examples:
-      - { name: "CyberPower PR1500LCDRT2U", search: "CyberPower PR1500LCDRT2U" }
+      - { name: "CyberPower PR1500LCD (1500 VA)", search: "CyberPower PR1500LCD 1500VA UPS", image: assets/hardware/cyberpower-1500va.webp, image_source: "https://i5.walmartimages.com/asr/8e515481-c9a5-490e-9273-18b7c439794b.7557069e6d5d44bc7ddd80b1adfddeac.jpeg" }
   router:
     role: Router
     examples:
