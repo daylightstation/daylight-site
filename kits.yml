@@ -306,11 +306,11 @@ areas:
         name: Run Daylight Station
         get: Everything runs on one always-on computer. The rest of this page is optional.
         parts:
-          - mini-pc
+          - { part: mini-pc, note: "The server." }
+          - { part: router, note: "Every device on this page shares one home network." }
           - { part: nas, optional: true, note: "For a large media library." }
           - { part: nas-drives, optional: true }
           - { part: ups, optional: true, note: "Rides out short power cuts." }
-          - { part: router, note: "Every device on this page shares one home network." }
   - name: Media and games
     kits:
       - id: screen
