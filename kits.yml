@@ -224,7 +224,7 @@ parts:
   bt-keyboard:
     role: Bluetooth keyboard
     examples:
-      - { name: "Any compact Bluetooth keyboard", search: "compact bluetooth keyboard" }
+      - { name: "Anker Ultra-Slim Bluetooth keyboard", search: "Anker Ultra Slim Bluetooth keyboard", image: assets/hardware/anker-bluetooth-keyboard.webp, image_source: "https://i5.walmartimages.com/seo/Anker-Ultra-Slim-Profile-Bluetooth-Keyboard-White_9ce5882f-82b8-451a-bda6-9af44e08eb1d.287e2b54447b65402a5c4caec0eb79f6.jpeg" }
   thermal-printer:
     role: Thermal receipt printer
     examples:
@@ -242,6 +242,10 @@ parts:
     adapter: true
     examples:
       - { name: "Chatsworth Data OMR scanner", search: "Chatsworth Data OMR scanner", note: "Bought used; listings are rare.", image: assets/hardware/chatsworth-omr.webp, image_source: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTAseoA5LjG_CE4JkU4qZDQD3JqggPEybqI1xNDQMHunQ" }
+  omr-sheets:
+    role: OMR answer sheets
+    examples:
+      - { name: "Chatsworth-format cards from Lincolnshire Printing (forms 3705 and 2093)", url: "https://printlpp.com/", note: "50 or 100 questions; sold in packs of 500." }
   rs232-base:
     role: RS-232 base for the relay board
     examples:
@@ -435,8 +439,9 @@ areas:
         name: Bubble-sheet quizzes
         get: Paper quizzes graded on the spot.
         parts:
-          - { part: laser-printer, note: "Prints the bubble sheets." }
           - omr-reader
+          - { part: omr-sheets, note: "The reader only takes cards printed to its format." }
+          - { part: laser-printer, optional: true, note: "Overprints questions and names onto the cards." }
           - relay-board
           - rs232-base
       - id: calculator-link
