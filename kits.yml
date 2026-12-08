@@ -129,9 +129,9 @@ parts:
   bike:
     role: Stationary bike
     examples:
-      - { name: "CYCLACE exercise bike", search: "CYCLACE exercise bike" }
-      - { name: "Niceday exercise bike", search: "Niceday exercise bike" }
-      - { name: "A kids' tricycle, for the smallest riders", nolink: true }
+      - { name: "CYCLACE stationary exercise bike", search: "CYCLACE exercise bike stationary 330 lbs" }
+      - { name: "Niceday recumbent bike", search: "Niceday recumbent exercise bike", image: assets/hardware/niceday-recumbent-bike.webp, image_source: "https://playitagainsports.com/locations/stpetersburg-fl/product/S000012002/NICEDAY-RECUMBENT-BIKE" }
+      - { name: "Radio Flyer Steer and Stroll trike", search: "Radio Flyer Steer and Stroll Trike", note: "For the smallest riders." }
   cadence:
     role: Cadence sensor
     examples:
@@ -321,8 +321,8 @@ areas:
         needs: [screen, driver]
         parts:
           - { part: macropad, note: "Emergency keys beside the screen. A second one sits on the office desk." }
-          - { part: webcam, optional: true }
-          - { part: usb-mic, optional: true }
+          - { part: webcam, optional: true, note: "Pose tracking and workout time-lapses." }
+          - { part: usb-mic, optional: true, note: "Voice memos after a workout." }
           - { part: serial-adapter, optional: true, note: "Switches the display on and off." }
           - { part: speaker, optional: true }
       - id: hr-zones
