@@ -211,6 +211,7 @@ function renderHardware(data) {
       const cs = getComputedStyle(main);
       const min = parseFloat(cs.getPropertyValue('--card-min')), cap = parseFloat(cs.getPropertyValue('--card-max'));
       const gap = parseFloat(cs.getPropertyValue('--gap')), between = parseFloat(cs.getPropertyValue('--between'));
+      const frame = 2 * parseFloat(cs.getPropertyValue('--pad')) + 2;
       for (const sp of spaces) {
         if (sp.hidden) continue;
         const w = sp.querySelector('.hw-groups').clientWidth;
@@ -220,7 +221,7 @@ function renderHardware(data) {
         const flush = () => {
           if (!line.length) return;
           const cols = line.reduce((s, x) => s + x.cols, 0);
-          const fixed = between * (line.length - 1) + line.reduce((s, x) => s + (x.cols - 1) * gap, 0);
+          const fixed = between * (line.length - 1) + line.reduce((s, x) => s + (x.cols - 1) * gap + frame, 0);
           const card = Math.min(cap, Math.floor((w - fixed) / cols));
           for (const x of line) { x.k.style.setProperty('--cols', x.cols); x.k.style.setProperty('--card', card + 'px'); }
           line = []; used = 0;
@@ -229,7 +230,7 @@ function renderHardware(data) {
           const n = k.querySelectorAll('.hw-row:not([hidden])').length;
           if (!n) continue;
           const cols = Math.ceil(n / Math.ceil(n / max));
-          const need = cols * min + (cols - 1) * gap;
+          const need = cols * min + (cols - 1) * gap + frame;
           if (line.length && used + between + need > w) flush();
           used += (line.length ? between : 0) + need;
           line.push({ k, cols });
