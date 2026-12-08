@@ -111,7 +111,7 @@ parts:
   mouse:
     role: Wireless mouse
     examples:
-      - { name: "Any 2.4 GHz wireless mouse with a USB dongle", search: "2.4GHz wireless mouse USB" }
+      - { name: "Logitech wireless mouse with a USB receiver", search: "Logitech wireless mouse USB receiver", image: assets/hardware/logitech-wireless-mouse.webp, image_source: "https://www.staples-3p.com/s7/is/image/Staples/sp37727929_sc7" }
   kiosk-pc:
     role: Small PC in kiosk mode
     examples:
