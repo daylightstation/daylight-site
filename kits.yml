@@ -61,7 +61,7 @@ parts:
   usb-mic:
     role: USB microphone
     examples:
-      - { name: "Comica VM10 PRO", search: "Comica VM10 PRO" }
+      - { name: "Comica VM10 PRO", search: "Comica VM10 PRO", image: assets/hardware/comica-vm10-pro.webp, image_source: "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcQUBgQqQ11eMjB-qnvwhboM21qr7xWwkwP1WzwfAm-gOxa-LyQLNWttY1qchR-bbOynl1ZdSoceInHTujmKIvgvMiP0XcInOJtrtX-d4_cDNhQuGiOTxwV9phsA4VHw421tVTjfaw" }
   hub-pc:
     role: Small Linux box
     examples:
