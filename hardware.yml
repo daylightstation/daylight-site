@@ -9,6 +9,23 @@
 tag: daylightstati-20
 
 categories:
+  - id: servers
+    name: Servers and storage
+    blurb: The small machines that run the whole stack, and the storage behind the media library.
+    items:
+      - name: Beelink SER5 MAX (Ryzen 7 5800H)
+        use: Home server running Daylight Station, Plex, Home Assistant and the rest in Docker.
+        search: Beelink SER5 MAX Ryzen 7 5800H mini PC
+      - name: MINIX NGC N512 mini PC (Core i5-12600H)
+        use: Second small Linux machine for the household services.
+        asin: B0DRNSHKBH
+      - name: UGREEN NASync DXP4800 Plus
+        use: Four-bay NAS holding the media and photo libraries.
+        search: UGREEN NASync DXP4800 Plus
+      - name: Seagate Exos 20 TB
+        use: Drives in the NAS.
+        search: Seagate Exos X20 20TB ST20000NM002C
+
   - id: screens
     name: Screens and kiosks
     blurb: Wall tablets, TVs and panels that show Daylight Station around the house.
@@ -16,19 +33,28 @@ categories:
       - name: Samsung Galaxy Tab A 10.5 (SM-T590)
         use: Piano kiosk in Fully Kiosk Browser, and a dedicated game tablet.
         search: Samsung Galaxy Tab A 10.5 SM-T590
-      - name: NVIDIA Shield TV (2019)
-        use: Living-room TV display, plus the audio bridge for video calls.
-        search: NVIDIA Shield TV 2019
+      - name: NVIDIA SHIELD TV Pro
+        use: Living-room TV display, retro games, and the audio bridge for video calls.
+        search: NVIDIA SHIELD Android TV Pro
+      - name: LG OLED B3 (65")
+        use: Living-room TV driven by the Shield.
+        search: LG OLED65B3PUA
       - name: Facebook Portal 10"
-        use: Wall kiosk panel, with its volume buttons remapped to app controls.
+        use: School touch panel, with its buttons remapped to app controls.
         note: Discontinued; look for used units.
         search: Facebook Portal 10 inch
+      - name: Seeed reTerminal E1004 (13.3" color e-paper)
+        use: Upstairs color agenda and photo panel.
+        search: Seeed reTerminal E1004
       - name: Seeed reTerminal E1003 (10.3" e-paper)
-        use: Local-only e-ink dashboard panel.
+        use: Kitchen dashboard on battery.
         search: Seeed reTerminal E1003
-      - name: Angetube USB webcam
+      - name: WALI long monitor arm (13-32")
+        use: Holds a kiosk screen at the right height.
+        asin: B0FS7JBPWX
+      - name: Angetube 4K webcam
         use: Camera and microphone for video calls on the TV.
-        search: Angetube USB webcam
+        asin: B09QLXC9J8
 
   - id: piano
     name: Piano and MIDI
@@ -43,41 +69,60 @@ categories:
 
   - id: fitness
     name: Fitness
-    blurb: Sensors behind the garage workouts, zone tracking and cycle games.
+    blurb: Sensors behind the garage workouts, heart-rate zones and cycle games.
     items:
       - name: COOSPO HW807 heart-rate armband
-        use: Bluetooth heart rate for live workout zones.
-        search: COOSPO HW807 heart rate armband
-      - name: COOSPO BK467 cadence sensor
-        use: Magnet-free cadence on the bike that drives the cycle game.
-        search: COOSPO BK467 cadence sensor
-      - name: Garmin Forerunner 245 Music
+        use: Bluetooth and ANT+ heart rate for live workout zones. We run several.
+        asin: B09BCFRKR6
+      - name: moofit heart-rate armband
+        use: Another Bluetooth and ANT+ armband that works the same way.
+        asin: B0DBVJX2TM
+      - name: Garmin Forerunner 245
         use: Heart-rate source during workouts, and a D-pad remote for the screen.
-        search: Garmin Forerunner 245 Music
-      - name: ANT+ USB stick
-        use: Lets the gym computer receive ANT+ heart-rate and cadence sensors.
-        search: ANT+ USB stick
-      - name: RENPHO R-Q008 smart jump rope
+        search: Garmin Forerunner 245
+      - name: Garmin USB ANT stick
+        use: Lets the gym computer receive every ANT+ sensor at once.
+        asin: B00CM381SQ
+      - name: COOSPO cadence and speed sensor
+        use: Cadence on the bikes that drives the cycle game.
+        asin: B0B9X3ZSTV
+      - name: RENPHO smart jump rope
         use: Counts jumps over Bluetooth.
-        search: RENPHO smart jump rope R-Q008
+        asin: B09D3DGS4T
       - name: TrampleTek Blue pressure mat
         use: Step mat that senses presence, steps and stomps.
         search: TrampleTek pressure mat
 
   - id: kitchen-school
-    name: Kitchen and school
-    blurb: Scanning, weighing and printing for meals, chores and schoolwork.
+    name: Kitchen, printing and school
+    blurb: Scanning, weighing, printing and grading for meals, chores and schoolwork.
     items:
+      - name: Volcora 80 mm thermal receipt printer
+        use: Prints the morning paper, school slips and market receipts.
+        note: We run four, three on Wi-Fi and one on Ethernet.
+        asin: B0CPDB7P36
+      - name: CLIPRA 80 mm thermal paper rolls
+        use: Paper for the receipt printers.
+        asin: B0D5C61M3C
+      - name: Brother HL-L2460DW laser printer
+        use: Prints worksheets and full-page sheets over AirPrint.
+        search: Brother HL-L2460DW
+      - name: Zebra DS2278 barcode scanner
+        use: Scans groceries, sheets and school codes over Bluetooth.
+        asin: B07K9QCXG1
       - name: KitchenIQ 50797 Bluetooth food scale
         use: Weighs food straight into nutrition logging.
         search: KitchenIQ 50797 bluetooth scale
-      - name: Zebra DS2278 barcode scanner
-        use: Scans groceries and media into the household.
-        search: Zebra DS2278 barcode scanner
-      - name: 80 mm ESC/POS network thermal printer
-        use: Prints the morning paper, school slips and market receipts.
-        note: Any ESC/POS printer on the network works.
-        search: 80mm thermal receipt printer ethernet ESC/POS
+      - name: Chatsworth Data OMR scanner
+        use: Reads bubble-sheet quizzes.
+        note: Bought used; Amazon listings are rare.
+        search: Chatsworth Data OMR scanner
+      - name: NTAG215 NFC cards
+        use: Tap-in cards for students and games.
+        asin: B0DR2Y4YYF
+      - name: NTAG215 NFC stickers
+        use: Tags for books, toys and worksheets.
+        asin: B0CJ4GHWTB
       - name: Texas Instruments TI-86
         use: Graphing calculator that links to the study app.
         note: Discontinued; look for used units.
@@ -85,65 +130,87 @@ categories:
 
   - id: maker
     name: Maker parts
-    blurb: Microcontrollers and adapters inside the small relay devices.
+    blurb: Microcontrollers and modules inside the small relay devices.
     items:
       - name: M5Stack ATOM Lite (ESP32)
-        use: The brain of most relays, including scale, infrared, quiz reader and calculator.
-        search: M5Stack ATOM Lite ESP32
+        use: The brain of most relays, including scale, scanner, quiz reader and calculator.
+        asin: B0D6LDXRJ4
       - name: M5Stack ATOMIC RS232 Base
         use: Serial port for the bubble-sheet quiz reader.
         search: M5Stack ATOMIC RS232 Base
       - name: M5Stack Unit NFC (ST25R3916)
         use: Tap-a-card starts on the quiz reader.
         search: M5Stack Unit NFC ST25R3916
-      - name: M5Stack Unit RFID2
-        use: RFID reader in the garage.
-        search: M5Stack Unit RFID2
+      - name: HiLetgo PN532 NFC module
+        use: NFC reader for custom builds.
+        asin: B01I1J17LC
+      - name: ESP-WROOM-32 development board
+        use: General-purpose ESP32 board for prototypes.
+        asin: B08D5ZD528
       - name: WEMOS LOLIN C3 Mini (ESP32-C3)
         use: Controller inside the pressure mat.
         search: LOLIN C3 Mini ESP32-C3
       - name: Adafruit 4-channel level shifter (BSS138, #757)
         use: Connects the TI-86 link port to the relay board.
         url: https://www.adafruit.com/product/757
+      - name: DTECH USB to RS-232 adapter
+        use: Serial power control for a TV.
+        asin: B017CZ3FZ2
       - name: Freematics ONE+ Model B
         use: OBD-II and GPS logger for the car records.
         url: https://freematics.com/products/freematics-one-plus-model-b/
-      - name: DTECH USB to RS-232 adapter
-        use: Serial power control for a TV.
-        search: DTECH USB to RS232 serial adapter
 
   - id: audio
     name: Audio and Bluetooth
-    blurb: Headphones and adapters for room-by-room playback.
+    blurb: Headphones, speakers and adapters for room-by-room playback.
     items:
       - name: Edimax BT-8500 USB Bluetooth adapter
         use: One adapter per headset on the playback hub.
-        search: Edimax BT-8500 bluetooth adapter
-      - name: musiCozy sleep headphones
+        asin: B08M1VJHVD
+      - name: MUSICOZY sleep headphones
         use: Headband headphones for bedtime audio that starts on its own.
-        search: musiCozy sleep headphones bluetooth headband
+        asin: B09K4WZGVD
+      - name: Bose Acoustic Wave Music System II
+        use: Room speaker for scheduled music.
+        note: Discontinued; look for used units.
+        search: Bose Acoustic Wave Music System II
 
-  - id: games
-    name: Games
-    blurb: Controllers for the retro games and fitness games.
+  - id: input
+    name: Controllers and keypads
+    blurb: Gamepads and keypads for the games and the kiosks.
     items:
       - name: 8BitDo SN30 Pro
-        use: Gamepad for the game tablet and TV emulators.
-        search: 8BitDo SN30 Pro controller
-      - name: 8BitDo SFC30
-        use: Gamepad for the fitness games.
-        search: 8BitDo SFC30
+        use: Gamepad for the TV and tablet emulators.
+        asin: B0CSP6TTJJ
+      - name: SayoDevice 6x4M macropad
+        use: Emergency keys next to the garage kiosk.
+        search: SayoDevice macropad
+      - name: Bluetooth number pad
+        use: Keypad input for a kiosk.
+        search: bluetooth number pad rechargeable
 
   - id: home
     name: Home and infrastructure
-    blurb: Energy, cameras and storage that feed the dashboards.
+    blurb: A few of the home-automation pieces the dashboards and workouts rely on.
     items:
-      - name: Emporia Vue energy monitor
+      - name: SMLIGHT SLZB-06p7 Zigbee coordinator
+        use: Network Zigbee coordinator for Home Assistant.
+        asin: B0D1C9BGGJ
+      - name: THIRDREALITY Zigbee smart plug (energy monitoring)
+        use: Power and power-draw for TVs, kiosks, the piano and the gym fan.
+        asin: B0BPY5D1KC
+      - name: THIRDREALITY Zigbee smart button
+        use: One-press actions, like waking the piano tablet.
+        asin: B0BTGXWXPR
+      - name: THIRDREALITY Zigbee vibration sensor
+        use: Detects hits on the punching bag and pull-up bar.
+        asin: B0C9DP249C
+      - name: Emporia Vue 3 energy monitor
         use: Whole-house and per-circuit power on the dashboards.
-        search: Emporia Vue energy monitor
-      - name: Reolink IP cameras
-        use: Live camera feeds with detection overlays.
-        search: Reolink PoE camera
-      - name: Synology NAS
-        use: Network storage for the media library.
-        search: Synology NAS
+        asin: B0C79PNK84
+      - name: Reolink Elite Pro floodlight PoE camera
+        use: Driveway camera with detection overlays.
+        asin: B0DXJTPBYT
+      - name: Reolink NVR
+        use: Records the cameras around the clock.
+        asin: B09Y5VTBQW
