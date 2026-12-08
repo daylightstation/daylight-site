@@ -95,7 +95,7 @@ function renderHardware(data) {
       const needs = [
         k.needs?.length ? `<p class="hw-needs">Needs ${k.needs.map(jump).join(', ')}.</p>` : '',
         usedBy.has(k.id) ? `<p class="hw-needs">Used by ${usedBy.get(k.id).map(u => jump(u.id)).join(', ')}.</p>` : '',
-        k.pick === 'one' ? '<p class="hw-pick">Any one of these</p>' : '',
+        k.pick === 'one' ? `<p class="hw-pick">Any one of these${k.parts.some(r => r.optional) ? '; the optional parts work with either' : ''}</p>` : '',
       ].join('');
       sections.push(`<section id="${esc(k.id)}" class="hw-kit" data-area="${aid}">
         <header class="hw-kit-head"><p class="hw-area">${esc(a.name)}</p><h2>${esc(k.name)}</h2><p class="hw-get">${esc(k.get)}</p>${needs}</header>
