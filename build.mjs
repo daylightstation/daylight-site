@@ -54,6 +54,13 @@ function renderHardware(data) {
     if (kitNames.has(k.id)) fail(`duplicate kit id ${k.id}`);
     kitNames.set(k.id, k.name);
   }
+  const usedBy = new Map();
+  for (const a of areas) for (const k of a.kits) for (const n of k.needs || []) {
+    if (!kitNames.has(n)) fail(`kit ${k.id}: needs unknown kit "${n}"`);
+    if (!usedBy.has(n)) usedBy.set(n, []);
+    usedBy.get(n).push(k);
+  }
+  const jump = id => `<a href="#${esc(id)}" data-jump="${esc(id)}">${esc(kitNames.get(id))}</a>`;
 
   const partRow = (ref, kit) => {
     const r = typeof ref === 'string' ? { part: ref } : ref;
@@ -84,8 +91,12 @@ function renderHardware(data) {
     const aid = slug(a.name);
     for (const k of a.kits) {
       total++;
-      if (k.needs && !kitNames.has(k.needs)) fail(`kit ${k.id}: needs unknown kit "${k.needs}"`);
-      const needs = k.needs ? `<p class="hw-needs">Builds on <a href="#${esc(k.needs)}" data-jump="${esc(k.needs)}">${esc(kitNames.get(k.needs))}</a>.</p>` : '';
+      if (k.needs && !Array.isArray(k.needs)) fail(`kit ${k.id}: needs must be a list`);
+      const needs = [
+        k.needs?.length ? `<p class="hw-needs">Needs ${k.needs.map(jump).join(', ')}.</p>` : '',
+        usedBy.has(k.id) ? `<p class="hw-needs">Used by ${usedBy.get(k.id).map(u => jump(u.id)).join(', ')}.</p>` : '',
+        k.pick === 'one' ? '<p class="hw-pick">Any one of these</p>' : '',
+      ].join('');
       sections.push(`<section id="${esc(k.id)}" class="hw-kit" data-area="${aid}">
         <header class="hw-kit-head"><p class="hw-area">${esc(a.name)}</p><h2>${esc(k.name)}</h2><p class="hw-get">${esc(k.get)}</p>${needs}</header>
         <ul class="hw-list" style="--rows:${Math.ceil(k.parts.length / 2)}">

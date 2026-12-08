@@ -13,7 +13,8 @@
 #   our model is the supported example, not a requirement.
 # areas -> kits: a kit is one capability. `get` is what you end up with.
 #   `parts` entries are a part id, or {part: id, note: "...", optional: true}.
-#   `needs` names another kit this one builds on.
+#   `needs` lists the Start here kits this one builds on (shared foundations).
+#   `pick: one` marks a kit whose parts are alternatives.
 # Never add prices: the Associates rules forbid static prices.
 
 tag: daylightstati-20
@@ -23,6 +24,14 @@ parts:
     role: Mini PC
     examples:
       - { name: "Beelink SER5 MAX (Ryzen 7 5800H)", search: "Beelink SER5 MAX Ryzen 7 5800H mini PC", image: assets/hardware/beelink-ser5-max.webp, image_source: "https://www.neweggbusiness.com/product/product.aspx?item=9b-2sw-0012-00144" }
+  ups:
+    role: UPS
+    examples:
+      - { name: "CyberPower PR1500LCDRT2U", search: "CyberPower PR1500LCDRT2U" }
+  router:
+    role: Router
+    examples:
+      - { name: "Whatever your internet provider gave you; ours is an Xfinity gateway", nolink: true }
   nas:
     role: NAS
     examples:
@@ -38,7 +47,8 @@ parts:
   tv:
     role: TV with HDMI
     examples:
-      - { name: 'LG OLED B3 (65")', search: "LG OLED65B3PUA", image: assets/hardware/lg-oled-b3-65.webp, image_source: "https://www.lg.com/us/tvs/lg-oled65b3pua" }
+      - { name: 'LG OLED B3 (65")', search: "LG OLED65B3PUA", image: assets/hardware/lg-oled-b3-65.webp, image_source: "https://www.lg.com/us/tvs/lg-oled65b3pua", note: "Living room." }
+      - { name: 'VIZIO V-Series 60" (V605-G3)', search: "VIZIO V605-G3", note: "Office, plugged straight into the server." }
   streamer:
     role: Android TV streamer
     examples:
@@ -47,10 +57,15 @@ parts:
     role: USB webcam with mic
     examples:
       - { name: "Angetube 4K webcam", asin: B09QLXC9J8, image: assets/hardware/angetube-4k-webcam.webp, image_source: "https://www.angetube.com/products/angetube-4k-webcam-with-light-for-pc-866max" }
+      - { name: "Logitech C310", search: "Logitech C310 webcam" }
+  usb-mic:
+    role: USB microphone
+    examples:
+      - { name: "Comica VM10 PRO", search: "Comica VM10 PRO" }
   hub-pc:
     role: Small Linux box
     examples:
-      - { name: "MINIX NGC N512 (Core i5-12600H)", asin: B0DRNSHKBH, image: assets/hardware/minix-ngc-n512.webp, image_source: "https://www.minix.com.hk/products/minix-ngc-n512-512gb-ssd-mini-pc" }
+      - { name: "Intel NUC 7 (NUC7CJYHN)", search: "Intel NUC7CJYHN" }
   bt-adapter:
     role: USB Bluetooth adapter
     examples:
@@ -69,18 +84,17 @@ parts:
     examples:
       - { name: "Bose Acoustic Wave Music System II", search: "Bose Acoustic Wave Music System II", note: "Discontinued; look for used units.", image: assets/hardware/bose-acoustic-wave-music-system-ii.webp, image_source: "https://porterelectronics.com/bose-acoustic-wave-music-system-ii-graphite-gray/" }
   touchscreen:
-    role: Touchscreen or TV
+    role: Touchscreen display
     examples:
-      - { name: "A second-hand touchscreen kiosk display", nolink: true }
+      - { name: 'NEC MultiSync M651 (65") with a touch overlay', search: "NEC MultiSync M651", note: "Garage gym; ours came second-hand." }
   kiosk-pc:
-    role: Small Linux PC
+    role: Small PC in kiosk mode
     examples:
-      - { name: "Any mini PC that runs a browser full screen", nolink: true, image: assets/hardware/mini-pc-generic.webp, image_source: "https://commons.wikimedia.org/wiki/File:Intel_NUC8.jpg", image_credit: "Laserlicht, CC BY-SA 4.0" }
+      - { name: "MINIX NGC N512 (Core i5-12600H)", asin: B0DRNSHKBH, image: assets/hardware/minix-ngc-n512.webp, image_source: "https://www.minix.com.hk/products/minix-ngc-n512-512gb-ssd-mini-pc", note: "Garage gym, running Firefox full screen." }
   vesa-arm:
     role: VESA arm
     examples:
-      - { name: "Mount-It! MI-4761 single monitor arm", search: "Mount-It MI-4761 single monitor arm", note: "On the piano kiosk.", image: assets/hardware/monitor-arm.webp, image_source: "https://www.mount-it.com/search?q=MI-4761" }
-      - { name: "WALI long monitor arm (GSDM001L)", asin: B0FS7JBPWX }
+      - { name: "Mount-It! MI-4761 single monitor arm", search: "Mount-It MI-4761 single monitor arm", image: assets/hardware/monitor-arm.webp, image_source: "https://www.mount-it.com/search?q=MI-4761" }
   macropad:
     role: Macropad
     examples:
@@ -89,10 +103,12 @@ parts:
     role: USB serial adapter
     examples:
       - { name: "DTECH USB to RS-232", asin: B017CZ3FZ2, image: assets/hardware/dtech-usb-to-rs232-cable.webp, image_source: "https://www.dtechelectronics.com/dt-5002a-usb-to-rs232-converter-cable_p40.html" }
+      - { name: "ATEN USB to serial bridge", search: "ATEN UC232A USB to serial" }
   ant-radio:
     role: ANT+ USB radio
     examples:
       - { name: "Garmin USB ANT stick", asin: B00CM381SQ, image: assets/hardware/garmin-usb-ant-stick.webp, image_source: "https://www.garmin.com/en-US/p/10997" }
+      - { name: "ANTUSB-m stick", search: "ANTUSB-m ANT+ USB stick" }
   hr-monitor:
     role: ANT+ heart-rate monitor
     examples:
@@ -110,6 +126,12 @@ parts:
     role: Metering smart plug
     examples:
       - { name: "THIRDREALITY Zigbee smart plug", asin: B0BPY5D1KC, image: assets/hardware/thirdreality-smart-plug.webp, image_source: "https://www.thirdreality.com/products/smart-plug-gen2-power-metering" }
+  bike:
+    role: Stationary bike
+    examples:
+      - { name: "CYCLACE exercise bike", search: "CYCLACE exercise bike" }
+      - { name: "Niceday exercise bike", search: "Niceday exercise bike" }
+      - { name: "A kids' tricycle, for the smallest riders", nolink: true }
   cadence:
     role: Cadence sensor
     examples:
@@ -251,25 +273,43 @@ areas:
           - mini-pc
           - { part: nas, optional: true, note: "For a large media library." }
           - { part: nas-drives, optional: true }
-          - { part: zigbee-coordinator, optional: true, note: "Needed by any kit with Zigbee parts." }
+          - { part: ups, optional: true, note: "Rides out short power cuts." }
+          - { part: router, note: "Every device on this page shares one home network." }
+      - id: screen
+        name: A screen
+        get: Any browser works. To make Daylight Station part of a room, give it a screen of its own.
+        pick: one
+        parts:
+          - tv
+          - { part: touchscreen, note: "Garage gym." }
+          - { part: tablet, note: "Drives itself; no extra box needed." }
+          - { part: touch-panel, note: "Drives itself; no extra box needed." }
+      - id: driver
+        name: Something to drive the screen
+        get: A TV or bare display needs a box that keeps Daylight Station on it full screen. A screen next to the server can plug straight into it, as ours does in the office.
+        pick: one
+        parts:
+          - { part: streamer, note: "Living room." }
+          - { part: kiosk-pc }
+      - id: zigbee
+        name: Zigbee network
+        get: Buttons, plugs, sensors and lights talk to the server over Zigbee.
+        parts:
+          - zigbee-coordinator
 
   - name: Media
     kits:
-      - id: tv-kiosk
-        name: TV kiosk
-        get: Daylight Station on the living-room TV.
-        parts: [tv, streamer]
       - id: video-calls
         name: Video calls on the TV
         get: Family calls from the couch.
-        needs: tv-kiosk
+        needs: [screen, driver]
         parts: [webcam]
       - id: room-audio
         name: Room-by-room audio
         get: Bedtime audio that starts on its own in each room.
         parts:
           - { part: hub-pc, note: "Runs the playback hub." }
-          - { part: bt-adapter, note: "One per room." }
+          - { part: bt-adapter, note: "One per headset or speaker." }
           - sleep-headphones
           - { part: speaker-bulb, optional: true, note: "A speaker in a lamp socket." }
 
@@ -278,31 +318,35 @@ areas:
       - id: gym-screen
         name: Gym screen
         get: A workout display you can run with wet hands.
+        needs: [screen, driver]
         parts:
-          - touchscreen
-          - kiosk-pc
-          - vesa-arm
-          - { part: macropad, note: "Emergency keys beside the screen." }
-          - { part: serial-adapter, optional: true, note: "Switches the TV on and off." }
+          - { part: macropad, note: "Emergency keys beside the screen. A second one sits on the office desk." }
+          - { part: webcam, optional: true }
+          - { part: usb-mic, optional: true }
+          - { part: serial-adapter, optional: true, note: "Switches the display on and off." }
           - { part: speaker, optional: true }
       - id: hr-zones
         name: Live heart-rate zones
         get: Everyone's heart rate on screen, with lights and a fan that follow the effort.
+        needs: [screen, driver]
         parts:
           - ant-radio
           - { part: hr-monitor, note: "One per person." }
           - { part: hr-watch, optional: true }
-          - { part: led-strip, optional: true, note: "Zone lighting." }
-          - { part: smart-plug, optional: true, note: "Runs the fan." }
+          - { part: led-strip, optional: true, note: "Zone lighting; needs the Zigbee network." }
+          - { part: smart-plug, optional: true, note: "Runs the fan; needs the Zigbee network." }
       - id: cycle-game
         name: Cycle game
         get: Pedal a stationary bike to play.
+        needs: [screen, driver]
         parts:
+          - { part: bike, note: "Anything with a crank or wheel the sensor can strap to." }
           - ant-radio
           - { part: cadence, note: "One per bike." }
       - id: movement
         name: Steps, strikes and jumps
         get: Counts steps, punches and rope jumps.
+        needs: [screen, driver, zigbee]
         parts:
           - pressure-mat
           - { part: vibration, note: "On the punching bag or pull-up bar." }
@@ -327,7 +371,7 @@ areas:
           - tablet
           - vesa-arm
           - locking-case
-          - { part: zigbee-button, optional: true, note: "Wakes the screen." }
+          - { part: zigbee-button, optional: true, note: "Wakes the screen; needs the Zigbee network." }
       - id: school-desk
         name: School desk
         get: A locked-down panel for schoolwork.
@@ -362,6 +406,7 @@ areas:
       - id: energy
         name: Energy dashboard
         get: Whole-house and per-device power.
+        needs: [zigbee]
         parts:
           - energy-monitor
           - smart-plug
@@ -378,11 +423,10 @@ areas:
     kits:
       - id: retro-games
         name: Retro games
-        get: Emulators on the TV or a tablet.
-        needs: tv-kiosk
+        get: Emulators on the TV, the gym screen or a tablet.
+        needs: [screen, driver]
         parts:
-          - gamepad
-          - { part: tablet, optional: true, note: "A second place to play." }
+          - { part: gamepad, note: "One per player." }
 
   - name: News
     kits:

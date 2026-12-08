@@ -197,3 +197,4 @@ section h2 { font: 400 clamp(32px, 5vw, 52px)/1.1 var(--serif); margin: 0 0 32px
   .hw-row { gap: 12px; align-items: start; }
 }
 .hw-page .nav, .hw-page .foot { max-width: 1440px; }
+.hw-pick { margin: 10px 0 -4px; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
