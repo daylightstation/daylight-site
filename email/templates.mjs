@@ -21,8 +21,9 @@ const F = {
 };
 const LOGO = 'https://daylightstation.dev/assets/email/logo-128.png';
 const SITE = 'https://daylightstation.dev';
-const LOCKUP = 'https://daylightstation.dev/assets/email/lockup-600.png';
-const SLOGAN = 'Run your life from your own server.';
+const MARK = 'https://daylightstation.dev/assets/email/logo-192.png';
+const WORDMARK = 'https://daylightstation.dev/assets/email/wordmark-560.png';
+const SLOGAN = 'A self-hosted operating system<br>for your household and lifestyle.';
 
 const button = (url, label) => `
 <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:26px 0 0;">
@@ -68,9 +69,15 @@ const shell = ({ preheader, inner, footer }) => `<!DOCTYPE html>
 ${inner}
       </div>
     </td></tr>
-    <tr><td align="center" style="padding:40px 4px 0;">
-      <a href="${SITE}" style="text-decoration:none;"><img src="${LOCKUP}" width="200" height="31" alt="Daylight Station" style="display:block;border:0;outline:none;width:200px;height:auto;font:600 20px ${F.brand};color:${C.ink};"></a>
-      <p style="margin:12px 0 0;font:italic 400 18px/1.3 ${F.serif};color:${C.ink};">${SLOGAN}</p>
+    <tr><td align="center" style="padding:44px 4px 0;">
+      <!-- footer pyramid: mark, then wordmark a little wider, then the tagline widest -->
+      <a href="${SITE}" style="text-decoration:none;"><img src="${MARK}" width="84" height="84" alt="" style="display:block;border:0;outline:none;width:84px;height:84px;"></a>
+    </td></tr>
+    <tr><td align="center" style="padding:12px 4px 0;">
+      <a href="${SITE}" style="text-decoration:none;"><img src="${WORDMARK}" width="176" height="27" alt="Daylight Station" style="display:block;border:0;outline:none;width:176px;height:auto;font:600 20px ${F.brand};color:${C.ink};"></a>
+    </td></tr>
+    <tr><td align="center" style="padding:12px 4px 0;">
+      <p style="margin:0;font:italic 400 18px/1.4 ${F.serif};color:#8f938b;">${SLOGAN}</p>
     </td></tr>
     <tr><td align="center" style="padding:22px 12px 0;">
       <table role="presentation" width="48" cellpadding="0" cellspacing="0" border="0"><tr><td height="1" bgcolor="${C.line}" style="height:1px;line-height:1px;font-size:0;background:${C.line};">&nbsp;</td></tr></table>
