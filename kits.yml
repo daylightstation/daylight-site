@@ -249,7 +249,7 @@ parts:
   omr-sheets:
     role: OMR answer sheets
     examples:
-      - { name: "Chatsworth-format cards from Lincolnshire Printing (forms 3705 and 2093)", url: "https://printlpp.com/", note: "50 or 100 questions; sold in packs of 500." }
+      - { name: "Chatsworth 50-question card (form 3705) from Lincolnshire Printing", url: "https://printlpp.com/", note: "Sold in packs of 500; a 100-question form exists too.", image: assets/hardware/chatsworth-3705-card.webp, image_source: "https://i.imgur.com/N6xZCC7.jpeg" }
   rs232-base:
     role: RS-232 base for the relay board
     examples:
