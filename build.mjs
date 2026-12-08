@@ -95,7 +95,7 @@ function renderHardware(data) {
       const name = l
         ? `<a class="hw-link${l.exact ? ' exact' : ''}" href="${esc(l.href)}" rel="sponsored noopener" target="_blank" title="${esc(tip)}">${esc(ex.name)}</a>`
         : `<span title="${esc(ex.note || '')}">${esc(ex.name)}</span>`;
-      return `<li>${i ? '<span class="hw-eg">or</span> ' : ''}${name}</li>`;
+      return `<li>${i ? '<span class="hw-eg">or</span> ' : ''}${name}${ex.note ? `<span class="hw-note">${esc(ex.note)}</span>` : ''}</li>`;
     }).join('');
     const tags = [
       r.optional ? '<span class="hw-tag">Optional</span>' : '',
@@ -160,6 +160,8 @@ function renderHardware(data) {
       <p class="hw-lede">Pick what you want your home to do and see what to get. Parts are named by their job. The models shown are the ones Daylight Station was built and tested with; they are examples, not requirements.</p>
     </header>
 
+    <p class="hw-disclosure">As an Amazon Associate, Daylight Station earns from qualifying purchases. Green links go to the exact item in the test setup; grey links open an Amazon search. <strong>Adapter</strong> marks a part whose other models need a device adapter first; contributions are welcome.</p>
+
     <div class="hw-bar">
       <label class="hw-search"><span class="visually-hidden">Filter</span>
         <input type="search" id="hw-q" placeholder="Filter kits and parts" autocomplete="off">
@@ -174,11 +176,10 @@ function renderHardware(data) {
       ${sections.join('\n\n      ')}
       <p class="hw-empty" hidden>Nothing matches that filter.</p>
     </div>
-    <p class="hw-disclosure">As an Amazon Associate, Daylight Station earns from qualifying purchases. Green links go to the exact item in the test setup; grey links open an Amazon search. <strong>Adapter</strong> marks a part whose other models need a device adapter first; contributions are welcome.</p>
   </main>
 
   <footer class="foot">
-    <p>As an Amazon Associate, Daylight Station earns from qualifying purchases.${credits.length ? ` Photos via Wikimedia Commons: ${credits.join('; ')}.` : ''}</p>
+    <p>${credits.length ? `Photos via Wikimedia Commons: ${credits.join('; ')}.` : ''}</p>
     <p><a href="https://github.com/daylightstation/daylight-station">github.com/daylightstation/daylight-station</a></p>
   </footer>
 

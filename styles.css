@@ -173,10 +173,12 @@ section h2 { font: 400 clamp(32px, 5vw, 52px)/1.1 var(--serif); margin: 0 0 32px
 .hw-eg { color: #a8a396; font-style: italic; }
 .hw-link { font-weight: 600; color: var(--muted); text-decoration: none; }
 .hw-link.exact { color: var(--accent); }
-.hw-link::after { content: " \2197"; }
+.hw-link::after { content: "\00a0\2197"; }
 .hw-link:hover { color: var(--ink); text-decoration: underline; }
 .hw-empty { color: var(--muted); }
-.hw-disclosure { margin: 8px 0 0; padding-top: 16px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+.hw-disclosure { margin: 0 0 10px; max-width: 78ch; font-size: 13px; color: var(--muted); }
+.hw-lede { max-width: 78ch; }
+.hw-note { display: block; font-style: italic; font-weight: 400; color: var(--muted); font-size: 12px; }
 .hw-disclosure strong { font-weight: 600; color: var(--ink); }
 
 @media (max-width: 860px) {
