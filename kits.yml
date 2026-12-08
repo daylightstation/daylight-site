@@ -517,6 +517,10 @@ spaces:
         get: One press for common actions.
         parts:
           - { part: macropad, note: "Buttons you map to whatever you like." }
+
+  - name: Study
+    get: A locked-down desk for schoolwork.
+    kits:
       - id: school-desk
         base: true
         name: School desk
@@ -639,7 +643,9 @@ spaces:
         get: Bedtime audio by headset or speaker.
         parts:
           - { part: sleep-headphones, note: "Soft enough to sleep in." }
+          - { part: bt-speaker, note: "The speaker in a child's room." }
       - id: dial-a-story
+        break: true
         name: Dial-a-story phone
         icon: phone
         get: Dial a number for a song or story.
@@ -649,11 +655,10 @@ spaces:
       - id: lamp-speaker
         name: Lamp speaker
         icon: lamp
-          - { part: bt-speaker, note: "The speaker in a child's room." }
         get: Audio from a bedside lamp.
-        break: true
         parts:
           - { part: speaker-bulb, note: "A speaker in a lamp socket." }
+          - { part: lamp-switch, needs: zigbee, note: "Turns the bulb on and off; needs Lutron." }
 
   - name: Around the house
     get: Not tied to any one room; whole-house systems, personal devices and the car.
@@ -664,7 +669,6 @@ spaces:
         icon: antenna
         get: Add only the radios your devices use.
         parts:
-          - { part: lamp-switch, needs: zigbee, note: "Turns the bulb on and off; needs Lutron." }
           - { part: zigbee-coordinator, note: "Plugs, sensors, buttons and lights." }
           - { part: zwave-stick, optional: true, note: "Wall switches, dimmers and sirens." }
           - { part: lutron-bridge, optional: true, note: "Wall dimmers and remotes from one maker." }
