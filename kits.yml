@@ -17,7 +17,8 @@
 # spaces -> kits: a space is a place in the house. Its `base: true` kit is the
 #   screen or hub everything else there builds on; the other kits are add-ons,
 #   each listing only the extra parts it needs. Kits take `name`, optional
-#   `get` (one short line) and `also` ("Also works on ..."), and `parts`:
+#   `get` (one short line) and `also` ("Also works on ..."), `planned: true`
+#   (not built or tested yet; shows a Planned badge), and `parts`:
 #   {part: id, note: "...", optional: true}. A part may repeat across kits.
 #   `needs: <kit id>` turns the note into a link to the kit that part depends on.
 #   Length bands keep the cards even (the build checks them), in characters:
@@ -508,8 +509,17 @@ spaces:
           - { part: piano-headphones, note: "Plug into the piano's headphone jack." }
 
   - name: Kitchen
-    get: Food logging and a printed morning paper.
+    get: A kitchen screen, food logging and a printed morning paper.
     kits:
+      - id: kitchen-screen
+        base: true
+        planned: true
+        name: Kitchen screen
+        get: Recipes, lists and ambient controls. Either screen works.
+        also: Software is on the roadmap.
+        parts:
+          - { part: tablet, note: "Any Android tablet or wall-mount display." }
+          - { part: touch-panel, note: "Same panel as the school desk." }
       - id: food-logging
         name: Food logging
         get: Weigh and scan food straight into the log.
