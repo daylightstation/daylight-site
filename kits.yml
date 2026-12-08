@@ -111,7 +111,7 @@ parts:
   lamp-switch:
     role: Smart light switch
     examples:
-      - { name: "Lutron Caseta smart switch", search: "Lutron Caseta smart switch" }
+      - { name: "Lutron Caseta smart switch", search: "Lutron Caseta smart switch", image: assets/hardware/lutron-caseta-switch.webp, image_source: "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/6288/6288007_sd.jpg" }
   speaker-bulb:
     role: Bluetooth speaker bulb
     examples:

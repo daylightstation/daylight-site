@@ -229,6 +229,14 @@ function renderHardware(data) {
       <p class="hw-empty" hidden>Nothing matches that filter.</p>
     </div>
 
+    <aside class="hw-cables">
+      ${tabler('plug-connected', 'hw-cables-icon')}
+      <div>
+        <h2>Plus a box of cables</h2>
+        <p>Every kit above also needs wiring that isn't listed: USB and power cables, Ethernet runs, USB extensions, hubs, splitters and adapters for this and that. Expect a drawer of it.</p>
+      </div>
+    </aside>
+
     <p class="hw-legend">Green links go to the exact item in the test setup; grey links open an Amazon search. <strong>Adapter</strong> marks a part whose other models need a device adapter first; <a href="https://github.com/daylightstation/daylight-station">contributions are welcome</a>.</p>
   </main>
 
