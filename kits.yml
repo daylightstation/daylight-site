@@ -13,7 +13,7 @@
 #   our model is the supported example, not a requirement.
 # areas -> kits: a kit is one capability. `get` is what you end up with.
 #   `parts` entries are a part id, or {part: id, note: "...", optional: true}.
-#   `needs` lists the Start here kits this one builds on (shared foundations).
+#   `needs` lists the shared kits this one builds on (screen, driver, zigbee).
 #   `pick: one` marks a kit whose parts are alternatives.
 # Never add prices: the Associates rules forbid static prices.
 
@@ -95,6 +95,10 @@ parts:
     role: Touch frame
     examples:
       - { name: "CVTE 65-inch 10-point infrared touch frame (FC65WH00DL)", search: "65 inch infrared touch frame overlay 10 point USB" }
+  mouse:
+    role: Wireless mouse
+    examples:
+      - { name: "Any 2.4 GHz wireless mouse with a USB dongle", search: "2.4GHz wireless mouse USB" }
   kiosk-pc:
     role: Small PC in kiosk mode
     examples:
@@ -286,6 +290,14 @@ areas:
           - { part: nas-drives, optional: true }
           - { part: ups, optional: true, note: "Rides out short power cuts." }
           - { part: router, note: "Every device on this page shares one home network." }
+      - id: zigbee
+        name: Zigbee network
+        get: Buttons, plugs, sensors and lights talk to the server over Zigbee.
+        parts:
+          - zigbee-coordinator
+
+  - name: Media and games
+    kits:
       - id: screen
         name: A screen
         get: Any browser works. To make Daylight Station part of a room, give it a screen of its own.
@@ -302,19 +314,18 @@ areas:
         parts:
           - { part: streamer, note: "Living room." }
           - { part: kiosk-pc }
-      - id: zigbee
-        name: Zigbee network
-        get: Buttons, plugs, sensors and lights talk to the server over Zigbee.
-        parts:
-          - zigbee-coordinator
-
-  - name: Media
-    kits:
+          - { part: mouse, optional: true, note: "Handy for setting up the streamer." }
       - id: video-calls
         name: Video calls on the TV
         get: Family calls from the couch.
         needs: [screen, driver]
         parts: [webcam]
+      - id: retro-games
+        name: Retro games
+        get: Emulators on the TV, the gym screen or a tablet.
+        needs: [screen, driver]
+        parts:
+          - { part: gamepad, note: "One per player." }
       - id: tap-to-listen
         name: Tap a book to listen
         get: Stick a tag on a book, and a child can tap it on the reader to hear it read aloud.
@@ -439,15 +450,6 @@ areas:
         name: Car log
         get: Trips and mileage recorded automatically.
         parts: [obd]
-
-  - name: Play
-    kits:
-      - id: retro-games
-        name: Retro games
-        get: Emulators on the TV, the gym screen or a tablet.
-        needs: [screen, driver]
-        parts:
-          - { part: gamepad, note: "One per player." }
 
   - name: News
     kits:
