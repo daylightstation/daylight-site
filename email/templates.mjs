@@ -19,7 +19,6 @@ const F = {
   sans: "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif",
   mono: "ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace",
 };
-const LOGO = 'https://daylightstation.dev/assets/email/logo-128.png';
 const SITE = 'https://daylightstation.dev';
 const MARK = 'https://daylightstation.dev/assets/email/logo-192.png';
 const WORDMARK = 'https://daylightstation.dev/assets/email/wordmark-560.png';
@@ -55,14 +54,8 @@ const shell = ({ preheader, inner, footer }) => `<!DOCTYPE html>
 <body style="margin:0;padding:0;background:${C.paper};">
 <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;">${preheader}&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="${C.paper}" style="background:${C.paper};">
-<tr><td align="center" style="padding:28px 12px 40px;">
+<tr><td align="center" style="padding:24px 12px 40px;">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;">
-    <tr><td style="padding:0 4px 22px;">
-      <a href="${SITE}" style="text-decoration:none;color:${C.ink};">
-        <img src="${LOGO}" width="30" height="30" alt="" style="display:inline-block;vertical-align:middle;border:0;outline:none;">
-        <span style="display:inline-block;vertical-align:middle;margin-left:8px;font:600 21px/1 ${F.brand};letter-spacing:0.01em;color:${C.ink};">Daylight Station</span>
-      </a>
-    </td></tr>
     <tr><td bgcolor="${C.tile}" style="background:${C.tile};border:1px solid ${C.line};border-radius:16px;overflow:hidden;">
       ${strip}
       <div class="pad" style="padding:34px 40px 38px;font:16px/1.6 ${F.sans};color:${C.ink};">
