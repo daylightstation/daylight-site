@@ -352,6 +352,7 @@ fs.writeFileSync(path.join(out, 'hardware/index.html'), page.html);
 // Social links in every page's footer (Tabler brand icons).
 const SOCIAL = [
   ['GitHub', 'https://github.com/daylightstation', 'brand-github'],
+  ['YouTube', 'https://www.youtube.com/@daylight-station', 'brand-youtube'],
   ['X', 'https://x.com/stationdaylight', 'brand-x'],
   ['Facebook', 'https://www.facebook.com/daylightstation', 'brand-facebook'],
 ];
