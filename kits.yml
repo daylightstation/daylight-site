@@ -95,7 +95,7 @@ parts:
   speaker-bulb:
     role: Bluetooth speaker bulb
     examples:
-      - { name: "10-SYNC speaker bulb", search: "bluetooth speaker light bulb" }
+      - { name: "LED Bluetooth speaker bulb (E27)", search: "bluetooth speaker light bulb E27 RGB", image: assets/hardware/bluetooth-speaker-bulb.webp, image_source: "https://i5.walmartimages.com/seo/M-Buder-E27-12W-LED-RGB-Bluetooth-Speaker-Light-Bulb-Wireless-Music-Playing-Smart-Lamp-24-Key-Remote-Control-Multicolor-Changing-Home-Decor-Lighting_e6358b8e-5fec-4a04-84f5-586a8051aa53.bb08b0db579cc325269e999ed8fa636b.jpeg" }
   speaker:
     role: Speaker
     examples:
