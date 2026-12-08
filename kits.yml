@@ -52,7 +52,7 @@ parts:
   lutron-bridge:
     role: Lutron bridge
     examples:
-      - { name: "Lutron Caseta Smart Bridge Pro (L-BDGPRO2-WH)", search: "Lutron Caseta Smart Bridge Pro L-BDGPRO2-WH" }
+      - { name: "Lutron Caseta Smart Bridge Pro (L-BDGPRO2-WH)", search: "Lutron Caseta Smart Bridge Pro L-BDGPRO2-WH", image: assets/hardware/lutron-smart-bridge.webp, image_source: "https://www.beeslighting.com/cdn/shop/files/L-BDG2-WH_Wireless-smart-bridge-02.jpg" }
   redlink-gateway:
     role: Honeywell RedLINK gateway
     examples:
