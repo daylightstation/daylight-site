@@ -155,9 +155,9 @@ section h2 { font: 400 clamp(32px, 5vw, 52px)/1.1 var(--serif); margin: 0 0 32px
 .hw-space-head p { margin: 0; color: var(--muted); font-size: 15px; }
 .hw-pill svg { width: 16px; height: 16px; flex: none; }
 
-.hw-groups { display: flex; flex-wrap: wrap; align-items: stretch; gap: 26px var(--between); }
+.hw-groups { display: flex; flex-wrap: wrap; align-items: stretch; gap: 48px var(--between); }
 .hw-kit { display: flex; flex-direction: column; min-width: 0; max-width: 100%; }
-.hw-kit-head { min-height: 56px; margin-bottom: 8px; max-width: calc(var(--cols, 2) * (var(--card) + var(--gap)) - var(--gap)); min-width: var(--card); }
+.hw-kit-head { display: flex; flex-direction: column; justify-content: flex-end; min-height: 44px; margin-bottom: 10px; max-width: calc(var(--cols, 2) * (var(--card) + var(--gap)) - var(--gap)); min-width: var(--card); }
 .hw-kit-head h3 { display: flex; align-items: center; gap: 8px; margin: 0; font: 600 13px/1.3 var(--sans); letter-spacing: .07em; text-transform: uppercase; color: var(--ink); }
 .hw-base { font-size: 10px; letter-spacing: .06em; padding: 3px 7px; border-radius: 999px; background: var(--accent); color: #fff; }
 .hw-get { color: var(--muted); margin: 2px 0 0; font-size: 12.5px; line-height: 1.35; }
