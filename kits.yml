@@ -84,9 +84,13 @@ parts:
     examples:
       - { name: "Bose Acoustic Wave Music System (CD-3000)", search: "Bose Acoustic Wave Music System CD-3000", note: "Discontinued; look for used units.", image: assets/hardware/bose-cd-3000.webp, image_source: "https://i.ebayimg.com/images/g/qzgAAOSwNoxm6dQf/s-l1200.jpg" }
   touchscreen:
-    role: Touchscreen display
+    role: Large display
     examples:
-      - { name: 'NEC MultiSync M651 (65") with a touch overlay', search: "NEC MultiSync M651", note: "Garage gym; ours came second-hand.", image: assets/hardware/nec-m651.webp, image_source: "https://www.sharpdisplays.eu/p/download/v/0dbc2f897ab7e30d81254a1e7f4838f1/cp/Products/LargeFormatDisplays/Products/CurrentProducts/M-Series/Shared/Media/M321-M431_M4914-M551-M651_USB-C/NEC_M651_Back_1600x1200.jpg" }
+      - { name: 'NEC MultiSync M651 (65")', search: "NEC MultiSync M651", note: "Ours came second-hand.", image: assets/hardware/nec-m651.webp, image_source: "https://www.sharpdisplays.eu/p/download/v/0dbc2f897ab7e30d81254a1e7f4838f1/cp/Products/LargeFormatDisplays/Products/CurrentProducts/M-Series/Shared/Media/M321-M431_M4914-M551-M651_USB-C/NEC_M651_Back_1600x1200.jpg" }
+  touch-frame:
+    role: Touch frame
+    examples:
+      - { name: "CVTE 65-inch 10-point infrared touch frame (FC65WH00DL)", search: "65 inch infrared touch frame overlay 10 point USB" }
   kiosk-pc:
     role: Small PC in kiosk mode
     examples:
@@ -281,7 +285,7 @@ areas:
         pick: one
         parts:
           - tv
-          - { part: touchscreen, note: "Garage gym." }
+          - { part: touchscreen, note: "Garage gym, with a touch frame over it." }
           - { part: tablet, note: "Drives itself; no extra box needed." }
           - { part: touch-panel, note: "Drives itself; no extra box needed." }
       - id: driver
@@ -320,10 +324,12 @@ areas:
         get: A workout display you can run with wet hands.
         needs: [screen, driver]
         parts:
+          - { part: touchscreen, note: "The screen itself." }
+          - { part: touch-frame, note: "Fits over the display and reports touches over USB." }
+          - { part: serial-adapter, note: "RS-232 to the display, to switch it on and off." }
           - { part: macropad, note: "Emergency keys beside the screen. A second one sits on the office desk." }
           - { part: webcam, optional: true, note: "Pose tracking and workout time-lapses." }
           - { part: usb-mic, optional: true, note: "Voice memos after a workout." }
-          - { part: serial-adapter, optional: true, note: "Switches the display on and off." }
           - { part: speaker, optional: true, note: "Garage sound; anything with a line input works." }
       - id: hr-zones
         name: Live heart-rate zones
