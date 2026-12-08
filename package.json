@@ -1,0 +1,7 @@
+{
+  "name": "daylight-site",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node build.mjs" },
+  "devDependencies": { "js-yaml": "^4.1.0" }
+}

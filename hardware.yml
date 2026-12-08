@@ -1,0 +1,149 @@
+# Hardware we have used with Daylight Station. Builds /hardware/ (see build.mjs).
+#
+# Each item needs `name`, `use`, and one link source:
+#   asin:   Amazon product ID (10 chars, from /dp/<ASIN>) -> tagged product link
+#   search: Amazon search terms -> tagged search link (until an ASIN is pinned)
+#   url:    non-Amazon product page (never an Amazon URL; use asin/search)
+# Optional `note`. Never add prices: the Associates rules forbid static prices.
+
+tag: daylightstati-20
+
+categories:
+  - id: screens
+    name: Screens and kiosks
+    blurb: Wall tablets, TVs and panels that show Daylight Station around the house.
+    items:
+      - name: Samsung Galaxy Tab A 10.5 (SM-T590)
+        use: Piano kiosk in Fully Kiosk Browser, and a dedicated game tablet.
+        search: Samsung Galaxy Tab A 10.5 SM-T590
+      - name: NVIDIA Shield TV (2019)
+        use: Living-room TV display, plus the audio bridge for video calls.
+        search: NVIDIA Shield TV 2019
+      - name: Facebook Portal 10"
+        use: Wall kiosk panel, with its volume buttons remapped to app controls.
+        note: Discontinued; look for used units.
+        search: Facebook Portal 10 inch
+      - name: Seeed reTerminal E1003 (10.3" e-paper)
+        use: Local-only e-ink dashboard panel.
+        search: Seeed reTerminal E1003
+      - name: Angetube USB webcam
+        use: Camera and microphone for video calls on the TV.
+        search: Angetube USB webcam
+
+  - id: piano
+    name: Piano and MIDI
+    blurb: The practice piano and the MIDI router that links it to the kiosk.
+    items:
+      - name: Suzuki MDG-400 digital piano
+        use: Learning-kiosk piano, with MIDI in and out and Bluetooth audio.
+        search: Suzuki MDG-400 digital piano
+      - name: Jamcorder
+        use: Wi-Fi, Bluetooth, USB and DIN MIDI router that records everything played.
+        url: https://www.jamcorder.com/
+
+  - id: fitness
+    name: Fitness
+    blurb: Sensors behind the garage workouts, zone tracking and cycle games.
+    items:
+      - name: COOSPO HW807 heart-rate armband
+        use: Bluetooth heart rate for live workout zones.
+        search: COOSPO HW807 heart rate armband
+      - name: COOSPO BK467 cadence sensor
+        use: Magnet-free cadence on the bike that drives the cycle game.
+        search: COOSPO BK467 cadence sensor
+      - name: Garmin Forerunner 245 Music
+        use: Heart-rate source during workouts, and a D-pad remote for the screen.
+        search: Garmin Forerunner 245 Music
+      - name: ANT+ USB stick
+        use: Lets the gym computer receive ANT+ heart-rate and cadence sensors.
+        search: ANT+ USB stick
+      - name: RENPHO R-Q008 smart jump rope
+        use: Counts jumps over Bluetooth.
+        search: RENPHO smart jump rope R-Q008
+      - name: TrampleTek Blue pressure mat
+        use: Step mat that senses presence, steps and stomps.
+        search: TrampleTek pressure mat
+
+  - id: kitchen-school
+    name: Kitchen and school
+    blurb: Scanning, weighing and printing for meals, chores and schoolwork.
+    items:
+      - name: KitchenIQ 50797 Bluetooth food scale
+        use: Weighs food straight into nutrition logging.
+        search: KitchenIQ 50797 bluetooth scale
+      - name: Zebra DS2278 barcode scanner
+        use: Scans groceries and media into the household.
+        search: Zebra DS2278 barcode scanner
+      - name: 80 mm ESC/POS network thermal printer
+        use: Prints the morning paper, school slips and market receipts.
+        note: Any ESC/POS printer on the network works.
+        search: 80mm thermal receipt printer ethernet ESC/POS
+      - name: Texas Instruments TI-86
+        use: Graphing calculator that links to the study app.
+        note: Discontinued; look for used units.
+        search: Texas Instruments TI-86 graphing calculator
+
+  - id: maker
+    name: Maker parts
+    blurb: Microcontrollers and adapters inside the small relay devices.
+    items:
+      - name: M5Stack ATOM Lite (ESP32)
+        use: The brain of most relays, including scale, infrared, quiz reader and calculator.
+        search: M5Stack ATOM Lite ESP32
+      - name: M5Stack ATOMIC RS232 Base
+        use: Serial port for the bubble-sheet quiz reader.
+        search: M5Stack ATOMIC RS232 Base
+      - name: M5Stack Unit NFC (ST25R3916)
+        use: Tap-a-card starts on the quiz reader.
+        search: M5Stack Unit NFC ST25R3916
+      - name: M5Stack Unit RFID2
+        use: RFID reader in the garage.
+        search: M5Stack Unit RFID2
+      - name: WEMOS LOLIN C3 Mini (ESP32-C3)
+        use: Controller inside the pressure mat.
+        search: LOLIN C3 Mini ESP32-C3
+      - name: Adafruit 4-channel level shifter (BSS138, #757)
+        use: Connects the TI-86 link port to the relay board.
+        url: https://www.adafruit.com/product/757
+      - name: Freematics ONE+ Model B
+        use: OBD-II and GPS logger for the car records.
+        url: https://freematics.com/products/freematics-one-plus-model-b/
+      - name: DTECH USB to RS-232 adapter
+        use: Serial power control for a TV.
+        search: DTECH USB to RS232 serial adapter
+
+  - id: audio
+    name: Audio and Bluetooth
+    blurb: Headphones and adapters for room-by-room playback.
+    items:
+      - name: Edimax BT-8500 USB Bluetooth adapter
+        use: One adapter per headset on the playback hub.
+        search: Edimax BT-8500 bluetooth adapter
+      - name: musiCozy sleep headphones
+        use: Headband headphones for bedtime audio that starts on its own.
+        search: musiCozy sleep headphones bluetooth headband
+
+  - id: games
+    name: Games
+    blurb: Controllers for the retro games and fitness games.
+    items:
+      - name: 8BitDo SN30 Pro
+        use: Gamepad for the game tablet and TV emulators.
+        search: 8BitDo SN30 Pro controller
+      - name: 8BitDo SFC30
+        use: Gamepad for the fitness games.
+        search: 8BitDo SFC30
+
+  - id: home
+    name: Home and infrastructure
+    blurb: Energy, cameras and storage that feed the dashboards.
+    items:
+      - name: Emporia Vue energy monitor
+        use: Whole-house and per-circuit power on the dashboards.
+        search: Emporia Vue energy monitor
+      - name: Reolink IP cameras
+        use: Live camera feeds with detection overlays.
+        search: Reolink PoE camera
+      - name: Synology NAS
+        use: Network storage for the media library.
+        search: Synology NAS

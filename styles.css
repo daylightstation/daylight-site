@@ -125,5 +125,33 @@ section h2 { font: 400 clamp(32px, 5vw, 52px)/1.1 var(--serif); margin: 0 0 32px
 }
 
 .nowrap { white-space: nowrap; }
+
+/* Hardware page */
+.hw { max-width: 1200px; margin: 0 auto; padding: 32px 24px 0; }
+.hw-head { text-align: center; }
+.hw-head h1 { font: 400 clamp(40px, 8vw, 80px)/1 var(--serif); letter-spacing: -0.02em; margin: 0 0 20px; }
+.hw-disclosure { max-width: 40rem; margin: -16px auto 28px; color: var(--muted); font-size: 14px; }
+.hw-toc { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 auto; max-width: 900px; }
+.hw-toc a {
+  padding: 8px 14px; border-radius: 999px; background: var(--tile); border: 1px solid var(--line);
+  text-decoration: none; font-size: 14px; font-weight: 600;
+}
+.hw-toc a:hover { border-color: var(--accent); }
+.hw-cat { padding-top: 64px; scroll-margin-top: 8px; }
+.hw-cat h2 { margin-bottom: 8px; }
+.hw-blurb { color: var(--muted); margin: 0 0 24px; max-width: 48rem; }
+.hw-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.hw-item {
+  background: var(--tile); border: 1px solid var(--line); border-radius: 20px;
+  padding: 20px; display: flex; flex-direction: column;
+}
+.hw-item h3 { font: 600 19px/1.25 var(--serif); margin: 0 0 6px; }
+.hw-item p { margin: 0 0 12px; color: var(--muted); font-size: 15px; }
+.hw-item .hw-note { font-size: 14px; font-style: italic; }
+.hw-link { margin-top: auto; align-self: flex-start; font-weight: 600; font-size: 15px; color: var(--accent); text-decoration: none; }
+.hw-link::after { content: " →"; }
+.hw-link:hover { text-decoration: underline; }
+@media (max-width: 900px) { .hw-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .hw-grid { grid-template-columns: 1fr; } }
 .hero h1 .l1, .hero h1 .l2 { display: block; white-space: nowrap; }
 .hero h1 .l2 { font-size: 0.608em; margin-top: 0.08em; }
