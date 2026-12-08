@@ -514,11 +514,12 @@ spaces:
           - { part: laser-printer, optional: true, note: "For full pages." }
 
   - name: Bedrooms
-    get: Bedtime audio that starts on its own in each room.
+    get: Screen-free bedtime audio that starts on its own in each room.
     kits:
       - id: room-audio
         base: true
         name: Audio hub
+        get: Screen-free; plays through headsets and speakers.
         parts:
           - { part: hub-pc, note: "Runs the playback hub." }
           - { part: bt-adapter, note: "One per headset or speaker." }
