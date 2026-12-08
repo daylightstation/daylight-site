@@ -86,7 +86,7 @@ parts:
   touchscreen:
     role: Touchscreen display
     examples:
-      - { name: 'NEC MultiSync M651 (65") with a touch overlay', search: "NEC MultiSync M651", note: "Garage gym; ours came second-hand." }
+      - { name: 'NEC MultiSync M651 (65") with a touch overlay', search: "NEC MultiSync M651", note: "Garage gym; ours came second-hand.", image: assets/hardware/nec-m651.webp, image_source: "https://www.sharpdisplays.eu/p/download/v/0dbc2f897ab7e30d81254a1e7f4838f1/cp/Products/LargeFormatDisplays/Products/CurrentProducts/M-Series/Shared/Media/M321-M431_M4914-M551-M651_USB-C/NEC_M651_Back_1600x1200.jpg" }
   kiosk-pc:
     role: Small PC in kiosk mode
     examples:
