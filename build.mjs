@@ -150,7 +150,7 @@ function renderHardware(data) {
     const groups = a.kits.map(k => {
       total++;
       return `${k.break ? '<div class="hw-break" aria-hidden="true"></div>' : ''}<section id="${esc(k.id)}" class="hw-kit${k.base ? ' base' : ''}" data-n="${k.parts.length}">
-          <header class="hw-kit-head">${tabler(k.icon, 'hw-kit-icon')}<h3>${k.base ? '<span class="hw-base">Base<span class="visually-hidden">: </span></span>' : ''}${k.planned ? '<span class="hw-base planned" title="Not built or tested yet; the software is on the roadmap.">Planned<span class="visually-hidden">: </span></span>' : ''}${esc(k.name)}</h3><p class="hw-get">${esc(k.get)}</p></header>
+          <header class="hw-kit-head">${tabler(k.icon, 'hw-kit-icon')}<h3>${k.base ? '<span class="hw-base">Base<span class="visually-hidden">: </span></span>' : ''}${k.planned ? '<span class="hw-base planned" title="Not built or tested yet; the software is on the roadmap.">Planned<span class="visually-hidden">: </span></span>' : ''}<span class="hw-kit-name">${esc(k.name)}</span></h3><p class="hw-get">${esc(k.get)}</p></header>
           <ul class="hw-list">
             ${k.parts.map(ref => partRow(ref, k)).join('\n            ')}
           </ul>
