@@ -233,7 +233,8 @@ function renderHardware(data) {
 
   <footer class="foot">
     <p>${credits.length ? `Photos via Wikimedia Commons: ${credits.join('; ')}.` : ''}</p>
-    <p><a href="https://github.com/daylightstation/daylight-station">github.com/daylightstation/daylight-station</a> &middot; <a href="https://uplink.daylightstation.dev/privacy">Privacy</a></p>
+    <p><a href="https://github.com/daylightstation/daylight-station">github.com/daylightstation/daylight-station</a>&nbsp;&middot; <a href="https://uplink.daylightstation.dev/privacy">Privacy</a></p>
+    <!-- social -->
   </footer>
 
   <script>
@@ -347,6 +348,20 @@ for (const f of STATIC) fs.cpSync(path.join(root, f), path.join(out, f), { recur
 const page = renderHardware(yaml.load(fs.readFileSync(path.join(root, 'kits.yml'), 'utf8')));
 fs.mkdirSync(path.join(out, 'hardware'));
 fs.writeFileSync(path.join(out, 'hardware/index.html'), page.html);
+
+// Social links in every page's footer (Tabler brand icons).
+const SOCIAL = [
+  ['GitHub', 'https://github.com/daylightstation', 'brand-github'],
+  ['X', 'https://x.com/stationdaylight', 'brand-x'],
+  ['Facebook', 'https://www.facebook.com/daylightstation', 'brand-facebook'],
+];
+const social = `<p class="social">${SOCIAL.map(([label, href, icon]) =>
+  `<a href="${href}" rel="me noopener" aria-label="Daylight Station on ${label}" title="${label}">${tabler(icon, 'social-icon')}</a>`).join('')}</p>`;
+for (const f of fs.readdirSync(out, { recursive: true }).filter(f => f.endsWith('.html'))) {
+  const file = path.join(out, f);
+  const html = fs.readFileSync(file, 'utf8');
+  if (html.includes('<!-- social -->')) fs.writeFileSync(file, html.replace('<!-- social -->', social));
+}
 console.log(`built dist/ with hardware page: ${page.total} kits, ${page.parts} parts`);
 
 // Sitemap: every public page, dated by its source file's last change.
