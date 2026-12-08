@@ -14,6 +14,8 @@ const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^
 
 const PLATFORMS = new Set(['android', 'zigbee', 'z-wave', 'ant+', 'nfc', 'midi', 'usb', 'bluetooth', 'wi-fi', 'any', 'led', 'headband', 'chatsworth-format']);
 
+const LIMIT = { note: 52, name: 46, exNote: 30, get: 80 };
+
 function fail(msg) { console.error('kits.yml: ' + msg); process.exit(1); }
 
 function link(ex, tag) {
@@ -39,18 +41,23 @@ function thumb(ex) {
 }
 
 function renderHardware(data) {
-  const { tag, parts, areas } = data;
+  const { tag, parts, spaces: areas } = data;
   const copy = [
     ...Object.values(parts || {}).flatMap(p => [p.role, ...(p.examples || []).flatMap(x => [x.name, x.note])]),
-    ...(areas || []).flatMap(a => [a.name, ...(a.kits || []).flatMap(k => [k.name, k.get, ...(k.parts || []).map(r => r.note)])]),
+    ...(areas || []).flatMap(a => [a.name, a.get, ...(a.kits || []).flatMap(k => [k.name, k.get, k.also, ...(k.parts || []).map(r => r.note)])]),
   ].filter(Boolean);
   const firstPerson = copy.find(t => /\b(we|our|ours|us)\b/i.test(t));
   if (firstPerson) fail(`copy must not say we/our/ours (say "the test setup"): "${firstPerson}"`);
   if (!/^[\w-]+-\d+$/.test(tag || '')) fail('missing or bad tag');
-  if (!parts || !Array.isArray(areas) || !areas.length) fail('needs parts and areas');
+  if (!parts || !Array.isArray(areas) || !areas.length) fail('needs parts and spaces');
   for (const [id, p] of Object.entries(parts)) {
     if (!p.role || !Array.isArray(p.examples) || !p.examples.length) fail(`part ${id} needs role and examples`);
-    for (const ex of p.examples) if (!ex.name) fail(`part ${id}: example needs a name`);
+    if (p.examples.length > 3) fail(`part ${id}: at most 3 examples`);
+    for (const ex of p.examples) {
+      if (!ex.name) fail(`part ${id}: example needs a name`);
+      if (ex.name.length > LIMIT.name) fail(`part ${id}: example name over ${LIMIT.name} characters: "${ex.name}"`);
+      if (ex.note && ex.note.length > LIMIT.exNote) fail(`part ${id}: example note over ${LIMIT.exNote} characters: "${ex.note}"`);
+    }
     // Roles name the job, not the vendor. Platforms are allowed.
     for (const ex of p.examples) {
       const brand = (ex.name.match(/^[A-Za-z][\w-]{2,}/) || [''])[0].toLowerCase();
@@ -61,41 +68,42 @@ function renderHardware(data) {
   const credits = Object.values(parts).flatMap(p => p.examples).filter(e => e.image_credit)
     .map(e => `<a href="${esc(e.image_source)}">${esc(e.name)}</a> by ${esc(e.image_credit)}`);
   const ICONS = {
-    'Start here': '<path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.8 0"/>',
-    'Media and games': '<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',
-    'Wellness': '<path d="M20.8 5.6a5.5 5.5 0 0 0-7.8 0L12 6.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 22l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/><path d="M3.5 12h4l2-3 3 6 2-3h6"/>',
-    'Learning': '<path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2.5 9 2.5 12 0v-5"/>',
-    'Household': '<path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
-    'News': '<path d="M4 4h13v16H6a2 2 0 0 1-2-2z"/><path d="M17 8h3v10a2 2 0 0 1-2 2"/><path d="M8 8h5M8 12h5M8 16h5"/>',
+    'Server': '<path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.8 0"/>',
+    'Living room': '<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',
+    'Gym': '<path d="M20.8 5.6a5.5 5.5 0 0 0-7.8 0L12 6.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 22l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/><path d="M3.5 12h4l2-3 3 6 2-3h6"/>',
+    'Study': '<path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2.5 9 2.5 12 0v-5"/>',
+    'Piano': '<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
+    'Kitchen': '<path d="M6 3v7a2 2 0 0 0 4 0V3M8 3v18"/><path d="M17 3c-2 2-3 5-3 8h3v10"/>',
+    'Bedrooms': '<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/>',
+    'Around the house': '<path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
   };
   const icon = name => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || '<circle cx="12" cy="12" r="8"/>'}</svg>`;
   const used = new Set();
   const kitNames = new Map();
   for (const a of areas) for (const k of a.kits || []) {
-    if (!k.id || !k.name || !k.get || !Array.isArray(k.parts) || !k.parts.length) fail(`kit ${k.id || k.name || '?'} needs id, name, get and parts`);
+    if (!k.id || !k.name || !Array.isArray(k.parts) || !k.parts.length) fail(`kit ${k.id || k.name || '?'} needs id, name and parts`);
     if (kitNames.has(k.id)) fail(`duplicate kit id ${k.id}`);
     kitNames.set(k.id, k.name);
   }
-  const usedBy = new Map();
-  for (const a of areas) for (const k of a.kits) for (const n of k.needs || []) {
-    if (!kitNames.has(n)) fail(`kit ${k.id}: needs unknown kit "${n}"`);
-    if (!usedBy.has(n)) usedBy.set(n, []);
-    usedBy.get(n).push(k);
+  for (const a of areas) {
+    if (!a.name || !a.get) fail(`space ${a.name || '?'} needs name and get`);
+    if (a.kits.filter(k => k.base).length > 1) fail(`space ${a.name}: only one base kit`);
+    for (const k of a.kits) for (const t of [a.get, k.get, k.also]) if (t && t.length > LIMIT.get) fail(`kit ${k.id}: text over ${LIMIT.get} characters: "${t}"`);
   }
-  const jump = id => `<a href="#${esc(id)}" data-jump="${esc(id)}">${esc(kitNames.get(id))}</a>`;
 
   const partRow = (ref, kit) => {
     const r = typeof ref === 'string' ? { part: ref } : ref;
     const p = parts[r.part];
     if (!p) fail(`kit ${kit.id}: unknown part "${r.part}"`);
     used.add(r.part);
+    if (r.note && r.note.length > LIMIT.note) fail(`kit ${kit.id}: note over ${LIMIT.note} characters: "${r.note}"`);
     const egs = p.examples.map((ex, i) => {
       const l = link(ex, tag);
       const tip = [l?.label, ex.note].filter(Boolean).join(': ');
       const name = l
         ? `<a class="hw-link${l.exact ? ' exact' : ''}" href="${esc(l.href)}" rel="sponsored noopener" target="_blank" title="${esc(tip)}">${esc(ex.name)}</a>`
         : `<span title="${esc(ex.note || '')}">${esc(ex.name)}</span>`;
-      return `<li>${i ? '<span class="hw-eg">or</span> ' : ''}${name}${ex.note ? `<span class="hw-note">${esc(ex.note)}</span>` : ''}</li>`;
+      return `<li><span class="hw-egname">${i ? '<span class="hw-eg">or</span> ' : ''}${name}</span>${ex.note ? `<span class="hw-note">${esc(ex.note)}</span>` : ''}</li>`;
     }).join('');
     const tags = [
       r.optional ? '<span class="hw-tag">Optional</span>' : '',
@@ -105,7 +113,7 @@ function renderHardware(data) {
     const text = [kit.name, p.role, ...p.examples.map(e => e.name), r.note || ''].join(' ').toLowerCase();
     return `<li class="hw-row${r.optional ? ' optional' : ''}" data-text="${esc(text)}">
             <div class="hw-photo">${thumb(p.examples.find(e => e.image) || p.examples[0])}${tags ? `<div class="hw-tags">${tags}</div>` : ''}</div>
-            <h3>${esc(p.role)}</h3>${why}<ul class="hw-egs">${egs}</ul>
+            <h4>${esc(p.role)}</h4>${why}<ul class="hw-egs">${egs}</ul>
           </li>`;
   };
 
@@ -113,22 +121,22 @@ function renderHardware(data) {
   const side = [], sections = [];
   for (const a of areas) {
     const aid = slug(a.name);
-    for (const k of a.kits) {
+    const groups = a.kits.map(k => {
       total++;
-      if (k.needs && !Array.isArray(k.needs)) fail(`kit ${k.id}: needs must be a list`);
-      const needs = [
-        k.needs?.length ? `<p class="hw-needs">Needs ${k.needs.map(jump).join(', ')}.</p>` : '',
-        usedBy.has(k.id) ? `<p class="hw-needs">Used by ${usedBy.get(k.id).map(u => jump(u.id)).join(', ')}.</p>` : '',
-        k.pick === 'one' ? `<p class="hw-pick">Any one of these${k.parts.some(r => r.optional) ? '; the optional parts work with either' : ''}</p>` : '',
-      ].join('');
-      sections.push(`<section id="${esc(k.id)}" class="hw-kit" style="--n:${k.parts.length}" data-area="${aid}">
-        <header class="hw-kit-head"><p class="hw-area">${icon(a.name)}${esc(a.name)}</p><h2>${esc(k.name)}</h2><p class="hw-get">${esc(k.get)}</p>${needs}</header>
-        <ul class="hw-list">
-          ${k.parts.map(ref => partRow(ref, k)).join('\n          ')}
-        </ul>
+      return `<section id="${esc(k.id)}" class="hw-kit${k.base ? ' base' : ''}" data-n="${k.parts.length}">
+          <header class="hw-kit-head"><h3>${k.base ? '<span class="hw-base">Base</span>' : ''}${esc(k.name)}</h3>${k.get || k.also ? `<p class="hw-get">${esc([k.get, k.also].filter(Boolean).join(' '))}</p>` : ''}</header>
+          <ul class="hw-list">
+            ${k.parts.map(ref => partRow(ref, k)).join('\n            ')}
+          </ul>
+        </section>`;
+    });
+    sections.push(`<section id="${aid}" class="hw-space" data-area="${aid}">
+        <header class="hw-space-head"><h2>${icon(a.name)}${esc(a.name)}</h2><p>${esc(a.get)}</p></header>
+        <div class="hw-groups">
+        ${groups.join('\n        ')}
+        </div>
       </section>`);
-    }
-    side.push(`<a class="hw-pill" href="#${aid}" data-area="${aid}">${icon(a.name)}${esc(a.name)}<span class="hw-count">${a.kits.length}</span></a>`);
+    side.push(`<a class="hw-pill" href="#${aid}" data-area="${aid}">${icon(a.name)}${esc(a.name)}</a>`);
   }
   const unused = Object.keys(parts).filter(id => !used.has(id));
   if (unused.length) fail(`parts in no kit: ${unused.join(', ')}`);
@@ -157,17 +165,17 @@ function renderHardware(data) {
   <main class="hw">
     <header class="hw-head">
       <h1>Hardware</h1>
-      <p class="hw-lede">Pick what you want your home to do and see what to get. Parts are named by their job. The models shown are the ones Daylight Station was built and tested with; they are examples, not requirements.</p>
+      <p class="hw-lede">Pick a room and see what to get. Each room starts with a base setup; everything after it is an add-on. Parts are named by their job. The models shown are the ones Daylight Station was built and tested with; they are examples, not requirements.</p>
     </header>
 
     <p class="hw-disclosure">As an Amazon Associate, Daylight Station earns from qualifying purchases. Green links go to the exact item in the test setup; grey links open an Amazon search. <strong>Adapter</strong> marks a part whose other models need a device adapter first; contributions are welcome.</p>
 
     <div class="hw-bar">
       <label class="hw-search"><span class="visually-hidden">Filter</span>
-        <input type="search" id="hw-q" placeholder="Filter kits and parts" autocomplete="off">
+        <input type="search" id="hw-q" placeholder="Filter parts" autocomplete="off">
       </label>
-      <nav class="hw-cats" aria-label="Areas">
-        <a class="hw-pill" href="#" data-area="" aria-current="true">All<span class="hw-count">${total}</span></a>
+      <nav class="hw-cats" aria-label="Spaces">
+        <a class="hw-pill" href="#" data-area="" aria-current="true">All</a>
         ${side.join('\n        ')}
       </nav>
     </div>
@@ -187,22 +195,60 @@ function renderHardware(data) {
   (() => {
     const q = document.getElementById('hw-q');
     const links = [...document.querySelectorAll('.hw-cats a')];
-    const kits = [...document.querySelectorAll('.hw-kit')];
+    const spaces = [...document.querySelectorAll('.hw-space')];
     const empty = document.querySelector('.hw-empty');
     let area = '';
+    // Pick each kit's column count so a wrapped kit never ends on one card.
+    function balance() {
+      const main = document.querySelector('.hw-main');
+      const cs = getComputedStyle(main);
+      const min = parseFloat(cs.getPropertyValue('--card-min')), cap = parseFloat(cs.getPropertyValue('--card-max'));
+      const gap = parseFloat(cs.getPropertyValue('--gap')), between = parseFloat(cs.getPropertyValue('--between'));
+      for (const sp of spaces) {
+        if (sp.hidden) continue;
+        const w = sp.querySelector('.hw-groups').clientWidth;
+        const max = Math.max(2, Math.floor((w + gap) / (min + gap)));
+        let line = [], used = 0;
+        // Stretch the cards of each line of kits so the line fills the width.
+        const flush = () => {
+          if (!line.length) return;
+          const cols = line.reduce((s, x) => s + x.cols, 0);
+          const fixed = between * (line.length - 1) + line.reduce((s, x) => s + (x.cols - 1) * gap, 0);
+          const card = Math.min(cap, Math.floor((w - fixed) / cols));
+          for (const x of line) { x.k.style.setProperty('--cols', x.cols); x.k.style.setProperty('--card', card + 'px'); }
+          line = []; used = 0;
+        };
+        for (const k of sp.querySelectorAll('.hw-kit')) {
+          const n = k.querySelectorAll('.hw-row:not([hidden])').length;
+          if (!n) continue;
+          const cols = Math.ceil(n / Math.ceil(n / max));
+          const need = cols * min + (cols - 1) * gap;
+          if (line.length && used + between + need > w) flush();
+          used += (line.length ? between : 0) + need;
+          line.push({ k, cols });
+        }
+        flush();
+      }
+    }
     function apply() {
       const words = q.value.toLowerCase().split(/\\s+/).filter(Boolean);
       let shown = 0;
-      for (const s of kits) {
-        let n = 0;
-        for (const r of s.querySelectorAll('.hw-row')) {
-          const ok = (!area || s.dataset.area === area) && words.every(w => r.dataset.text.includes(w));
-          r.hidden = !ok; if (ok) n++;
+      for (const sp of spaces) {
+        let inSpace = 0;
+        for (const k of sp.querySelectorAll('.hw-kit')) {
+          let n = 0;
+          for (const r of k.querySelectorAll('.hw-row')) {
+            const ok = (!area || sp.dataset.area === area) && words.every(w => r.dataset.text.includes(w));
+            r.hidden = !ok; if (ok) n++;
+          }
+          k.hidden = n === 0; inSpace += n;
         }
-        s.hidden = n === 0; shown += n;
+        sp.hidden = inSpace === 0; shown += inSpace;
       }
       empty.hidden = shown > 0;
+      balance();
     }
+    addEventListener('resize', balance);
     function pick(a, scroll) {
       area = a;
       links.forEach(l => l.setAttribute('aria-current', String(l.dataset.area === a)));
@@ -218,6 +264,8 @@ function renderHardware(data) {
     q.addEventListener('input', apply);
     const h = location.hash.slice(1);
     if (h && links.some(l => l.dataset.area === h)) pick(h, false);
+    else balance();
+    document.fonts?.ready.then(balance);
   })();
   </script>
 </body>

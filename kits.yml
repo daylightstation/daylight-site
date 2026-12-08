@@ -13,10 +13,13 @@
 #   Platforms (Android, Zigbee, Z-Wave, ANT+, NFC, MIDI...) are fine in a role.
 #   `adapter: true` marks a part that works through a device-specific adapter:
 #   our model is the supported example, not a requirement.
-# areas -> kits: a kit is one capability. `get` is what you end up with.
-#   `parts` entries are a part id, or {part: id, note: "...", optional: true}.
-#   `needs` lists the shared kits this one builds on (screen, driver, zigbee).
-#   `pick: one` marks a kit whose parts are alternatives.
+# spaces -> kits: a space is a place in the house. Its `base: true` kit is the
+#   screen or hub everything else there builds on; the other kits are add-ons,
+#   each listing only the extra parts it needs. Kits take `name`, optional
+#   `get` (one short line) and `also` ("Also works on ..."), and `parts`:
+#   {part: id, note: "...", optional: true}. A part may repeat across kits.
+#   Length limits keep the cards even (the build checks them): part note 52,
+#   example name 46, example note 30 characters; at most 3 examples.
 # Copy never says we/our/ours: say "the test setup" (the build checks this).
 # Never add prices: the Associates rules forbid static prices.
 
@@ -34,7 +37,7 @@ parts:
   router:
     role: Router
     examples:
-      - { name: "NETGEAR Nighthawk router", search: "NETGEAR Nighthawk router", note: "Any router works, including the one from your internet provider.", image: assets/hardware/netgear-nighthawk.webp, image_source: "https://i.ebayimg.com/images/g/WnAAAeSw4HVrDWRL/s-l1600.webp" }
+      - { name: "NETGEAR Nighthawk router", search: "NETGEAR Nighthawk router", note: "Any router works.", image: assets/hardware/netgear-nighthawk.webp, image_source: "https://i.ebayimg.com/images/g/WnAAAeSw4HVrDWRL/s-l1600.webp" }
   nas:
     role: NAS
     examples:
@@ -64,7 +67,7 @@ parts:
     role: TV with HDMI
     examples:
       - { name: 'LG OLED B3 (65")', search: "LG OLED65B3PUA", image: assets/hardware/lg-oled-b3-65.webp, image_source: "https://www.lg.com/us/tvs/lg-oled65b3pua", note: "Living room." }
-      - { name: 'VIZIO V-Series 60" (V605-G3)', search: "VIZIO V605-G3", note: "Office, plugged straight into the server." }
+      - { name: 'VIZIO V-Series 60" (V605-G3)', search: "VIZIO V605-G3", note: "Can plug into the server." }
   streamer:
     role: Android TV streamer
     examples:
@@ -102,15 +105,15 @@ parts:
   speaker:
     role: Speaker
     examples:
-      - { name: "Bose Acoustic Wave Music System (CD-3000)", search: "Bose Acoustic Wave Music System CD-3000", note: "Discontinued; look for used units.", image: assets/hardware/bose-cd-3000.webp, image_source: "https://i.ebayimg.com/images/g/qzgAAOSwNoxm6dQf/s-l1200.jpg" }
+      - { name: "Bose Acoustic Wave Music System (CD-3000)", search: "Bose Acoustic Wave Music System CD-3000", note: "Discontinued; buy used.", image: assets/hardware/bose-cd-3000.webp, image_source: "https://i.ebayimg.com/images/g/qzgAAOSwNoxm6dQf/s-l1200.jpg" }
   touchscreen:
     role: Large display
     examples:
-      - { name: 'NEC MultiSync M651 (65")', search: "NEC MultiSync M651", note: "The test unit was bought second-hand.", image: assets/hardware/nec-m651.webp, image_source: "https://www.sharpdisplays.eu/p/download/v/0dbc2f897ab7e30d81254a1e7f4838f1/cp/Products/LargeFormatDisplays/Products/CurrentProducts/M-Series/Shared/Media/M321-M431_M4914-M551-M651_USB-C/NEC_M651_Back_1600x1200.jpg" }
+      - { name: 'NEC MultiSync M651 (65")', search: "NEC MultiSync M651", note: "Bought second-hand.", image: assets/hardware/nec-m651.webp, image_source: "https://www.sharpdisplays.eu/p/download/v/0dbc2f897ab7e30d81254a1e7f4838f1/cp/Products/LargeFormatDisplays/Products/CurrentProducts/M-Series/Shared/Media/M321-M431_M4914-M551-M651_USB-C/NEC_M651_Back_1600x1200.jpg" }
   touch-frame:
     role: Touch frame
     examples:
-      - { name: "CVTE 65-inch 10-point infrared touch frame (FC65WH00DL)", search: "65 inch infrared touch frame overlay 10 point USB", image: assets/hardware/touch-frame-65.webp, image_source: "https://m.media-amazon.com/images/I/512cEfYpOVL._AC_UF894,1000_QL80_.jpg" }
+      - { name: "CVTE 65-inch infrared touch frame", search: "65 inch infrared touch frame overlay 10 point USB", image: assets/hardware/touch-frame-65.webp, image_source: "https://m.media-amazon.com/images/I/512cEfYpOVL._AC_UF894,1000_QL80_.jpg" }
   mouse:
     role: Wireless mouse
     examples:
@@ -118,7 +121,7 @@ parts:
   kiosk-pc:
     role: Small PC in kiosk mode
     examples:
-      - { name: "MINIX NGC N512 (Core i5-12600H)", asin: B0DRNSHKBH, image: assets/hardware/minix-ngc-n512.webp, image_source: "https://www.minix.com.hk/products/minix-ngc-n512-512gb-ssd-mini-pc", note: "Garage gym, running Firefox full screen." }
+      - { name: "MINIX NGC N512 (Core i5-12600H)", asin: B0DRNSHKBH, image: assets/hardware/minix-ngc-n512.webp, image_source: "https://www.minix.com.hk/products/minix-ngc-n512-512gb-ssd-mini-pc", note: "Runs Firefox full screen." }
   corner-mount:
     role: Corner TV mount
     examples:
@@ -214,7 +217,7 @@ parts:
   phone:
     role: Android phone
     examples:
-      - { name: "Any recent Android phone; tested on a Samsung Galaxy", search: "Samsung Galaxy unlocked Android phone", image: assets/hardware/samsung-galaxy-phone.webp, image_source: "https://target.scene7.com/is/image/Target/GUEST_e8e82193-490d-4a89-8d60-26b589f2f82f" }
+      - { name: "Samsung Galaxy (any recent Android)", search: "Samsung Galaxy unlocked Android phone", image: assets/hardware/samsung-galaxy-phone.webp, image_source: "https://target.scene7.com/is/image/Target/GUEST_e8e82193-490d-4a89-8d60-26b589f2f82f" }
   tablet:
     role: Android tablet
     examples:
@@ -222,7 +225,7 @@ parts:
   locking-case:
     role: Locking tablet case
     examples:
-      - { name: "TABcare anti-theft metal case", search: "TABcare locking anti-theft metal case Samsung Galaxy Tab", note: "TABcare makes one per tablet model.", image: assets/hardware/tabcare-metal-case.webp, image_source: "https://www.tabcare.com/products/galaxy97-metal" }
+      - { name: "TABcare anti-theft metal case", search: "TABcare locking anti-theft metal case Samsung Galaxy Tab", note: "One per tablet model.", image: assets/hardware/tabcare-metal-case.webp, image_source: "https://www.tabcare.com/products/galaxy97-metal" }
   piano-headphones:
     role: Wired headphones
     examples:
@@ -231,7 +234,7 @@ parts:
     role: Touch panel
     adapter: true
     examples:
-      - { name: 'Facebook Portal 10"', search: "Facebook Portal 10 inch", note: "Discontinued; look for used units.", image: assets/hardware/facebook-portal-10.webp, image_source: "https://i.imgur.com/8K2UklR.png" }
+      - { name: 'Facebook Portal 10"', search: "Facebook Portal 10 inch", note: "Discontinued; buy used.", image: assets/hardware/facebook-portal-10.webp, image_source: "https://i.imgur.com/8K2UklR.png" }
   bt-keyboard:
     role: Bluetooth keyboard
     examples:
@@ -252,11 +255,11 @@ parts:
     role: OMR reader
     adapter: true
     examples:
-      - { name: "Chatsworth Data OMR scanner", search: "Chatsworth Data OMR scanner", note: "Bought used; listings are rare.", image: assets/hardware/chatsworth-omr.webp, image_source: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTAseoA5LjG_CE4JkU4qZDQD3JqggPEybqI1xNDQMHunQ" }
+      - { name: "Chatsworth Data OMR scanner", search: "Chatsworth Data OMR scanner", note: "Bought used; rare.", image: assets/hardware/chatsworth-omr.webp, image_source: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTAseoA5LjG_CE4JkU4qZDQD3JqggPEybqI1xNDQMHunQ" }
   omr-sheets:
     role: OMR answer sheets
     examples:
-      - { name: "Chatsworth 50-question card (form 3705) from Lincolnshire Printing", url: "https://printlpp.com/", note: "Sold in packs of 500; a 100-question form exists too.", image: assets/hardware/chatsworth-3705-card.webp, image_source: "https://i.imgur.com/N6xZCC7.jpeg" }
+      - { name: "Chatsworth-format 50-question card (form 3705)", url: "https://printlpp.com/", note: "Sold in packs of 500.", image: assets/hardware/chatsworth-3705-card.webp, image_source: "https://i.imgur.com/N6xZCC7.jpeg" }
   rs232-base:
     role: RS-232 base for the relay board
     examples:
@@ -277,7 +280,7 @@ parts:
     role: Graphing calculator
     adapter: true
     examples:
-      - { name: "Texas Instruments TI-86", search: "Texas Instruments TI-86 graphing calculator", note: "Discontinued; look for used units.", image: assets/hardware/ti-86.webp, image_source: "https://commons.wikimedia.org/wiki/File:TI-86_Front.jpg", image_credit: "NotInIreland, CC BY-SA 4.0" }
+      - { name: "Texas Instruments TI-86", search: "Texas Instruments TI-86 graphing calculator", note: "Discontinued; buy used.", image: assets/hardware/ti-86.webp, image_source: "https://commons.wikimedia.org/wiki/File:TI-86_Front.jpg", image_credit: "NotInIreland, CC BY-SA 4.0" }
   level-shifter:
     role: Level shifter
     examples:
@@ -310,179 +313,237 @@ parts:
     examples:
       - { name: "8BitDo SN30 Pro", asin: B0CSP6TTJJ, image: assets/hardware/8bitdo-sn30-pro.webp, image_source: "https://8bitdo.com/sn30-pro-g-classic-or-sn30-pro-sn" }
 
-areas:
-  - name: Start here
+spaces:
+  - name: Server
+    get: Everything runs on one always-on computer. The rest of this page is optional.
     kits:
       - id: server
-        name: Run Daylight Station
-        get: Everything runs on one always-on computer. The rest of this page is optional.
+        base: true
+        name: The server
         parts:
-          - { part: mini-pc, note: "The server." }
-          - { part: router, note: "Every device on this page shares one home network." }
-          - { part: nas, optional: true, note: "For a large media library." }
-          - { part: nas-drives, optional: true }
-          - { part: ups, optional: true, note: "Rides out short power cuts." }
-  - name: Media and games
+          - { part: mini-pc, note: "Runs everything on this page." }
+          - { part: router, note: "Every device shares one home network." }
+      - id: storage
+        name: Storage
+        get: For a large media library.
+        parts: [nas, nas-drives]
+      - id: backup-power
+        name: Backup power
+        parts:
+          - { part: ups, note: "Rides out short power cuts." }
+
+  - name: Living room
+    get: Shows, music, video calls and games on the TV.
     kits:
       - id: living-room
-        name: Living room TV
-        get: Shows, music, family video calls and retro games on the TV everyone already sits in front of.
+        base: true
+        name: TV setup
         parts:
           - { part: tv, note: "Any TV with a spare HDMI port." }
           - { part: streamer, note: "Keeps Daylight Station on the TV full screen." }
-          - { part: webcam, note: "For video calls from the couch." }
-          - { part: gamepad, note: "For retro games; one per player." }
           - { part: mouse, optional: true, note: "Handy for setting up the streamer." }
+      - id: video-calls
+        name: Video calls
+        parts:
+          - { part: webcam, note: "Sits on top of the TV." }
+      - id: retro-games
+        name: Retro games
+        also: Also works on the gym screen or a tablet.
+        parts:
+          - { part: gamepad, note: "One per player." }
       - id: tap-to-listen
         name: Tap a book to listen
-        get: Stick a tag on a book, and a child can tap it on the reader to hear it read aloud.
+        get: A child taps a tagged book on the reader to hear it read aloud.
         parts:
           - { part: nfc-stickers, note: "One per book." }
-          - nfc-reader
+          - { part: nfc-reader, note: "Reads the tag." }
           - { part: relay-board, note: "Connects the reader to the network." }
-      - id: room-audio
-        name: Centralized short-range audio
-        get: Bedtime audio that starts on its own in each room.
-        parts:
-          - { part: hub-pc, note: "Runs the playback hub." }
-          - { part: bt-adapter, note: "One per headset or speaker." }
-          - { part: usb-hub, note: "Adds ports for more adapters. The test setup chains two." }
-          - sleep-headphones
-          - { part: speaker-bulb, optional: true, note: "A speaker in a lamp socket." }
 
-  - name: Wellness
+  - name: Gym
+    get: A touch screen for workouts, with live sensors and games.
     kits:
       - id: gym-screen
+        base: true
         name: Gym screen
-        get: A workout display you can run with wet hands.
         parts:
           - { part: touchscreen, note: "The screen itself, with a touch frame over it." }
-          - { part: touch-frame, note: "Fits over the display and reports touches over USB." }
+          - { part: touch-frame, note: "Fits over the display; reports touches over USB." }
           - { part: corner-mount, note: "Hangs the display across a corner of the room." }
           - { part: kiosk-pc, note: "Drives the display in full-screen kiosk mode." }
           - { part: serial-adapter, note: "RS-232 to the display, to switch it on and off." }
-          - { part: macropad, optional: true, note: "Buttons you map to whatever you like." }
-          - { part: webcam, optional: true, note: "Pose tracking and workout time-lapses." }
-          - { part: usb-mic, optional: true, note: "Voice memos after a workout." }
-          - { part: speaker, optional: true, note: "Garage sound; anything with a line input works." }
       - id: hr-zones
         name: Live heart-rate zones
-        get: Everyone's heart rate on screen, with lights and a fan that follow the effort.
-        needs: [gym-screen]
+        get: Everyone's heart rate on screen.
         parts:
-          - ant-radio
+          - { part: ant-radio, note: "Receives every ANT+ sensor in the room." }
           - { part: hr-monitor, note: "One per person." }
-          - { part: hr-watch, optional: true }
-          - { part: led-strip, optional: true, note: "Zone lighting; needs the Zigbee radio." }
-          - { part: smart-plug, optional: true, note: "Runs the fan; needs the Zigbee radio." }
+          - { part: hr-watch, optional: true, note: "A watch can broadcast instead of a strap." }
+      - id: zone-lights
+        name: Zone lighting and fan
+        get: Lights and a fan that follow the effort.
+        parts:
+          - { part: led-strip, note: "Needs a Zigbee coordinator." }
+          - { part: smart-plug, note: "Switches the fan; needs a Zigbee coordinator." }
       - id: cycle-game
         name: Cycle game
         get: Pedal a stationary bike to play.
-        needs: [gym-screen]
         parts:
-          - { part: bike, note: "Anything with a crank or wheel the sensor can strap to." }
-          - ant-radio
+          - { part: bike, note: "Anything the cadence sensor can strap to." }
+          - { part: ant-radio, note: "The same radio as for heart rate." }
           - { part: cadence, note: "One per bike." }
       - id: movement
         name: Steps, strikes and jumps
-        get: Counts steps, punches and rope jumps.
-        needs: [gym-screen, zigbee]
         parts:
-          - pressure-mat
+          - { part: pressure-mat, note: "Counts steps." }
           - { part: vibration, note: "On the punching bag or pull-up bar." }
-          - jump-rope
-          - reflex-ball
-      - id: food-logging
-        name: Food logging
-        get: Weigh and scan food straight into the log.
+          - { part: jump-rope, note: "Counts jumps over Bluetooth." }
+          - { part: reflex-ball, note: "A drill the screen times." }
+      - id: gym-camera
+        name: Camera and voice memos
         parts:
-          - food-scale
-          - barcode-scanner
-          - { part: relay-board, note: "Bridges the scale and scanner to the network." }
+          - { part: webcam, note: "Pose tracking and workout time-lapses." }
+          - { part: usb-mic, note: "Voice memos after a workout." }
+      - id: gym-sound
+        name: Sound
+        parts:
+          - { part: speaker, note: "Anything with a line input works." }
+      - id: gym-buttons
+        name: Shortcut buttons
+        parts:
+          - { part: macropad, note: "Buttons you map to whatever you like." }
 
-  - name: Learning
+  - name: Study
+    get: A locked-down desk for schoolwork.
     kits:
-      - id: piano
-        name: Piano lessons
-        get: A kiosk above the keys that listens as you play.
-        parts:
-          - midi-piano
-          - { part: midi-router, note: "Lets the tablet and its bridge app connect at once, and records everything." }
-          - { part: ble-midi, optional: true, note: "Simpler alternative: one connection at a time." }
-          - tablet
-          - vesa-arm
-          - locking-case
-          - { part: piano-headphones, note: "Plugged into the piano with a 1/4-inch adapter, for quiet practice." }
       - id: school-desk
+        base: true
         name: School desk
-        get: A locked-down panel for schoolwork.
         parts:
           - { part: touch-panel, note: "Drives itself; no extra box needed." }
           - { part: bt-keyboard, note: "For typed answers." }
-          - { part: nfc-tags, note: "One per student, to tap in." }
-          - nfc-reader
+      - id: tap-in
+        name: Tap-in cards
+        parts:
+          - { part: nfc-tags, note: "One per student." }
+          - { part: nfc-reader, note: "Reads the card." }
           - { part: relay-board, note: "Connects the reader to the network." }
-          - { part: thermal-printer, note: "Prints slips." }
-          - { part: barcode-scanner, note: "Scans codes." }
+      - id: slips
+        name: Printed slips
+        parts:
+          - { part: thermal-printer, note: "Prints receipts for finished work." }
+          - { part: thermal-paper, note: "80 mm rolls." }
+      - id: scanning
+        name: Barcode scanning
+        parts:
+          - { part: barcode-scanner, note: "Scans printed worksheets and books." }
       - id: quizzes
         name: Bubble-sheet quizzes
         get: Paper quizzes graded on the spot.
         parts:
-          - omr-reader
-          - { part: omr-sheets, note: "The reader only takes cards printed to its format." }
-          - { part: laser-printer, optional: true, note: "Overprints questions and names onto the cards." }
-          - relay-board
-          - rs232-base
+          - { part: omr-reader, note: "Reads the filled-in bubbles." }
+          - { part: omr-sheets, note: "The reader only takes cards in its format." }
+          - { part: rs232-base, note: "Gives the relay board a serial port." }
+          - { part: relay-board, note: "Connects the reader to the network." }
+          - { part: laser-printer, optional: true, note: "Overprints questions and names." }
       - id: calculator-link
         name: Calculator link
         get: A graphing calculator that talks to the study app.
         parts:
-          - calculator
-          - relay-board
-          - level-shifter
+          - { part: calculator, note: "Linked through its data port." }
+          - { part: level-shifter, note: "Matches the calculator's 5 V signals." }
+          - { part: relay-board, note: "Connects the calculator to the network." }
 
-  - name: Household
+  - name: Piano
+    get: A kiosk above the keys that listens as you play.
     kits:
-      - id: zigbee
-        name: Smart-home radios
-        get: Plugs, sensors, switches and thermostats reach the server through one radio per system. Add only the ones your devices use.
+      - id: piano
+        base: true
+        name: Piano kiosk
         parts:
-          - { part: zigbee-coordinator, note: "Zigbee: plugs, sensors, buttons and lights." }
-          - { part: zwave-stick, optional: true, note: "Z-Wave: wall switches, dimmers and sirens." }
-          - { part: lutron-bridge, optional: true, note: "Wall dimmers, fan controls and remotes." }
-          - { part: redlink-gateway, optional: true, note: "Thermostats and heaters." }
-      - id: household-tablet
-        name: Household devices
-        get: The phones and tablets the family already carries.
+          - { part: midi-piano, note: "Any piano or keyboard with MIDI out." }
+          - { part: tablet, note: "The lesson screen." }
+          - { part: vesa-arm, note: "Holds the tablet above the keys." }
+          - { part: locking-case, note: "Keeps the tablet on the arm." }
+      - id: midi-link
+        name: MIDI link
+        get: Either one carries the notes to the tablet.
         parts:
-          - { part: phone, note: "Runs the Daylight phone app; the model does not matter." }
-          - { part: tablet, note: "Drives itself; no extra box needed." }
-      - id: eink
-        name: E-ink dashboards
-        get: Agenda and photos on battery-powered panels.
-        parts: [epaper]
-      - id: energy
-        name: Energy dashboard
-        get: Whole-house and per-device power.
-        needs: [zigbee]
+          - { part: midi-router, note: "Several connections at once; records too." }
+          - { part: ble-midi, note: "Simpler: one connection at a time." }
+      - id: quiet-practice
+        name: Quiet practice
         parts:
-          - energy-monitor
-          - smart-plug
-      - id: cameras
-        name: Cameras
-        get: Live feeds with detection overlays.
-        parts: [camera, nvr]
-      - id: car-log
-        name: Car log
-        get: Trips and mileage recorded automatically.
-        parts: [obd]
+          - { part: piano-headphones, note: "Plug into the piano's headphone jack." }
 
-  - name: News
+  - name: Kitchen
+    get: Food logging and a printed morning paper.
     kits:
+      - id: food-logging
+        name: Food logging
+        get: Weigh and scan food straight into the log.
+        parts:
+          - { part: food-scale, note: "Sends each weight to the log." }
+          - { part: barcode-scanner, note: "Scans the package." }
+          - { part: relay-board, note: "Connects both to the network." }
       - id: morning-paper
         name: Printed morning paper
-        get: A daily paper and slips off a receipt printer.
+        get: A daily paper off a receipt printer.
         parts:
-          - thermal-printer
-          - thermal-paper
+          - { part: thermal-printer, note: "Prints the daily slip." }
+          - { part: thermal-paper, note: "80 mm rolls." }
           - { part: laser-printer, optional: true, note: "For full pages." }
+
+  - name: Bedrooms
+    get: Bedtime audio that starts on its own in each room.
+    kits:
+      - id: room-audio
+        base: true
+        name: Audio hub
+        parts:
+          - { part: hub-pc, note: "Runs the playback hub." }
+          - { part: bt-adapter, note: "One per headset or speaker." }
+          - { part: usb-hub, note: "Adds ports for more adapters." }
+      - id: sleep-audio
+        name: Sleep headphones
+        parts:
+          - { part: sleep-headphones, note: "Soft enough to sleep in." }
+      - id: lamp-speaker
+        name: Lamp speaker
+        parts:
+          - { part: speaker-bulb, note: "A speaker in a lamp socket." }
+
+  - name: Around the house
+    get: Things with no screen and no single room.
+    kits:
+      - id: zigbee
+        base: true
+        name: Smart-home radios
+        get: One radio per system. Add only the ones your devices use.
+        parts:
+          - { part: zigbee-coordinator, note: "Plugs, sensors, buttons and lights." }
+          - { part: zwave-stick, optional: true, note: "Wall switches, dimmers and sirens." }
+          - { part: lutron-bridge, optional: true, note: "Wall dimmers and remotes from one maker." }
+          - { part: redlink-gateway, optional: true, note: "Thermostats and heaters from one maker." }
+      - id: household-devices
+        name: Phones and tablets
+        parts:
+          - { part: phone, note: "Runs the Daylight phone app." }
+          - { part: tablet, note: "A dashboard anywhere in the house." }
+      - id: energy
+        name: Energy dashboard
+        parts:
+          - { part: energy-monitor, note: "Whole-house power at the panel." }
+          - { part: smart-plug, note: "Per-device power; needs Zigbee." }
+      - id: cameras
+        name: Cameras
+        parts:
+          - { part: camera, note: "Live feeds with detection overlays." }
+          - { part: nvr, note: "Records the cameras." }
+      - id: eink
+        name: E-ink dashboards
+        parts:
+          - { part: epaper, note: "Agenda and photos on battery power." }
+      - id: car-log
+        name: Car log
+        parts:
+          - { part: obd, note: "Trips and mileage, recorded automatically." }
