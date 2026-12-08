@@ -50,8 +50,17 @@ const vars = { ...(app.environmentVariables || {}), CLICKY_SITE_ID: E.CLICKY_SIT
 const changed = Object.entries(vars).some(([k, v]) => (app.environmentVariables || {})[k] !== v);
 if (changed) {
   withFile(vars, f => aws(['amplify', 'update-app', '--app-id', E.SITE_AMPLIFY_APP_ID, '--environment-variables', f]));
-  const job = aws(['amplify', 'start-job', '--app-id', E.SITE_AMPLIFY_APP_ID, '--branch-name', E.SITE_BRANCH, '--job-type', 'RELEASE']);
-  console.log(`- build variables updated; rebuild started (job ${job.jobSummary.jobId})`);
+  console.log('- build variables updated');
+}
+// Variables only reach the page on the next build. Pass --rebuild to force one.
+if (changed || process.argv.includes('--rebuild')) {
+  try {
+    const job = aws(['amplify', 'start-job', '--app-id', E.SITE_AMPLIFY_APP_ID, '--branch-name', E.SITE_BRANCH, '--job-type', 'RELEASE']);
+    console.log(`- rebuild started (job ${job.jobSummary.jobId})`);
+  } catch (e) {
+    if (!String(e.stderr).includes('LimitExceededException')) throw e;
+    console.log('- a build is already running; when it finishes, run deploy/run.sh --rebuild so the next build has the variables');
+  }
 } else {
   console.log('- build variables already current');
 }
