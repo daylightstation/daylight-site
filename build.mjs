@@ -1,12 +1,14 @@
 // Build the site into dist/: copy the static files and generate
 // hardware/index.html from kits.yml.
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import yaml from 'js-yaml';
 
 const root = path.dirname(new URL(import.meta.url).pathname);
 const out = path.join(root, 'dist');
-const STATIC = ['index.html', 'styles.css', 'assets'];
+const STATIC = ['index.html', 'styles.css', 'assets', 'robots.txt'];
+const SITE = 'https://daylightstation.dev';
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
@@ -172,6 +174,16 @@ function renderHardware(data) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hardware kits: Daylight Station</title>
   <meta name="description" content="What to get for each thing Daylight Station can do in your home, with the hardware from the test setup as examples.">
+  <link rel="canonical" href="${SITE}/hardware/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Daylight Station">
+  <meta property="og:url" content="${SITE}/hardware/">
+  <meta property="og:title" content="Hardware kits for Daylight Station">
+  <meta property="og:description" content="What to get for each thing Daylight Station can do in your home, with the hardware from the test setup as examples.">
+  <meta property="og:image" content="${SITE}/assets/social/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/roboto-condensed-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
@@ -336,6 +348,21 @@ const page = renderHardware(yaml.load(fs.readFileSync(path.join(root, 'kits.yml'
 fs.mkdirSync(path.join(out, 'hardware'));
 fs.writeFileSync(path.join(out, 'hardware/index.html'), page.html);
 console.log(`built dist/ with hardware page: ${page.total} kits, ${page.parts} parts`);
+
+// Sitemap: every public page, dated by its source file's last change.
+const lastmod = f => {
+  try {
+    const d = execFileSync('git', ['log', '-1', '--format=%cs', '--', f], { cwd: root, encoding: 'utf8' }).trim();
+    if (d) return d;
+  } catch {}
+  return fs.statSync(path.join(root, f)).mtime.toISOString().slice(0, 10);
+};
+const urls = [['/', 'index.html'], ['/hardware/', 'kits.yml']];
+fs.writeFileSync(path.join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map(([u, f]) => `  <url><loc>${SITE}${u}</loc><lastmod>${lastmod(f)}</lastmod></url>`).join('\n')}
+</urlset>
+`);
 
 // Analytics: added only when the hosting settings provide it (set by deploy/run.sh from
 // Infisical), so this public repo names no site id or proxy path. The script and its
