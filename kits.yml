@@ -325,6 +325,7 @@ areas:
         parts:
           - { part: streamer, note: "Living room." }
           - { part: kiosk-pc }
+          - { part: macropad, optional: true, note: "Buttons you map to whatever you like. Ours sit by the office and garage screens." }
           - { part: mouse, optional: true, note: "Handy for setting up the streamer." }
       - id: video-calls
         name: Video calls on the TV
@@ -364,7 +365,6 @@ areas:
           - { part: touchscreen, note: "The screen itself, with a touch frame over it." }
           - { part: touch-frame, note: "Fits over the display and reports touches over USB." }
           - { part: serial-adapter, note: "RS-232 to the display, to switch it on and off." }
-          - { part: macropad, note: "Emergency keys beside the screen. A second one sits on the office desk." }
           - { part: webcam, optional: true, note: "Pose tracking and workout time-lapses." }
           - { part: usb-mic, optional: true, note: "Voice memos after a workout." }
           - { part: speaker, optional: true, note: "Garage sound; anything with a line input works." }
