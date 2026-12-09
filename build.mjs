@@ -210,7 +210,8 @@ function renderHardware(data) {
   <main class="hw">
     <header class="hw-head">
       <h1>Hardware</h1>
-      <p class="hw-lede">What to get, room by room. Every model listed is one the test setup runs; treat them as examples, not requirements.</p>
+      <p class="hw-lede">What to get, room by room. Every model listed is one the test setup runs; treat them as examples, not requirements. Plenty of it is hardware you may already own or can find used.</p>
+      <p class="hw-start">New to it? Start with the <a href="#server" data-jump-space="server">Server</a>; everything else is optional.</p>
       <p class="hw-disclosure"><span class="hw-disc-long">As an Amazon Associate, Daylight Station earns from qualifying purchases.</span><span class="hw-disc-short">Daylight Station earns from qualifying Amazon purchases.</span></p>
     </header>
 
@@ -334,6 +335,10 @@ function renderHardware(data) {
       e.preventDefault(); q.value = ''; pick('', false);
       document.getElementById(l.dataset.jump).classList.add('open'); sync();
       document.getElementById(l.dataset.jump).scrollIntoView({ block: 'start', behavior: 'smooth' });
+    }));
+    document.querySelectorAll('a[data-jump-space]').forEach(l => l.addEventListener('click', e => {
+      e.preventDefault(); q.value = ''; pick('', false);
+      document.querySelector(\`.hw-space[data-area="\${l.dataset.jumpSpace}"]\`)?.scrollIntoView({ block: 'start', behavior: 'smooth' });
     }));
     // Small screens: each kit folds to its header; tap to open its parts.
     const small = matchMedia('(max-width: 760px)');

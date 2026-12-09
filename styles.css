@@ -154,6 +154,8 @@ section h2 { font: 400 clamp(32px, 5vw, 52px)/1.1 var(--serif); margin: 0 0 32px
 .hw-head { padding: 24px 0 18px; }
 .hw-head h1 { font: 400 clamp(36px, 5vw, 56px)/1.05 var(--serif); letter-spacing: -0.02em; margin: 0 0 10px; }
 .hw-lede { margin: 0 0 8px; max-width: 46ch; color: var(--muted); font-size: 18px; line-height: 1.45; text-wrap: pretty; }
+.hw-start { margin: 0 0 8px; font-size: 15px; color: var(--ink); text-wrap: pretty; }
+.hw-start a { color: var(--accent); font-weight: 600; }
 
 .hw-bar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 10px 0; margin-bottom: 28px; background: var(--paper); border-bottom: 1px solid var(--line); }
 .hw-search input { width: 220px; font: inherit; font-size: 15px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--tile); color: var(--ink); }
