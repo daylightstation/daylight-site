@@ -249,6 +249,8 @@ function renderHardware(data) {
       </ul>
     </aside>
 
+    <!-- exits -->
+
     <p class="hw-legend">Green links go to the exact item in the test setup; grey links open an Amazon search. <strong>Adapter</strong> marks a part whose other models need a device adapter first; <a href="https://github.com/daylightstation/daylight-station">contributions are welcome</a>.</p>
   </main>
 
@@ -398,10 +400,49 @@ const SOCIAL = [
 ];
 const social = `<p class="social">${SOCIAL.map(([label, href, icon]) =>
   `<a href="${href}" rel="me noopener" aria-label="Daylight Station on ${label}" title="${label}">${tabler(icon, 'social-icon')}</a>`).join('')}</p>`;
+// Next-step exits where a page ends: add it to a stack, or follow the project by email.
+// Without JS the form posts and the uplink Lambda answers with its own page.
+const EXITS = `<section class="exits" aria-label="Next steps">
+    <div class="exit">
+      <h2>Add it to your stack</h2>
+      <p>Already running Plex or Home Assistant? Daylight Station runs beside them in Docker. Point your AI agent at the install guide, or follow it by hand.</p>
+      <p class="exit-links"><a href="https://github.com/daylightstation/daylight-station#run-it">Install guide</a> &middot; <a href="/hardware/#server">Hardware</a></p>
+    </div>
+    <div class="exit">
+      <h2>Follow the project</h2>
+      <p>Not running a server? Get an email when there's something new.</p>
+      <form class="exit-form" method="post" action="https://uplink.daylightstation.dev/api/waitlist">
+        <input type="hidden" name="list" value="updates">
+        <label class="visually-hidden" for="exit-email">Email</label>
+        <input id="exit-email" type="email" name="email" required autocomplete="email" placeholder="you@example.com">
+        <input type="text" name="website" tabindex="-1" autocomplete="off" class="visually-hidden" aria-hidden="true">
+        <button type="submit">Follow</button>
+        <p class="exit-status" role="status"></p>
+      </form>
+    </div>
+  </section>
+  <script>
+  (() => {
+    const form = document.querySelector('.exit-form'); if (!form) return;
+    const status = form.querySelector('.exit-status'), button = form.querySelector('button');
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      button.disabled = true; status.textContent = 'Sending...';
+      try {
+        const r = await fetch(form.action, { method: 'POST', headers: { accept: 'application/json' }, body: new URLSearchParams(new FormData(form)) });
+        const o = await r.json();
+        status.textContent = o.title + '. ' + o.text;
+        if (o.ok) form.querySelectorAll('input:not([type=hidden]), button').forEach(el => el.hidden = true);
+      } catch { status.textContent = 'Something went wrong. Please try again in a minute.'; }
+      button.disabled = false;
+    });
+  })();
+  </script>`;
 for (const f of fs.readdirSync(out, { recursive: true }).filter(f => f.endsWith('.html'))) {
   const file = path.join(out, f);
   const html = fs.readFileSync(file, 'utf8');
-  if (html.includes('<!-- social -->')) fs.writeFileSync(file, html.replace('<!-- social -->', social));
+  const next = html.replace('<!-- social -->', () => social).replace('<!-- exits -->', () => EXITS);
+  if (next !== html) fs.writeFileSync(file, next);
 }
 console.log(`built dist/ with hardware page: ${page.total} kits, ${page.parts} parts`);
 

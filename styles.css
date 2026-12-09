@@ -295,3 +295,23 @@ section h2 { font: 400 clamp(32px, 5vw, 52px)/1.1 var(--serif); margin: 0 0 32px
   .hw-cable-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .hw-cables-icon { width: 28px; height: 28px; }
 }
+
+/* Next-step exits at the end of a page (build.mjs EXITS). */
+.exits { display: grid; gap: 16px; max-width: 1200px; margin: 80px auto 0; padding: 0 24px; }
+.hw .exits { margin: 28px 0 22px; padding: 0; max-width: none; }
+@media (min-width: 760px) { .exits { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.exit { display: flex; flex-direction: column; padding: 20px; background: #efebe1; border: 1px solid #e2dccd; border-radius: 18px; }
+.exit h2 { font: 600 23px/1.2 var(--serif); margin: 0 0 8px; }
+.exit p { margin: 0 0 14px; color: var(--muted); font-size: 16px; line-height: 1.5; text-wrap: pretty; }
+.exit .exit-links { margin: auto 0 0; font-weight: 600; color: var(--muted); }
+.exit .exit-links a { color: var(--accent); }
+.exit-form { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+.exit-form input[type=email] { flex: 1 1 12rem; min-width: 0; font: inherit; font-size: 16px; padding: 10px 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--tile); color: var(--ink); }
+.exit-form input[type=email]:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+.exit-form button { flex: none; font: inherit; font-size: 16px; font-weight: 600; padding: 10px 22px; border: 1px solid var(--accent); border-radius: 999px; background: var(--accent); color: #fff; cursor: pointer; }
+.exit-form button:hover { filter: brightness(1.08); }
+.exit-form button:disabled { opacity: .6; cursor: default; }
+.exit-form [hidden] { display: none; }
+.exit .exit-status { flex: 1 0 100%; margin: 0; font-size: 14px; }
+.exit .exit-status:empty { display: none; }
+@media (max-width: 560px) { .exits { margin-top: 56px; } .hw .exits { margin: 20px 0 16px; } .exit { padding: 16px; } }
