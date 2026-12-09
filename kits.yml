@@ -35,23 +35,23 @@ parts:
   mini-pc:
     role: Mini PC
     examples:
-      - { name: "Beelink SER5 MAX (Ryzen 7 5800H)", search: "Beelink SER5 MAX Ryzen 7 5800H mini PC", image: assets/hardware/beelink-ser5-max.webp, image_source: "https://www.neweggbusiness.com/product/product.aspx?item=9b-2sw-0012-00144" }
+      - { name: "Any mini PC", note: "Test setup: 8-core Ryzen 7.", search: "mini PC", image: assets/hardware/beelink-ser5-max.webp, image_source: "https://www.neweggbusiness.com/product/product.aspx?item=9b-2sw-0012-00144" }
   ups:
     role: Battery backup (UPS)
     examples:
-      - { name: "CyberPower PR1500LCD (1500 VA)", search: "CyberPower PR1500LCD 1500VA UPS", image: assets/hardware/cyberpower-1500va.webp, image_source: "https://i5.walmartimages.com/asr/8e515481-c9a5-490e-9273-18b7c439794b.7557069e6d5d44bc7ddd80b1adfddeac.jpeg" }
+      - { name: "Any 1500 VA UPS", search: "1500VA UPS battery backup", image: assets/hardware/cyberpower-1500va.webp, image_source: "https://i5.walmartimages.com/asr/8e515481-c9a5-490e-9273-18b7c439794b.7557069e6d5d44bc7ddd80b1adfddeac.jpeg" }
   router:
     role: Wi-Fi router
     examples:
-      - { name: "NETGEAR Nighthawk router", search: "NETGEAR Nighthawk router", note: "Any router works.", image: assets/hardware/netgear-nighthawk.webp, image_source: "https://i.ebayimg.com/images/g/WnAAAeSw4HVrDWRL/s-l1600.webp" }
+      - { name: "Any Wi-Fi router", search: "Wi-Fi router", image: assets/hardware/netgear-nighthawk.webp, image_source: "https://i.ebayimg.com/images/g/WnAAAeSw4HVrDWRL/s-l1600.webp" }
   nas:
     role: Network storage (NAS)
     examples:
-      - { name: "UGREEN NASync DXP4800 Plus", search: "UGREEN NASync DXP4800 Plus", image: assets/hardware/ugreen-nasync-dxp4800-plus.webp, image_source: "https://nas.ugreen.com/products/ugreen-nasync-dxp4800-plus-nas-storage" }
+      - { name: "Any NAS", note: "Test setup: four bays.", search: "4 bay NAS", image: assets/hardware/ugreen-nasync-dxp4800-plus.webp, image_source: "https://nas.ugreen.com/products/ugreen-nasync-dxp4800-plus-nas-storage" }
   nas-drives:
     role: NAS drives
     examples:
-      - { name: "Seagate Exos 20 TB", search: "Seagate Exos X20 20TB ST20000NM002C", image: assets/hardware/seagate-exos-x20.webp, image_source: "https://commons.wikimedia.org/wiki/File:Seagate_EXOS_X20_18_TB_HOF2315_RAW-Export_cens.png", image_caption: "Seagate Exos X20 (18 TB model shown)", image_credit: "PantheraLeo1359531, CC BY 4.0" }
+      - { name: "Any NAS-rated hard drives", search: "NAS hard drive", image: assets/hardware/seagate-exos-x20.webp, image_source: "https://commons.wikimedia.org/wiki/File:Seagate_EXOS_X20_18_TB_HOF2315_RAW-Export_cens.png", image_caption: "Seagate Exos X20 (18 TB model shown)", image_credit: "PantheraLeo1359531, CC BY 4.0" }
   zigbee-coordinator:
     role: Zigbee coordinator
     examples:
@@ -72,8 +72,7 @@ parts:
   tv:
     role: TV with HDMI
     examples:
-      - { name: 'LG OLED B3 (65")', search: "LG OLED65B3PUA", image: assets/hardware/lg-oled-b3-65.webp, image_source: "https://www.lg.com/us/tvs/lg-oled65b3pua" }
-      - { name: 'VIZIO V-Series 60" (V605-G3)', search: "VIZIO V605-G3" }
+      - { name: "Any TV with HDMI", note: "Test setup: 60-65 inch.", search: "65 inch TV", image: assets/hardware/lg-oled-b3-65.webp, image_source: "https://www.lg.com/us/tvs/lg-oled65b3pua" }
   streamer:
     role: Android TV streamer
     examples:
@@ -81,16 +80,15 @@ parts:
   webcam:
     role: USB webcam with mic
     examples:
-      - { name: "Angetube 4K webcam", asin: B09QLXC9J8, image: assets/hardware/angetube-4k-webcam.webp, image_source: "https://www.angetube.com/products/angetube-4k-webcam-with-light-for-pc-866max" }
-      - { name: "Logitech C310", search: "Logitech C310 webcam" }
+      - { name: "Any USB webcam with a mic", search: "USB webcam with microphone", image: assets/hardware/angetube-4k-webcam.webp, image_source: "https://www.angetube.com/products/angetube-4k-webcam-with-light-for-pc-866max" }
   usb-mic:
     role: USB microphone
     examples:
-      - { name: "Comica VM10 PRO", search: "Comica VM10 PRO", image: assets/hardware/comica-vm10-pro.webp, image_source: "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcQUBgQqQ11eMjB-qnvwhboM21qr7xWwkwP1WzwfAm-gOxa-LyQLNWttY1qchR-bbOynl1ZdSoceInHTujmKIvgvMiP0XcInOJtrtX-d4_cDNhQuGiOTxwV9phsA4VHw421tVTjfaw" }
+      - { name: "Any USB microphone", search: "USB microphone", image: assets/hardware/comica-vm10-pro.webp, image_source: "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcQUBgQqQ11eMjB-qnvwhboM21qr7xWwkwP1WzwfAm-gOxa-LyQLNWttY1qchR-bbOynl1ZdSoceInHTujmKIvgvMiP0XcInOJtrtX-d4_cDNhQuGiOTxwV9phsA4VHw421tVTjfaw" }
   hub-pc:
     role: Small Linux box
     examples:
-      - { name: "Intel NUC 7 (NUC7CJYHN)", search: "Intel NUC7CJYHN", image: assets/hardware/intel-nuc7cjyhn.webp, image_source: "https://i.ebayimg.com/images/g/2fMAAeSwFMtrExjS/s-l1600.webp" }
+      - { name: "Any small PC running Linux", search: "mini PC", image: assets/hardware/intel-nuc7cjyhn.webp, image_source: "https://i.ebayimg.com/images/g/2fMAAeSwFMtrExjS/s-l1600.webp" }
   usb-hub:
     role: USB hub
     examples:
@@ -102,8 +100,7 @@ parts:
   sleep-headphones:
     role: Headband headphones
     examples:
-      - { name: "MUSICOZY sleep headphones", asin: B09K4WZGVD, image: assets/hardware/musicozy-sleep-headphones.webp, image_source: "https://www.newegg.com/p/0TH-04V1-000X5" }
-      - { name: "Bandou 3.0 headband", search: "Bandou sleep headphones bluetooth headband" }
+      - { name: "Any Bluetooth sleep headband", search: "Bluetooth sleep headband headphones", image: assets/hardware/musicozy-sleep-headphones.webp, image_source: "https://www.newegg.com/p/0TH-04V1-000X5" }
   bt-speaker:
     role: Bluetooth speaker
     examples:
@@ -123,7 +120,7 @@ parts:
   touchscreen:
     role: Large display
     examples:
-      - { name: 'NEC MultiSync M651 (65")', search: "NEC MultiSync M651", note: "Bought second-hand.", image: assets/hardware/nec-m651.webp, image_source: "https://www.sharpdisplays.eu/p/download/v/0dbc2f897ab7e30d81254a1e7f4838f1/cp/Products/LargeFormatDisplays/Products/CurrentProducts/M-Series/Shared/Media/M321-M431_M4914-M551-M651_USB-C/NEC_M651_Back_1600x1200.jpg" }
+      - { name: "Any 65-inch display", note: "Bought second-hand.", search: "65 inch commercial display", image: assets/hardware/nec-m651.webp, image_source: "https://www.sharpdisplays.eu/p/download/v/0dbc2f897ab7e30d81254a1e7f4838f1/cp/Products/LargeFormatDisplays/Products/CurrentProducts/M-Series/Shared/Media/M321-M431_M4914-M551-M651_USB-C/NEC_M651_Back_1600x1200.jpg" }
   touch-frame:
     role: Touch frame
     examples:
@@ -131,11 +128,11 @@ parts:
   mouse:
     role: Wireless mouse
     examples:
-      - { name: "Logitech wireless mouse with a USB receiver", search: "Logitech wireless mouse USB receiver", image: assets/hardware/logitech-wireless-mouse.webp, image_source: "https://www.staples-3p.com/s7/is/image/Staples/sp37727929_sc7" }
+      - { name: "Any wireless mouse", search: "wireless mouse USB receiver", image: assets/hardware/logitech-wireless-mouse.webp, image_source: "https://www.staples-3p.com/s7/is/image/Staples/sp37727929_sc7" }
   kiosk-pc:
     role: Small PC in kiosk mode
     examples:
-      - { name: "MINIX NGC N512 (Core i5-12600H)", asin: B0DRNSHKBH, image: assets/hardware/minix-ngc-n512.webp, image_source: "https://www.minix.com.hk/products/minix-ngc-n512-512gb-ssd-mini-pc", note: "Runs Firefox full screen." }
+      - { name: "Any small PC", note: "Runs Firefox full screen.", search: "mini PC", image: assets/hardware/minix-ngc-n512.webp, image_source: "https://www.minix.com.hk/products/minix-ngc-n512-512gb-ssd-mini-pc" }
   corner-mount:
     role: Corner TV mount
     examples:
@@ -143,7 +140,7 @@ parts:
   vesa-arm:
     role: VESA arm
     examples:
-      - { name: "Mount-It! MI-4761 single monitor arm", search: "Mount-It MI-4761 single monitor arm", image: assets/hardware/monitor-arm.webp, image_source: "https://www.mount-it.com/search?q=MI-4761" }
+      - { name: "Any VESA monitor arm", search: "VESA monitor arm", image: assets/hardware/monitor-arm.webp, image_source: "https://www.mount-it.com/search?q=MI-4761" }
   scene-switch:
     role: Zigbee scene switch
     examples:
@@ -174,16 +171,15 @@ parts:
   led-strip:
     role: Zigbee LED strip
     examples:
-      - { name: "GIDEALED Zigbee LED strip", asin: B09MQ2GJDB, image: assets/hardware/gidealed-zigbee-led-strip.webp, image_source: "https://www.gidealed.com/products/gidealed-smart-zigbee-3-0-controller-16-4ft-rgbww-led-strip-kit-compatible-hub-bridge-echo-plus-with-app-alexa-voice-control" }
+      - { name: "Any Zigbee LED strip", search: "Zigbee LED strip", image: assets/hardware/gidealed-zigbee-led-strip.webp, image_source: "https://www.gidealed.com/products/gidealed-smart-zigbee-3-0-controller-16-4ft-rgbww-led-strip-kit-compatible-hub-bridge-echo-plus-with-app-alexa-voice-control" }
   smart-plug:
     role: Metering smart plug
     examples:
-      - { name: "THIRDREALITY Zigbee smart plug", asin: B0BPY5D1KC, image: assets/hardware/thirdreality-smart-plug.webp, image_source: "https://www.thirdreality.com/products/smart-plug-gen2-power-metering" }
+      - { name: "Any Zigbee metering plug", search: "Zigbee smart plug energy monitoring", image: assets/hardware/thirdreality-smart-plug.webp, image_source: "https://www.thirdreality.com/products/smart-plug-gen2-power-metering" }
   bike:
     role: Stationary bike
     examples:
-      - { name: "CYCLACE exercise bike", search: "CYCLACE exercise bike stationary 330 lbs" }
-      - { name: "Niceday recumbent", search: "Niceday recumbent exercise bike", image: assets/hardware/niceday-recumbent-bike.webp, image_source: "https://playitagainsports.com/locations/stpetersburg-fl/product/S000012002/NICEDAY-RECUMBENT-BIKE" }
+      - { name: "Any stationary bike", search: "stationary exercise bike", image: assets/hardware/niceday-recumbent-bike.webp, image_source: "https://playitagainsports.com/locations/stpetersburg-fl/product/S000012002/NICEDAY-RECUMBENT-BIKE" }
       - { name: "Radio Flyer trike", search: "Radio Flyer Steer and Stroll Trike" }
   bike-remote:
     role: Handlebar remote
@@ -247,7 +243,7 @@ parts:
   phone:
     role: Android phone
     examples:
-      - { name: "Samsung Galaxy (any recent Android)", search: "Samsung Galaxy unlocked Android phone", image: assets/hardware/samsung-galaxy-phone.webp, image_source: "https://target.scene7.com/is/image/Target/GUEST_e8e82193-490d-4a89-8d60-26b589f2f82f" }
+      - { name: "Any recent Android phone", search: "Android phone unlocked", image: assets/hardware/samsung-galaxy-phone.webp, image_source: "https://target.scene7.com/is/image/Target/GUEST_e8e82193-490d-4a89-8d60-26b589f2f82f" }
   phone-adapter:
     role: Analog phone adapter
     examples:
@@ -267,11 +263,11 @@ parts:
   laptop:
     role: Laptop computer
     examples:
-      - { name: "MacBook Air (any laptop works)", search: "MacBook Air laptop", image: assets/hardware/macbook-air.webp, image_source: "https://commons.wikimedia.org/wiki/File:MacBook_M1.jpg", image_credit: "Wilfredo Rodríguez, CC0" }
+      - { name: "Any laptop", note: "Mac, Windows or Linux.", search: "laptop", image: assets/hardware/macbook-air.webp, image_source: "https://commons.wikimedia.org/wiki/File:MacBook_M1.jpg", image_credit: "Wilfredo Rodríguez, CC0" }
   tablet:
     role: Android tablet
     examples:
-      - { name: "Samsung Galaxy Tab A 10.5 (SM-T590)", search: "Samsung Galaxy Tab A 10.5 SM-T590", image: assets/hardware/samsung-galaxy-tab-a-10-5.webp, image_source: "https://www.samsung.com/sg/tablets/galaxy-tab-a-10-5-wifi/SM-T590NZKAXSP/" }
+      - { name: "Any 10-inch Android tablet", search: "10 inch Android tablet", image: assets/hardware/samsung-galaxy-tab-a-10-5.webp, image_source: "https://www.samsung.com/sg/tablets/galaxy-tab-a-10-5-wifi/SM-T590NZKAXSP/" }
   locking-case:
     role: Locking tablet case
     examples:
@@ -279,7 +275,7 @@ parts:
   piano-headphones:
     role: Wired headphones
     examples:
-      - { name: "Acer kids wired headphones (volume-limited)", search: "Acer kids wired headphones volume limit", image: assets/hardware/acer-kids-headphones.webp, image_source: "https://www.aliexpress.us/item/3256812998419063.html" }
+      - { name: "Any wired headphones", note: "Volume-limited for kids.", search: "volume limited wired headphones", image: assets/hardware/acer-kids-headphones.webp, image_source: "https://www.aliexpress.us/item/3256812998419063.html" }
   touch-panel:
     role: Touch panel
     adapter: true
@@ -288,7 +284,7 @@ parts:
   bt-keyboard:
     role: Bluetooth keyboard
     examples:
-      - { name: "Anker Ultra-Slim Bluetooth keyboard", search: "Anker Ultra Slim Bluetooth keyboard", image: assets/hardware/anker-bluetooth-keyboard.webp, image_source: "https://i5.walmartimages.com/seo/Anker-Ultra-Slim-Profile-Bluetooth-Keyboard-White_9ce5882f-82b8-451a-bda6-9af44e08eb1d.287e2b54447b65402a5c4caec0eb79f6.jpeg" }
+      - { name: "Any Bluetooth keyboard", search: "Bluetooth keyboard", image: assets/hardware/anker-bluetooth-keyboard.webp, image_source: "https://i5.walmartimages.com/seo/Anker-Ultra-Slim-Profile-Bluetooth-Keyboard-White_9ce5882f-82b8-451a-bda6-9af44e08eb1d.287e2b54447b65402a5c4caec0eb79f6.jpeg" }
   thermal-printer:
     role: Thermal receipt printer
     examples:
@@ -296,11 +292,11 @@ parts:
   thermal-paper:
     role: Thermal paper
     examples:
-      - { name: "CLIPRA 80 mm rolls", asin: B0D5C61M3C, image: assets/hardware/clipra-thermal-paper-rolls.webp, image_source: "https://clipra.net/product/3-1-8-x-230ft-thermal-paper-receipt-rolls-10-pack-55-gsm-compatible-with-all-pos-systems-cash-registers-bpa-free-premium-quality-receipt-paper-rolls/" }
+      - { name: "80 mm thermal paper rolls", search: "80mm thermal paper rolls", image: assets/hardware/clipra-thermal-paper-rolls.webp, image_source: "https://clipra.net/product/3-1-8-x-230ft-thermal-paper-receipt-rolls-10-pack-55-gsm-compatible-with-all-pos-systems-cash-registers-bpa-free-premium-quality-receipt-paper-rolls/" }
   laser-printer:
     role: Network laser printer
     examples:
-      - { name: "Brother HL-L2460DW", search: "Brother HL-L2460DW", image: assets/hardware/brother-hl-l2460dw.webp, image_source: "https://www.brother-usa.com/products/hll2460dw" }
+      - { name: "Any network laser printer", search: "network laser printer", image: assets/hardware/brother-hl-l2460dw.webp, image_source: "https://www.brother-usa.com/products/hll2460dw" }
   omr-reader:
     role: OMR reader
     adapter: true
