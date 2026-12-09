@@ -312,6 +312,6 @@ section h2 { font: 400 clamp(32px, 5vw, 52px)/1.1 var(--serif); margin: 0 0 32px
 .exit-form button:hover { filter: brightness(1.08); }
 .exit-form button:disabled { opacity: .6; cursor: default; }
 .exit-form [hidden] { display: none; }
-.exit .exit-status { flex: 1 0 100%; margin: 0; font-size: 14px; }
+.exit .exit-status { flex: 1 0 100%; margin: 0; font-size: 15px; color: var(--ink); }
 .exit .exit-status:empty { display: none; }
 @media (max-width: 560px) { .exits { margin-top: 56px; } .hw .exits { margin: 20px 0 16px; } .exit { padding: 16px; } }
