@@ -120,7 +120,7 @@ parts:
   touchscreen:
     role: Large display
     examples:
-      - { name: "Any 65-inch display", note: "Bought second-hand.", search: "65 inch commercial display", image: assets/hardware/nec-m651.webp, image_source: "https://www.sharpdisplays.eu/p/download/v/0dbc2f897ab7e30d81254a1e7f4838f1/cp/Products/LargeFormatDisplays/Products/CurrentProducts/M-Series/Shared/Media/M321-M431_M4914-M551-M651_USB-C/NEC_M651_Back_1600x1200.jpg" }
+      - { name: 'NEC MultiSync M651 (65")', note: "Bought second-hand.", search: "NEC MultiSync M651", image: assets/hardware/nec-m651.webp, image_source: "https://www.sharpdisplays.eu/p/download/v/0dbc2f897ab7e30d81254a1e7f4838f1/cp/Products/LargeFormatDisplays/Products/CurrentProducts/M-Series/Shared/Media/M321-M431_M4914-M551-M651_USB-C/NEC_M651_Back_1600x1200.jpg" }
   touch-frame:
     role: Touch frame
     examples:
@@ -447,7 +447,7 @@ spaces:
         icon: barbell
         get: A big touch screen for workouts.
         parts:
-          - { part: touchscreen, note: "The screen; a touch frame goes over it." }
+          - { part: touchscreen, note: "Fits inside the frame; RS-232 for power." }
           - { part: touch-frame, note: "Fits over the display; touch over USB." }
           - { part: corner-mount, note: "Hangs the display across a corner." }
           - { part: kiosk-pc, note: "Drives the display in kiosk mode." }
