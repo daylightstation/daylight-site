@@ -284,7 +284,7 @@ parts:
     role: Touch panel
     adapter: true
     examples:
-      - { name: 'Facebook Portal 10"', search: "Facebook Portal 10 inch", note: "Discontinued; buy used.", image: assets/hardware/facebook-portal-10.webp, image_source: "https://i.imgur.com/8K2UklR.png" }
+      - { name: 'Facebook Portal 10"', search: "Facebook Portal 10 inch", note: "Used; Meta now supports ADB.", image: assets/hardware/facebook-portal-10.webp, image_source: "https://i.imgur.com/8K2UklR.png" }
   bt-keyboard:
     role: Bluetooth keyboard
     examples:
