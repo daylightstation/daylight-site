@@ -156,7 +156,7 @@ function renderHardware(data) {
     const groups = a.kits.map(k => {
       total++;
       return `${k.break ? '<div class="hw-break" aria-hidden="true"></div>' : ''}<section id="${esc(k.id)}" class="hw-kit${k.base ? ' base' : ''}" data-n="${k.parts.length}">
-          <header class="hw-kit-head">${tabler(k.icon, 'hw-kit-icon')}<h3>${k.base ? '<span class="hw-base">Base<span class="visually-hidden">: </span></span>' : ''}${k.planned ? '<span class="hw-base planned" title="Not built or tested yet; the software is on the roadmap.">Planned<span class="visually-hidden">: </span></span>' : ''}<span class="hw-kit-name">${esc(k.name)}</span></h3><p class="hw-get">${esc(k.get)}</p></header>
+          <header class="hw-kit-head">${tabler(k.icon, 'hw-kit-icon')}<h3>${k.base ? '<span class="hw-base">Base<span class="visually-hidden">: </span></span>' : ''}${k.planned ? '<span class="hw-base planned" title="Not built or tested yet; the software is on the roadmap.">Planned<span class="visually-hidden">: </span></span>' : ''}<span class="hw-kit-name">${esc(k.name)}</span></h3><a class="hw-kit-link" href="#${esc(k.id)}" aria-label="Link to ${esc(k.name)}" title="Copy link">${tabler('link', 'hw-kit-link-icon')}</a><p class="hw-get">${esc(k.get)}</p></header>
           <ul class="hw-list">
             ${k.parts.map(ref => partRow(ref, k)).join('\n            ')}
           </ul>
@@ -355,9 +355,22 @@ function renderHardware(data) {
     small.addEventListener('change', sync); sync();
     q.addEventListener('input', () => { document.querySelector('.hw-main').classList.toggle('searching', !!q.value.trim()); apply(); });
     room.addEventListener('change', () => pick(room.value, true));
+    // Kit links are the shareable parts list: copy the full URL on click.
+    document.querySelectorAll('.hw-kit-link').forEach(a => a.addEventListener('click', async e => {
+      e.preventDefault(); e.stopPropagation();
+      const url = location.origin + location.pathname + a.getAttribute('href');
+      try { await navigator.clipboard.writeText(url); a.dataset.copied = ''; setTimeout(() => delete a.dataset.copied, 1500); }
+      catch { location.hash = a.getAttribute('href'); }
+    }));
     const h = location.hash.slice(1);
+    const kit = h && document.getElementById(h)?.closest('.hw-kit');
     if (h && links.some(l => l.dataset.area === h)) pick(h, false);
     else balance();
+    if (kit) {
+      kit.classList.add('open', 'hw-target'); sync(); balance();
+      requestAnimationFrame(() => kit.scrollIntoView({ block: 'start', behavior: 'instant' }));
+      setTimeout(() => kit.classList.remove('hw-target'), 2500);
+    }
     document.fonts?.ready.then(balance);
   })();
   </script>
