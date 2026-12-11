@@ -144,7 +144,7 @@ parts:
   fingerprint-reader:
     role: Fingerprint reader
     examples:
-      - { name: "DigitalPersona U.are.U 4500", search: "DigitalPersona U.are.U 4500 fingerprint reader USB", note: "Any libfprint reader works." }
+      - { name: "DigitalPersona U.are.U 4500", search: "DigitalPersona U.are.U 4500 fingerprint reader USB", note: "Any libfprint reader works.", image: assets/hardware/digitalpersona-uareu-4500.webp, image_source: "https://i5.walmartimages.com/seo/Digital-Persona-HID-88003-001-U-are-u-4500-Reader-70-Cable_5e313313-d52a-4445-8b53-ca6369294abe.3beac058c5530b52c293013412690122.jpeg" }
   scene-switch:
     role: Zigbee scene switch
     examples:
