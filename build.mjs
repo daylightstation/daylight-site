@@ -203,7 +203,7 @@ function renderHardware(data) {
       <a href="/#areas">What it does</a>
       <a href="/#how">How it works</a>
       <a href="/hardware/" aria-current="page">Hardware</a>
-      <a href="https://github.com/daylightstation/daylight-station">GitHub</a>
+      <a href="https://github.com/daysidestation/dayside-station">GitHub</a>
     </nav>
   </header>
 
@@ -251,12 +251,12 @@ function renderHardware(data) {
 
     <!-- exits -->
 
-    <p class="hw-legend">Green links go to the exact item in the test setup; grey links open an Amazon search. <strong>Adapter</strong> marks a part whose other models need a device adapter first; <a href="https://github.com/daylightstation/daylight-station">contributions are welcome</a>.</p>
+    <p class="hw-legend">Green links go to the exact item in the test setup; grey links open an Amazon search. <strong>Adapter</strong> marks a part whose other models need a device adapter first; <a href="https://github.com/daysidestation/dayside-station">contributions are welcome</a>.</p>
   </main>
 
   <footer class="foot">
     <p>${credits.length ? `Photos via Wikimedia Commons: ${credits.join('; ')}.` : ''}</p>
-    <p><a href="https://github.com/daylightstation/daylight-station">github.com/daylightstation/daylight-station</a>&nbsp;&middot; <a href="https://uplink.daysidestation.dev/privacy">Privacy</a></p>
+    <p><a href="https://github.com/daysidestation/dayside-station">github.com/daysidestation/dayside-station</a>&nbsp;&middot; <a href="https://uplink.daysidestation.dev/privacy">Privacy</a></p>
     <!-- social -->
   </footer>
 
@@ -391,11 +391,11 @@ fs.writeFileSync(path.join(out, 'hardware/index.html'), page.html);
 
 // Social links in every page's footer (Tabler brand icons).
 const SOCIAL = [
-  ['GitHub', 'https://github.com/daylightstation', 'brand-github'],
+  ['GitHub', 'https://github.com/daysidestation', 'brand-github'],
   ['YouTube', 'https://www.youtube.com/@daysidestation', 'brand-youtube'],
-  ['X', 'https://x.com/stationdaylight', 'brand-x'],
-  ['Facebook', 'https://www.facebook.com/daylightstation', 'brand-facebook'],
-  ['Instagram', 'https://www.instagram.com/daylight.station.dev', 'brand-instagram'],
+  ['X', 'https://x.com/daysidestation', 'brand-x'],
+  ['Facebook', 'https://www.facebook.com/daysidestation', 'brand-facebook'],
+  ['Instagram', 'https://www.instagram.com/daysidestation', 'brand-instagram'],
   ['Reddit', 'https://www.reddit.com/r/daylightstation', 'brand-reddit'],
 ];
 const social = `<p class="social">${SOCIAL.map(([label, href, icon]) =>
@@ -406,7 +406,7 @@ const EXITS = `<section class="exits" aria-label="Next steps">
     <div class="exit">
       <h2>Add it to your stack</h2>
       <p>Already running Plex or Home Assistant? Dayside Station runs beside them in Docker. Point your AI agent at the install guide, or follow it by hand.</p>
-      <p class="exit-links"><a href="https://github.com/daylightstation/daylight-station#run-it">Install guide</a> &middot; <a href="/hardware/#server">Hardware</a></p>
+      <p class="exit-links"><a href="https://github.com/daysidestation/dayside-station#run-it">Install guide</a> &middot; <a href="/hardware/#server">Hardware</a></p>
     </div>
     <div class="exit">
       <h2>Follow the project</h2>
