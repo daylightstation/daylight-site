@@ -396,7 +396,7 @@ const SOCIAL = [
   ['X', 'https://x.com/daysidestation', 'brand-x'],
   ['Facebook', 'https://www.facebook.com/daysidestation', 'brand-facebook'],
   ['Instagram', 'https://www.instagram.com/daysidestation', 'brand-instagram'],
-  ['Reddit', 'https://www.reddit.com/r/daylightstation', 'brand-reddit'],
+  ['Reddit', 'https://www.reddit.com/r/daysidestation', 'brand-reddit'],
 ];
 const social = `<p class="social">${SOCIAL.map(([label, href, icon]) =>
   `<a href="${href}" rel="me noopener" aria-label="Dayside Station on ${label}" title="${label}">${tabler(icon, 'social-icon')}</a>`).join('')}</p>`;
