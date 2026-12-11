@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://daylightstation.dev/sitemap.xml
+Sitemap: https://daysidestation.dev/sitemap.xml

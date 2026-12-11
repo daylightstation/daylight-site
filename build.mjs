@@ -8,7 +8,7 @@ import yaml from 'js-yaml';
 const root = path.dirname(new URL(import.meta.url).pathname);
 const out = path.join(root, 'dist');
 const STATIC = ['index.html', 'styles.css', 'assets', 'robots.txt'];
-const SITE = 'https://daylightstation.dev';
+const SITE = 'https://daysidestation.dev';
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
@@ -178,14 +178,14 @@ function renderHardware(data) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hardware kits: Daylight Station</title>
-  <meta name="description" content="What to get for each thing Daylight Station can do in your home, with the hardware from the test setup as examples.">
+  <title>Hardware kits: Dayside Station</title>
+  <meta name="description" content="What to get for each thing Dayside Station can do in your home, with the hardware from the test setup as examples.">
   <link rel="canonical" href="${SITE}/hardware/">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Daylight Station">
+  <meta property="og:site_name" content="Dayside Station">
   <meta property="og:url" content="${SITE}/hardware/">
-  <meta property="og:title" content="Hardware kits for Daylight Station">
-  <meta property="og:description" content="What to get for each thing Daylight Station can do in your home, with the hardware from the test setup as examples.">
+  <meta property="og:title" content="Hardware kits for Dayside Station">
+  <meta property="og:description" content="What to get for each thing Dayside Station can do in your home, with the hardware from the test setup as examples.">
   <meta property="og:image" content="${SITE}/assets/social/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -197,7 +197,7 @@ function renderHardware(data) {
 </head>
 <body class="hw-page">
   <header class="nav">
-    <a class="brand" href="/"><img src="/assets/logo.svg" width="32" height="32" alt="">Daylight Station</a>
+    <a class="brand" href="/"><img src="/assets/logo.svg" width="32" height="32" alt="">Dayside Station</a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <nav id="site-nav">
       <a href="/#areas">What it does</a>
@@ -212,7 +212,7 @@ function renderHardware(data) {
       <h1>Hardware</h1>
       <p class="hw-lede">What to get, room by room. Where the exact model matters, the page names the one the test setup runs. Where it doesn’t, it says “Any”. Plenty of it is hardware you may already own or can find used.</p>
       <p class="hw-start">New to it? Start with the <a href="#server" data-jump-space="server">Server</a>; everything else is optional.</p>
-      <p class="hw-disclosure"><span class="hw-disc-long">As an Amazon Associate, Daylight Station earns from qualifying purchases.</span><span class="hw-disc-short">Daylight Station earns from qualifying Amazon purchases.</span></p>
+      <p class="hw-disclosure"><span class="hw-disc-long">As an Amazon Associate, Dayside Station earns from qualifying purchases.</span><span class="hw-disc-short">Dayside Station earns from qualifying Amazon purchases.</span></p>
     </header>
 
     <div class="hw-bar">
@@ -256,7 +256,7 @@ function renderHardware(data) {
 
   <footer class="foot">
     <p>${credits.length ? `Photos via Wikimedia Commons: ${credits.join('; ')}.` : ''}</p>
-    <p><a href="https://github.com/daylightstation/daylight-station">github.com/daylightstation/daylight-station</a>&nbsp;&middot; <a href="https://uplink.daylightstation.dev/privacy">Privacy</a></p>
+    <p><a href="https://github.com/daylightstation/daylight-station">github.com/daylightstation/daylight-station</a>&nbsp;&middot; <a href="https://uplink.daysidestation.dev/privacy">Privacy</a></p>
     <!-- social -->
   </footer>
 
@@ -392,26 +392,26 @@ fs.writeFileSync(path.join(out, 'hardware/index.html'), page.html);
 // Social links in every page's footer (Tabler brand icons).
 const SOCIAL = [
   ['GitHub', 'https://github.com/daylightstation', 'brand-github'],
-  ['YouTube', 'https://www.youtube.com/@daylight-station', 'brand-youtube'],
+  ['YouTube', 'https://www.youtube.com/@daysidestation', 'brand-youtube'],
   ['X', 'https://x.com/stationdaylight', 'brand-x'],
   ['Facebook', 'https://www.facebook.com/daylightstation', 'brand-facebook'],
   ['Instagram', 'https://www.instagram.com/daylight.station.dev', 'brand-instagram'],
   ['Reddit', 'https://www.reddit.com/r/daylightstation', 'brand-reddit'],
 ];
 const social = `<p class="social">${SOCIAL.map(([label, href, icon]) =>
-  `<a href="${href}" rel="me noopener" aria-label="Daylight Station on ${label}" title="${label}">${tabler(icon, 'social-icon')}</a>`).join('')}</p>`;
+  `<a href="${href}" rel="me noopener" aria-label="Dayside Station on ${label}" title="${label}">${tabler(icon, 'social-icon')}</a>`).join('')}</p>`;
 // Next-step exits where a page ends: add it to a stack, or follow the project by email.
 // Without JS the form posts and the uplink Lambda answers with its own page.
 const EXITS = `<section class="exits" aria-label="Next steps">
     <div class="exit">
       <h2>Add it to your stack</h2>
-      <p>Already running Plex or Home Assistant? Daylight Station runs beside them in Docker. Point your AI agent at the install guide, or follow it by hand.</p>
+      <p>Already running Plex or Home Assistant? Dayside Station runs beside them in Docker. Point your AI agent at the install guide, or follow it by hand.</p>
       <p class="exit-links"><a href="https://github.com/daylightstation/daylight-station#run-it">Install guide</a> &middot; <a href="/hardware/#server">Hardware</a></p>
     </div>
     <div class="exit">
       <h2>Follow the project</h2>
       <p>Not running a server? Get an email when there's something new.</p>
-      <form class="exit-form" method="post" action="https://uplink.daylightstation.dev/api/waitlist">
+      <form class="exit-form" method="post" action="https://uplink.daysidestation.dev/api/waitlist">
         <input type="hidden" name="list" value="updates">
         <label class="visually-hidden" for="exit-email">Email</label>
         <input id="exit-email" type="email" name="email" required autocomplete="email" placeholder="you@example.com">

@@ -407,7 +407,7 @@ spaces:
         get: The TV, ready for shows and music.
         parts:
           - { part: tv, note: "Any TV with a spare HDMI port." }
-          - { part: streamer, note: "Keeps Daylight Station on the TV full screen." }
+          - { part: streamer, note: "Keeps Dayside Station on the TV full screen." }
           - { part: ir-blaster, optional: true, note: "Turns the TV on and picks its input." }
           - { part: mouse, optional: true, note: "Handy for setting up the streamer." }
       - id: video-calls
@@ -675,7 +675,7 @@ spaces:
         get: The apps on laptop, phone and tablet.
         parts:
           - { part: laptop, note: "Where most people open the web apps." }
-          - { part: phone, note: "Runs the Daylight phone app." }
+          - { part: phone, note: "Runs the Dayside Station phone app." }
           - { part: tablet, note: "Wall panel or handheld; runs the apps." }
       - id: energy
         name: Energy dashboard

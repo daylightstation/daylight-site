@@ -1,4 +1,4 @@
-// Branded SES email templates for daylightstation.dev.
+// Branded SES email templates for daysidestation.dev.
 // Run: node email/templates.mjs  -> writes email/dist/<name>.json (SES CreateEmailTemplate input)
 // Upload: aws sesv2 create-email-template --cli-input-json file://email/dist/<name>.json
 //   (or update-email-template once it exists). Profile `default`, region us-west-2.
@@ -19,9 +19,9 @@ const F = {
   sans: "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif",
   mono: "ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace",
 };
-const SITE = 'https://daylightstation.dev';
-const MARK = 'https://daylightstation.dev/assets/email/logo-192.png';
-const WORDMARK = 'https://daylightstation.dev/assets/email/wordmark-560.png';
+const SITE = 'https://daysidestation.dev';
+const MARK = 'https://daysidestation.dev/assets/email/logo-192.png';
+const WORDMARK = 'https://daysidestation.dev/assets/email/wordmark-560.png';
 const SLOGAN = 'A self-hosted operating system<br>for your household and lifestyle.';
 
 const button = (url, label) => `
@@ -46,7 +46,7 @@ const shell = ({ preheader, inner, footer }) => `<!DOCTYPE html>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta name="supported-color-schemes" content="light">
-<title>Daylight Station</title>
+<title>Dayside Station</title>
 <style>
   @media (max-width:620px){ .pad{padding-left:24px !important;padding-right:24px !important;} .h1{font-size:30px !important;} .code{font-size:30px !important;} }
 </style>
@@ -67,7 +67,7 @@ ${inner}
       <a href="${SITE}" style="text-decoration:none;"><img src="${MARK}" width="84" height="84" alt="" style="display:block;border:0;outline:none;width:84px;height:84px;"></a>
     </td></tr>
     <tr><td align="center" style="padding:12px 4px 0;">
-      <a href="${SITE}" style="text-decoration:none;"><img src="${WORDMARK}" width="176" height="27" alt="Daylight Station" style="display:block;border:0;outline:none;width:176px;height:auto;font:600 20px ${F.brand};color:${C.ink};"></a>
+      <a href="${SITE}" style="text-decoration:none;"><img src="${WORDMARK}" width="176" height="27" alt="Dayside Station" style="display:block;border:0;outline:none;width:176px;height:auto;font:600 20px ${F.brand};color:${C.ink};"></a>
     </td></tr>
     <tr><td align="center" style="padding:12px 4px 0;">
       <p style="margin:0;font:italic 400 18px/1.4 ${F.serif};color:#8f938b;">${SLOGAN}</p>
@@ -90,13 +90,13 @@ const link = (href, text) => `<a href="${href}" style="color:${C.muted};text-dec
 
 // Service mail always goes out, but every email still offers a way to stop updates.
 // The sender passes unsubscribe_url (a signed link from the waitlist API).
-const transactionalFooter = `      This is a service message about your Daylight Station account.<br>
+const transactionalFooter = `      This is a service message about your Dayside Station account.<br>
       It is sent even if you have unsubscribed from updates.<br>
-      {{#if unsubscribe_url}}${link('{{unsubscribe_url}}', 'Unsubscribe from updates')} &middot; {{/if}}${link(SITE, 'daylightstation.dev')}`;
+      {{#if unsubscribe_url}}${link('{{unsubscribe_url}}', 'Unsubscribe from updates')} &middot; {{/if}}${link(SITE, 'daysidestation.dev')}`;
 
-const marketingFooter = `      You subscribed to Daylight Station updates. ${link('{{amazonSESUnsubscribeUrl}}', 'Unsubscribe')}<br>
+const marketingFooter = `      You subscribed to Dayside Station updates. ${link('{{amazonSESUnsubscribeUrl}}', 'Unsubscribe')}<br>
       {{mailing_address}}<br>
-      ${link(SITE, 'daylightstation.dev')}`;
+      ${link(SITE, 'daysidestation.dev')}`;
 
 const templates = {
   // General service message: notices, receipts, account changes.
@@ -110,13 +110,13 @@ const templates = {
 {{#if cta_url}}${button('{{cta_url}}', '{{cta_label}}')}{{/if}}`,
       footer: transactionalFooter,
     }),
-    Text: `{{heading}}\n\n{{body_text}}\n{{#if cta_url}}\n{{cta_label}}: {{cta_url}}\n{{/if}}\n--\nDaylight Station\nhttps://daylightstation.dev\nThis is a service message about your account.{{#if unsubscribe_url}}\nUnsubscribe from updates: {{unsubscribe_url}}{{/if}}`,
+    Text: `{{heading}}\n\n{{body_text}}\n{{#if cta_url}}\n{{cta_label}}: {{cta_url}}\n{{/if}}\n--\nDayside Station\nhttps://daysidestation.dev\nThis is a service message about your account.{{#if unsubscribe_url}}\nUnsubscribe from updates: {{unsubscribe_url}}{{/if}}`,
   },
 
   // Sign-in / verification code.
   // Vars: code, minutes, [purpose, unsubscribe_url]
   'daylight-code': {
-    Subject: 'Your Daylight Station code: {{code}}',
+    Subject: 'Your Dayside Station code: {{code}}',
     Html: shell({
       preheader: 'Your code is {{code}}. It expires in {{minutes}} minutes.',
       inner: `${h1('Your sign-in code')}
@@ -129,7 +129,7 @@ const templates = {
 <p style="margin:22px 0 0;color:${C.muted};font-size:14px;">Didn't ask for this? You can ignore it. Nobody can sign in without the code.</p>`,
       footer: transactionalFooter,
     }),
-    Text: `Your Daylight Station code: {{code}}\n\nEnter it to {{#if purpose}}{{purpose}}{{else}}sign in{{/if}}. It expires in {{minutes}} minutes.\nIf you did not ask for this, ignore this email.\n\n--\nDaylight Station\nhttps://daylightstation.dev{{#if unsubscribe_url}}\nUnsubscribe from updates: {{unsubscribe_url}}{{/if}}`,
+    Text: `Your Dayside Station code: {{code}}\n\nEnter it to {{#if purpose}}{{purpose}}{{else}}sign in{{/if}}. It expires in {{minutes}} minutes.\nIf you did not ask for this, ignore this email.\n\n--\nDayside Station\nhttps://daysidestation.dev{{#if unsubscribe_url}}\nUnsubscribe from updates: {{unsubscribe_url}}{{/if}}`,
   },
 
   // Newsletter / product update. Send with config set daylight-marketing and
@@ -146,7 +146,7 @@ ${heading}
 {{#if cta_url}}${button('{{cta_url}}', '{{cta_label}}')}{{/if}}`,
       footer: marketingFooter,
     }),
-    Text: `{{heading}}\n\n{{body_text}}\n{{#if cta_url}}\n{{cta_label}}: {{cta_url}}\n{{/if}}\n--\nDaylight Station - https://daylightstation.dev\n{{mailing_address}}\nUnsubscribe: {{amazonSESUnsubscribeUrl}}`,
+    Text: `{{heading}}\n\n{{body_text}}\n{{#if cta_url}}\n{{cta_label}}: {{cta_url}}\n{{/if}}\n--\nDayside Station - https://daysidestation.dev\n{{mailing_address}}\nUnsubscribe: {{amazonSESUnsubscribeUrl}}`,
   },
 };
 
