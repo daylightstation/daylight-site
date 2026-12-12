@@ -29,7 +29,7 @@
 # Copy never says we/our/ours: say "the test setup" (the build checks this).
 # Never add prices: the Associates rules forbid static prices.
 
-tag: daylightstati-20
+tag: daysidestation-20
 
 parts:
   mini-pc:
