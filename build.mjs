@@ -209,7 +209,7 @@ function renderHardware(data) {
 
   <main class="hw">
     <header class="hw-head">
-      <h1>Hardware</h1>
+      <h1>Batteries Not Included</h1>
       <p class="hw-lede">What to get, room by room. Where the exact model matters, the page names the one the test setup runs. Where it doesn’t, it says “Any”. Plenty of it is hardware you may already own or can find used.</p>
       <p class="hw-start">New to it? Start with the <a href="#server" data-jump-space="server">Server</a>; everything else is optional.</p>
       <p class="hw-disclosure"><span class="hw-disc-long">As an Amazon Associate, Dayside Station earns from qualifying purchases.</span><span class="hw-disc-short">Dayside Station earns from qualifying Amazon purchases.</span></p>
